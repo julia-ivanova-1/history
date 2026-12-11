@@ -250,7 +250,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:6px 0 0}
 figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E4E6EA;cursor:zoom-in}
 .zoomhint{font-size:.78rem;color:var(--muted)}
-figure .noimg{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
+figure .noimg{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
 figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
 figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
 
@@ -623,11 +623,11 @@ summary{font-weight:700;color:var(--red-2);cursor:pointer;min-height:32px}
   <div class="gallery">
     <figure>
       <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Old%20Great%20Bulgaria%20and%20migration%20of%20Bulgarians.png?width=900" alt="Карта на Старата Велика България и разселването на българите">
-      <figcaption>Карта на Старата Велика България (около 632 – 665 г.) и на разселването на българите след смъртта на хан Кубрат.<small>Автор и лиценз: на <a href="https://commons.wikimedia.org/wiki/File:Old_Great_Bulgaria_and_migration_of_Bulgarians.png" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
+      <figcaption>Карта на Старата Велика България (около 632 – 665 г.) и на разселването на българите след смъртта на хан Кубрат.<small>Автор: Kandi. Лиценз: CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Old_Great_Bulgaria_and_migration_of_Bulgarians.png" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
     </figure>
     <figure>
       <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/SB%20-%20Inside%20a%20Kazakh%20yurt.jpg?width=900" alt="Вътрешността на съвременна юрта в Казахстан">
-      <figcaption>Вътрешността на юрта в Казахстан. Номадските народи в степите до днес живеят в жилища от същия тип, като юртата на древните българи.<small>Автор и лиценз: на <a href="https://commons.wikimedia.org/wiki/File:SB_-_Inside_a_Kazakh_yurt.jpg" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
+      <figcaption>Вътрешността на юрта в Казахстан. Номадските народи в степите до днес живеят в жилища от същия тип, като юртата на древните българи.<small>Автор: С. И. Борисов. Лиценз: обществено достояние, <a href="https://commons.wikimedia.org/wiki/File:SB_-_Inside_a_Kazakh_yurt.jpg" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
     </figure>
   </div>
 </section>
@@ -1484,7 +1484,7 @@ $('#copyBtn').addEventListener('click',function(){
 /* снимки: резервен вариант без интернет */
 $$('figure img').forEach(function(img){img.addEventListener('click',function(){window.open(img.src.replace(/\?width=\d+/,''),'_blank','noopener')});
   var cap=img.parentNode.querySelector('figcaption small');if(cap)cap.insertAdjacentHTML('beforeend','<span class="zoomhint"><br>🔍 Докосни снимката, за да я видиш в пълен размер.</span>');
-  img.addEventListener('error',function(){var d=document.createElement('div');d.className='noimg';d.textContent='📷 Снимката се показва, когато има интернет.';img.replaceWith(d)})});
+  var fail=function(){if(!img.parentNode)return;var d=document.createElement('div');d.className='noimg';d.textContent='📷 '+(img.alt||'Снимка')+' — снимката не се зареди.';img.replaceWith(d)};img.addEventListener('error',fail);if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))fail()});
 
 $('#resetLesson').addEventListener('click',resetLesson);
 
