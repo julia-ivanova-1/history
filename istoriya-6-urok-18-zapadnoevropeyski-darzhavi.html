@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9E1B32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<title>Урок 18 · Изграждане на западноевропейските държави (IX – XI в.)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --red:#9E1B32; --red-2:#7A1426; --red-soft:#FBE9EC;
+  --navy:#1B2A41;
+  --gold:#C9962B; --gold-soft:#FFF4DA; --gold-ink:#7A5A10;
+  --paper:#F6F7F9; --card:#FFFFFF;
+  --ink:#1D1F24; --muted:#5B6270; --line:#E3E5EA;
+  --ok:#1E8E4E; --ok-soft:#E3F5EA;
+  --bad:#D1491F; --bad-soft:#FDEBE3;
+  --soft:#F1F2F5;
+  --sea:#CFE0EE; --land:#E6E8EC; --west:#E3A1AC; --east:#9DB0CF; --unit:#E9CF8E;
+  --r:16px; --shadow:0 2px 0 rgba(27,42,65,.08), 0 6px 18px rgba(29,31,36,.06);
+  --head:"PT Serif", Georgia, "Times New Roman", serif;
+  --body:system-ui, "Roboto", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .5em;color:var(--red-2)}
+h1{font-size:1.7rem}
+h2{font-size:1.35rem}
+h3{font-size:1.1rem}
+p{margin:.5em 0 .8em}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+/* ---------- Top bar + машината на времето ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:8px 16px 6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.xp{display:flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:1.05rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.xp .gem{color:var(--gold)}
+.xp.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.prog{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .6s}
+.badgecount{font-size:.95rem;white-space:nowrap;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.tm{max-width:760px;margin:6px auto 0;display:flex;gap:6px;align-items:stretch;font-size:.8rem}
+.tm .lbl{display:flex;align-items:center;color:var(--gold);font-size:1rem}
+.tm .cell{background:#0F1A2B;border:1px solid #33455F;border-radius:8px;padding:2px 8px;overflow:hidden;display:flex;align-items:center;min-height:28px}
+.tm .cell b{display:block;font-family:"Courier New",monospace;font-weight:700;color:#FFE6A8;letter-spacing:.04em;white-space:nowrap}
+.tm .cell.place{flex:1;min-width:0}
+.tm .cell.place b{overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-weight:600;letter-spacing:0;color:#fff}
+.tm .cell b.roll{animation:roll .45s ease-out}
+@keyframes roll{0%{transform:translateY(-110%);opacity:0}60%{transform:translateY(12%);opacity:1}100%{transform:translateY(0)}}
+.toast{position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-20px);opacity:0;background:var(--gold);color:#2E2000;font-family:var(--head);font-weight:700;padding:8px 16px;border-radius:999px;z-index:60;transition:.3s;pointer-events:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{font-family:var(--body);font-weight:700;color:var(--gold-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.board{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.board h2{color:#fff;margin-bottom:6px}
+.board p{color:#D6DCE6;margin:.3em 0 .8em;font-size:.95rem}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.dial{background:#0F1A2B;border:1px solid #33455F;border-radius:12px;padding:8px 10px;overflow:hidden}
+.dial small{display:block;color:#9FB0C8;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.dial b{display:block;font-family:"Courier New",monospace;font-size:1.5rem;color:#FFE6A8;line-height:1.2}
+.dial.wide{grid-column:1/-1}
+.dial.wide b{font-family:var(--body);font-size:1.1rem;color:#fff}
+.dial b.roll{animation:roll .45s ease-out}
+.case{background:var(--card);border:2px dashed var(--red);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.clue{border-radius:12px;padding:10px;font-size:.88rem;line-height:1.4;background:var(--soft);color:var(--muted);min-height:74px}
+.clue b{display:block;font-family:var(--body);color:var(--muted);font-size:.78rem;margin-bottom:2px}
+.clue.on{background:var(--gold-soft);color:var(--ink);animation:pop .4s}
+.clue.on b{color:var(--gold-ink)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:18px 16px;margin:18px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.dossier-tag{display:inline-block;font-family:var(--body);font-weight:700;font-size:.78rem;color:#fff;background:var(--red);padding:3px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.06em}
+.dossier-tag.navy{background:var(--navy)}
+.dossier-tag.gold{background:var(--gold);color:#2E2000}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-family:var(--body);font-weight:700;font-size:1rem;background:var(--red);color:#fff;box-shadow:0 4px 0 #5E0F1D;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5E0F1D}
+.btn.ghost{background:var(--red-soft);color:var(--red-2);box-shadow:0 4px 0 #EBC6CD}
+.btn.gold{background:var(--gold);color:#2E2000;box-shadow:0 4px 0 #9A7118}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #0B1320}
+.btn.done{background:var(--ok);box-shadow:0 4px 0 #146638}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.small{min-height:44px;padding:8px 12px;font-size:.92rem}
+.readbtn{margin-top:10px}
+.term{background:none;border:0;padding:0 2px;color:var(--red-2);font-weight:700;border-bottom:2px dotted var(--gold);font-size:inherit;line-height:inherit}
+.hl{background:var(--gold-soft);padding:0 4px;border-radius:4px}
+.key{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;border:1px solid #EBD39A;border-radius:6px;padding:0 5px;white-space:nowrap}
+.task{background:var(--soft);border-radius:14px;padding:12px;margin-top:14px}
+.task h3{font-size:1rem;margin-bottom:6px;color:var(--navy);font-family:var(--body)}
+.note{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px}
+
+/* ribbons (стъпки, периоди) */
+.ribbon{display:flex;gap:3px;margin:10px 0 6px}
+.ribbon button{border:0;border-radius:8px;min-height:52px;padding:4px 2px;font-size:.72rem;font-weight:700;color:#fff;line-height:1.15;position:relative;min-width:0;overflow:hidden}
+.ribbon button.seen:after{content:"✓";position:absolute;top:1px;right:4px;font-size:.7rem}
+.ribbon button.active{outline:3px solid var(--gold);outline-offset:1px}
+.ribticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.infobox{background:var(--gold-soft);border-radius:12px;padding:12px;min-height:84px;margin-top:6px}
+.infobox h3{margin:0 0 4px;color:var(--gold-ink);font-size:1.05rem}
+.infobox p{margin:0}
+
+/* flip tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tile{border:0;border-radius:14px;min-height:104px;padding:10px;text-align:left;background:var(--navy);color:#fff;font-size:.9rem;line-height:1.35}
+.tile b{display:block;font-family:var(--head);font-size:1.02rem;margin-bottom:4px;color:#FFE6A8}
+.tile.open{background:var(--gold-soft);color:var(--ink);animation:pop .35s}
+.tile.open b{color:var(--gold-ink)}
+
+/* sorter */
+.sorter{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.sortcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;min-height:64px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.col{border-radius:12px;padding:8px;font-size:.82rem;line-height:1.35;min-height:60px}
+.col h4{margin:0 0 4px;font-size:.85rem}
+.col.w{background:var(--red-soft)}.col.w h4{color:var(--red-2)}
+.col.e{background:#E6ECF5}.col.e h4{color:var(--navy)}
+.col div{margin-bottom:4px}
+
+/* names chain */
+.chain{display:grid;gap:8px;margin-top:10px}
+.chain button{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:52px;text-align:left;padding:10px 12px;font-size:.95rem;color:var(--ink)}
+.chain button b{font-family:var(--head);color:var(--red-2);font-size:1.1rem}
+.chain button[disabled]{opacity:.45}
+.chain button.open{border-color:var(--gold);background:var(--gold-soft);opacity:1}
+.chain .arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1}
+
+/* map */
+.mapbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;touch-action:manipulation}
+.mapbox svg{display:block;width:100%;height:auto}
+.maplabel{font:700 11px var(--body);fill:#46617E;letter-spacing:.1em;pointer-events:none}
+.regionlabel{font:800 11px var(--body);letter-spacing:.06em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.contlabel{font:700 13px var(--body);fill:#8A909B;letter-spacing:.3em;pointer-events:none}
+.river{fill:none;stroke:#7FA8CB;stroke-width:1.3;pointer-events:none}
+.coast{fill:none;stroke:#8FAAC4;stroke-width:.8;pointer-events:none}
+.mk{cursor:pointer}
+.mk .dot{stroke:#fff;stroke-width:1.8}
+.mk .halo{fill:none;stroke-width:2.5;opacity:0}
+.mk.active .halo{opacity:1;animation:ring 1.2s infinite}
+@keyframes ring{0%{r:6;opacity:1}100%{r:18;opacity:0}}
+.mk.seen .dot{stroke:var(--ink)}
+.mk.fallen .dot{fill:#fff!important;stroke-width:3}
+.mk text{font:700 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:0;border-radius:999px;padding:8px 12px;min-height:44px;font-size:.9rem;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.chip.seen{background:#E6ECF5}
+.chip.active{background:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:4px;font-size:.8rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.steps button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.steps button.seen:not(.active){border-color:var(--gold)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:6px 0 0}
+.stepcap{font-size:.95rem;margin:6px 0 0;min-height:3em}
+
+/* routes on the map (Великото преселение) */
+.routes path{fill:none;stroke-width:2.6;stroke-linecap:round;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:opacity .3s}
+.routes path.show{opacity:1;stroke-dashoffset:0;animation:draw .9s ease forwards}
+.routes path.huns{stroke:var(--red)}
+.routes path.vest{stroke:var(--navy)}
+.routes path.vand{stroke:var(--gold-ink)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* timeline sorting */
+.sortl{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;position:relative}
+.sitem{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 4px;min-height:56px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sitem.dragging{z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.18);border-color:var(--gold);transition:none}
+.sitem .handle{flex:none;width:44px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--muted);touch-action:none;cursor:grab;border-radius:10px;background:var(--soft)}
+.sitem .txt{flex:1;font-size:.95rem;line-height:1.3}
+.sitem .yr{display:none;font-weight:800;color:var(--gold-ink);margin-right:4px}
+.sitem .mv{flex:none;display:flex;flex-direction:column;gap:2px}
+.sitem .mv button{border:0;background:var(--soft);border-radius:8px;width:44px;height:24px;font-size:.8rem;color:var(--ink);padding:0}
+.sitem.ok{border-color:var(--ok);background:var(--ok-soft)}
+.sitem.bad{border-color:var(--bad);background:var(--bad-soft)}
+.sitem .mark{flex:none;font-weight:800;width:18px;text-align:center}
+.sorted .sitem .yr{display:inline}
+
+/* quiz/options */
+.stage{background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;padding:12px 14px;min-height:52px;text-align:left;font-size:1rem;color:var(--ink)}
+.opt:active{transform:translateY(2px)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right:before{content:"✓ ";color:var(--ok);font-weight:800}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong:before{content:"✗ ";color:var(--bad);font-weight:800}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border:2px solid var(--ok)}
+.fb.bad{display:block;background:var(--bad-soft);border:2px solid var(--bad)}
+.fb b{font-family:var(--body)}
+.fb.ok b{color:#146638}.fb.bad b{color:#9C3312}
+.fb.ok b:before{content:"✓ "}.fb.bad b:before{content:"✗ "}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.qprog{height:14px;background:#DDE1E7;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.qprog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.qtext{font-family:var(--head);font-weight:700;font-size:1.12rem;color:var(--ink);margin:.3em 0}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+.node{width:84px;height:84px;border-radius:50%;border:0;font-family:var(--head);font-weight:700;font-size:1.6rem;color:#fff;background:var(--red);box-shadow:0 6px 0 #5E0F1D;position:relative}
+.node:nth-child(2){margin-left:90px}.node:nth-child(3){margin-right:90px}
+.node[disabled]{background:#C3C7CF;box-shadow:0 6px 0 #9A9FA9;cursor:default}
+.node.done{background:var(--gold);box-shadow:0 6px 0 #9A7118;color:#2E2000}
+.node span{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;color:var(--muted);font-weight:700;font-family:var(--body)}
+.pathwrap{padding-bottom:26px}
+
+/* source clue */
+.qblock{margin-top:14px}
+.qblock .qtext{font-size:1.02rem}
+
+/* personality cards */
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:10px}
+.pcard{perspective:900px;height:262px;border:0;padding:0;background:none;text-align:left}
+.pcard-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.pcard.flip .pcard-in{transform:rotateY(180deg)}
+.pface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:10px;overflow:hidden;display:flex;flex-direction:column}
+.pfront{background:linear-gradient(160deg,var(--red) 0%,var(--red-2) 100%);color:#fff;border:3px solid var(--gold)}
+.pfront .av{font-size:2.6rem;line-height:1;margin:4px 0 6px;height:74px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.pfront .av img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pfront b{font-family:var(--head);font-size:1rem;line-height:1.2}
+.pfront small{color:#FFE6A8;font-size:.78rem;display:block;margin-top:2px}
+.pfront .sp{margin-top:auto;font-size:.78rem;background:rgba(0,0,0,.2);border-radius:8px;padding:4px 6px;line-height:1.3}
+.pback{overflow-y:auto;background:var(--gold-soft);color:var(--ink);transform:rotateY(180deg);font-size:.76rem;line-height:1.35;border:3px solid var(--gold)}
+.pback b{font-family:var(--head);color:var(--red-2);font-size:.95rem;margin-bottom:4px}
+.pcard.locked .pfront{background:#D5D9E0;color:var(--muted);border-color:#C3C7CF}
+.pcard.locked .pfront .av{filter:grayscale(1) blur(2px);opacity:.5}
+.pcard.locked .pfront small,.pcard.locked .pfront .sp{color:var(--muted);background:rgba(255,255,255,.5)}
+.pcard.new .pfront{animation:pop .5s}
+
+/* gallery */
+.gallery{display:grid;gap:14px}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E4E6EA;cursor:zoom-in}
+.zoomhint{font-size:.78rem;color:var(--muted)}
+figure .noimg{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
+figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
+figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+
+/* did you know */
+.dyk{display:grid;gap:10px}
+.dyk div{background:var(--soft);border-radius:12px;padding:12px 12px 12px 48px;position:relative}
+.dyk div:before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:1.4rem}
+
+/* короната пътува (анимация) */
+.crownbox{background:var(--soft);border-radius:14px;padding:16px;position:relative;height:120px;overflow:hidden;margin-top:10px}
+.crownbox .city{position:absolute;top:8px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.crownbox .city.rome{left:8px}
+.crownbox .city.cpl{right:8px;text-align:right}
+.crownbox .track{position:absolute;left:44px;right:44px;top:56px;height:2px;border-top:2px dashed #B7BFCB}
+.crownicon{position:absolute;top:56px;left:44px;transform:translate(-50%,-50%);font-size:2.1rem}
+.crownicon.go{animation:crowntrip 2.8s ease-in-out forwards}
+@keyframes crowntrip{0%{left:44px}100%{left:calc(100% - 44px)}}
+.crowncap{position:absolute;bottom:6px;left:8px;right:8px;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* links */
+.linkcard{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:12px;margin:8px 0;border:1px solid var(--line)}
+.linkcard b{font-family:var(--body);color:var(--red-2);display:block}
+.linkcard small{color:var(--muted)}
+
+/* interview / role */
+.chat{display:grid;gap:8px;margin-top:10px}
+.bubble{border-radius:14px;padding:10px 12px;font-size:.95rem;line-height:1.45;max-width:92%}
+.bubble.q{background:var(--navy);color:#fff;justify-self:end}
+.bubble.a{background:var(--soft);justify-self:start}
+.bubble.v{background:var(--gold-soft);justify-self:start;border:1px solid #EBD39A}
+.bubble small{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px;font-weight:700}
+.qbtns{display:grid;gap:8px;margin-top:10px}
+
+/* vocab */
+.vocab{display:grid;gap:8px}
+.word{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.word .w{font-family:var(--head);font-weight:700;color:var(--red-2);min-width:96px}
+.word .ex{font-size:.92rem;color:var(--muted);line-height:1.4}
+.word button{margin-left:auto;flex:none;border:0;background:#fff;border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+.hola .word .w{color:#B0452E}
+.etym{display:grid;gap:10px;margin-top:10px}
+.ety{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px;text-align:left;color:var(--ink);font-size:.95rem;width:100%}
+.ety .root{font-family:var(--head);font-weight:700;color:var(--red-2);font-size:1.08rem}
+.ety .root small{font-family:var(--body);color:var(--muted);font-weight:400;font-size:.85rem}
+.ety .tree{display:none;margin-top:8px}
+.ety.open{border-color:var(--gold)}
+.ety.open .tree{display:block}
+.branches{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;padding-left:12px;border-left:3px solid var(--gold)}
+.branches span{background:var(--soft);border-radius:8px;padding:3px 8px;font-size:.88rem}
+.ety p{margin:.3em 0 0;font-size:.88rem;color:var(--muted)}
+
+/* reveal / badges */
+.reveal{text-align:center;overflow:hidden}
+.stamp{display:none;margin:12px auto;width:max-content;max-width:100%;border:4px solid var(--red);color:var(--red);font-family:var(--head);font-weight:700;font-size:1.5rem;padding:6px 18px;border-radius:10px;transform:rotate(-6deg);letter-spacing:.06em}
+.stamp.show{display:block;animation:stamp .5s}
+@keyframes stamp{0%{transform:rotate(-6deg) scale(2.2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.badge{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;font-size:.78rem;color:var(--muted);filter:grayscale(1);opacity:.6}
+.badge .ic{font-size:2rem;display:block}
+.badge.on{filter:none;opacity:1;background:var(--gold-soft);color:var(--ink);animation:pop .4s}
+.badge b{display:block;font-size:.85rem}
+
+/* flashcards */
+.flash{perspective:900px;margin:12px 0}
+.flash-in{position:relative;height:180px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.front{background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;font-size:1.45rem}
+.back{background:var(--gold-soft);color:var(--ink);transform:rotateY(180deg);font-size:1rem;line-height:1.45}
+
+/* summary */
+.sum li{margin-bottom:6px}
+.keydates{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keydates span{background:var(--gold-soft);border:1px solid #EBD39A;border-radius:10px;padding:4px 8px;font-size:.9rem}
+.keydates b{color:var(--gold-ink)}
+textarea.plain{width:100%;min-height:200px;font:15px/1.5 var(--body);border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+
+/* glossary sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(29,31,36,.45);z-index:70;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;max-width:760px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+.sheet.open{transform:translateY(0)}
+.sheet h3{margin-bottom:6px}
+
+/* audio panel */
+.audiobar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.audiobar.show{display:block}
+.audiobar-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.audiobar .t{flex:1;min-width:0;font-size:.85rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.audiobar select{font:inherit;font-size:.9rem;padding:6px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:44px}
+.voicewarn{display:none;margin-top:8px}
+
+details{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-weight:700;color:var(--red-2);cursor:pointer;min-height:32px}
+.src li{font-size:.88rem;margin-bottom:4px;word-break:break-word}
+@media (min-width:600px){ .gallery{grid-template-columns:1fr 1fr} }
+@media (max-width:370px){ .steps button{font-size:.72rem} .tm{font-size:.74rem} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+
+/* ===== добавки за урок 11 ===== */
+.tlabel{font:800 8px var(--body);fill:#2c3440;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none;letter-spacing:.04em}
+.routes path{stroke:#9E1B32}
+.routes polygon{opacity:0;transition:opacity .3s .7s;fill:#9E1B32}
+.routes polygon.show{opacity:1}
+.ter{transition:opacity .6s}
+.ter.hid{opacity:0}
+.steps.s4{grid-template-columns:repeat(2,1fr)}
+.bbox{background:var(--soft);border-radius:14px;padding:8px;margin-top:10px}
+.bbox svg{width:100%;height:auto;display:block}
+.bbox .bl{font:700 9px var(--body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:2.5px}
+.bdots{display:flex;gap:6px;justify-content:center;margin:8px 0 0}
+.bdots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.bdots i.on{background:var(--red)}
+@keyframes dirline{to{stroke-dashoffset:0}}
+.tv-list{display:grid;gap:8px;margin-top:10px}
+.tv-chip{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;min-height:52px;padding:10px 12px;text-align:left;font-size:.95rem;color:var(--ink);touch-action:manipulation}
+.tv-chip.placed{border-color:var(--ok);background:var(--ok-soft)}
+.tv-chip.placed:before{content:"✓ ";color:var(--ok);font-weight:800}
+.tv-gain{display:block;margin-top:6px;font-size:.88rem;color:#146638}
+.tv-order{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:.8rem;margin-right:6px}
+.cyc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.cyc span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 8px;font-size:.85rem}
+.cyc span.snake{border-color:var(--gold);background:var(--gold-soft);font-weight:700}
+.quote{border-left:4px solid var(--gold);background:#fff;border-radius:0 12px 12px 0;padding:10px 12px;margin:10px 0;font-size:.95rem;font-style:italic}
+.quote small{display:block;font-style:normal;color:var(--muted);margin-top:4px}
+.mad-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mad-btns button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:48px;font-size:.85rem;font-weight:700;color:var(--ink);padding:4px}
+.mad-btns button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.mad-btns button.seen:not(.active){border-color:var(--gold)}
+.twocol{display:grid;gap:10px}
+@media (min-width:600px){.twocol{grid-template-columns:1fr 1fr}}
+/* ===== добавки за урок 12 ===== */
+.vbox{background:var(--soft);border-radius:14px;padding:8px;margin-top:10px}
+.vbox svg{width:100%;height:auto;display:block}
+.vbox .bl{font:700 9px var(--body);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:2.5px}
+#vArmy,#vBg,#vBar,#vArr,#vFire{opacity:0;transition:transform 1.1s ease,opacity .7s}
+.v1 #vArmy,.v1 #vFire{opacity:1}
+.v2 #vArmy{opacity:1;transform:translate(0,48px)}
+.v2 #vFire{opacity:1}
+.v3 #vArmy{opacity:1;transform:translate(0,48px)}
+.v3 #vFire{opacity:1}
+.v3 #vBg,.v3 #vBar{opacity:1}
+.v4 #vArmy,.v4 #vFire,.v4 #vBg,.v4 #vBar,.v4 #vArr{opacity:1}
+.v4 #vArmy{transform:translate(0,58px)}
+.v5 #vFire,.v5 #vBg,.v5 #vBar{opacity:1}
+.v5 #vArmy{opacity:.3;transform:translate(0,70px)}
+.v5 #vCrown{opacity:.25}
+#vArr line{stroke-dasharray:90;stroke-dashoffset:90}
+.v4 #vArr line,.v5 #vArr line{animation:dirline .9s ease forwards}
+.v5 #vArr{opacity:.4}
+.gov{display:grid;gap:8px;margin-top:10px}
+.gov .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gov .arr{text-align:center;color:var(--muted);line-height:1}
+.gov button{border:0;border-bottom:4px solid rgba(0,0,0,.25);border-radius:12px;min-height:52px;padding:8px 10px;color:#fff;font-weight:700;font-size:.95rem;line-height:1.25;touch-action:manipulation}
+.gov button small{display:block;font-weight:400;font-size:.78rem;opacity:.9}
+.gov button.g-khan{background:#9E1B32}
+.gov button.g-sal{background:#C25E4E}
+.gov button.g-sov{background:#2F7FAE}
+.gov button.g-kom{background:#2E8B57}
+.gov button.seen:after{content:" ✓"}
+.gov button.on{outline:3px solid var(--gold);outline-offset:1px}
+#plSvg [data-b]{transition:opacity .6s,filter .6s}
+#plSvg [data-b]:not(.on){opacity:.22;filter:grayscale(1)}
+#plSvg #wallIn{stroke-dasharray:7 6;transition:stroke-dasharray .6s}
+#plSvg #wallIn.on{stroke-dasharray:none}
+#plFire{transition:opacity .6s}
+#plFire.out{opacity:0}
+.plbox{background:var(--soft);border-radius:14px;padding:8px;margin-top:10px}
+.plbox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.plbox [data-zone]{cursor:pointer}
+.plbox .zl{font:700 9px var(--body);fill:#5B6270;text-anchor:middle;pointer-events:none;letter-spacing:.06em}
+/* ===== добавки за урок 13 ===== */
+.gtab{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.gtab button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:64px;padding:4px 2px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
+.gtab button .gl{font-size:1.7rem;color:var(--red-2)}
+.gtab button b{font-size:.95rem;line-height:1}
+.gtab button small{font-size:.62rem;color:var(--muted);line-height:1.1}
+.gtab button.on{border-color:var(--gold);background:var(--gold-soft)}
+.gword{font-size:2.2rem;text-align:center;letter-spacing:.12em;color:var(--red-2);background:#fff;border-radius:12px;padding:8px 6px;margin:8px 0;border:2px solid var(--line);word-break:break-all}
+.ginp{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:1.05rem;text-transform:uppercase}
+.gout{font-size:2.1rem;text-align:center;color:var(--red-2);min-height:3rem;margin-top:8px;word-break:break-all;letter-spacing:.1em}
+.abox{background:var(--soft);border-radius:14px;padding:8px;margin-top:10px}
+.abox svg{width:100%;height:auto;display:block}
+.abox .al{font:700 10px var(--body);fill:var(--ink);text-anchor:middle}
+#aCircle,#aCross,#aTri,#aGl{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .7s,transform .7s}
+.a1 #aCircle,.a2 #aCircle,.a3 #aCircle,.a4 #aCircle{opacity:1;transform:none}
+.a2 #aCross,.a3 #aCross,.a4 #aCross{opacity:1;transform:none}
+.a3 #aTri,.a4 #aTri{opacity:1;transform:none}
+.a4 #aGl{opacity:1;transform:none}
+.steps.s5{grid-template-columns:repeat(3,1fr)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.modes button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:6px;font-weight:700;font-size:.9rem;color:var(--ink);touch-action:manipulation}
+.modes button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.rseg{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}
+.rseg.show{stroke-dashoffset:0}
+.rhead{opacity:0;transition:opacity .3s .9s}
+.rhead.show{opacity:1}
+#mapSvg [data-ter]{cursor:pointer;transition:fill .6s,opacity .6s}
+#mapSvg .rc-line{fill:none;stroke:#1B2A41;stroke-width:3;stroke-dasharray:7 4;opacity:0;transition:opacity .6s}
+#mapSvg.rc .rc-line{opacity:1}
+#mapSvg.rc [data-ter]:not(.rc-r):not(.rc-c){opacity:.35}
+#mapSvg.rc .rc-r{fill:#3A6FB5!important}
+#mapSvg.rc .rc-c{fill:#E39A1C!important}
+.lg-rc{display:none}
+.rcmode .lg-rc{display:inline-flex}
+.rcmode .lg-nrm{display:none}
+.rcbar{display:none;margin-top:10px}
+.rcmode .rcbar{display:flex}
+.routebar{margin-top:10px}
+.rcmode .routebar{display:none}
+.game{display:grid;gap:10px;margin-top:10px}
+.grow{background:var(--soft);border-radius:14px;padding:10px 12px}
+.grow b{font-family:var(--head);color:var(--red-2);font-size:1.05rem}
+.gbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.gbtns button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:48px;padding:4px;font-weight:700;font-size:.82rem;color:var(--ink);line-height:1.15;touch-action:manipulation}
+.gbtns button.right{border-color:var(--ok);background:var(--ok-soft)}
+.gbtns button.right:before{content:"✓ "}
+.gbtns button.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.gbtns button.wrong:before{content:"✗ "}
+.grow .fb{margin-top:8px}
+.rm{color:#2A5A9A}.cp{color:#8A5A00}
+.gtab+.gword{margin-top:12px}
+@media (max-width:370px){.gtab{grid-template-columns:repeat(4,1fr)}.gbtns button{font-size:.74rem}}
+.rcmode #routesG{display:none}
+/* ===== добавки за урок 14 ===== */
+.chapter{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;margin:20px 0 12px;display:flex;gap:12px;align-items:center}
+.chapter b{font-family:var(--head);font-size:1.15rem;display:block;line-height:1.2}
+.chapter small{opacity:.85;font-size:.9rem}
+.chapter .num{background:var(--gold);color:var(--navy);border-radius:12px;font-weight:800;font-size:1.3rem;min-width:44px;height:44px;display:grid;place-items:center}
+.stp{opacity:0;pointer-events:none;transition:opacity .8s}
+.stp.show{opacity:1}
+#mapSvg [data-ter].stp.show{pointer-events:auto}
+#seaHl{opacity:0;transition:opacity .8s;pointer-events:none}
+#mapSvg.seas #seaHl{opacity:.6}
+.mvdots{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.mvdots span{flex:1;min-width:46px;text-align:center;border:2px solid var(--line);border-radius:10px;padding:6px 2px;font-size:.72rem;font-weight:700;color:var(--muted);background:#fff}
+.mvdots span.on{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.mvdots span.cur{border-color:var(--navy);color:var(--navy)}
+.cmove{margin-top:10px}
+.cmove h4{margin:0 0 6px;font-family:var(--head);color:var(--red-2);font-size:1.05rem}
+.tile.gold.open{background:var(--gold-soft);border-color:var(--gold)}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pairs button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:76px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);touch-action:manipulation}
+.pairs button .gl{font-size:2rem;color:var(--red-2);line-height:1.1}
+.pairs button .cy{font-size:1.9rem;font-weight:700;font-family:var(--head);color:var(--navy)}
+.pairs button small{font-size:.62rem;color:var(--muted)}
+.pairs button.open{border-color:var(--gold);background:var(--gold-soft)}
+#gRom rect{fill:#7C5DA8}#gBul rect{fill:#9E1B32}#gRes rect{fill:#1B2A41}
+#gRom,#gBul,#gRes{transition:transform 1.3s ease,opacity .6s}
+#gRes,#gSign,#gFlee{opacity:0;transition:opacity .6s}
+.b3 #gSign,.b4 #gSign{opacity:1}
+.b3 #gRes,.b4 #gRes,.b5 #gRes{opacity:1}
+.b5 #gFlee{opacity:1}
+.b1 #gRom{transform:translateX(-80px)}
+.b2 #gRom{transform:translateX(-60px)}.b2 #gBul{transform:translateX(-30px)}
+.b3 #gRom{transform:translateX(-60px)}.b3 #gBul{transform:translateX(-30px)}
+.b4 #gRom{transform:translateX(-60px)}.b4 #gBul{transform:translateX(40px)}.b4 #gRes{transform:translateX(70px)}
+.b5 #gRom{transform:translateX(30px)}.b5 #gBul{transform:translateX(80px)}.b5 #gRes{transform:translateX(120px)}
+.bdots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.bdots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.bdots i.on{background:var(--gold)}
+.mapbox svg{max-height:none}
+/* ===== добавки за урок 17 ===== */
+.lyr{opacity:0;transition:opacity .6s;pointer-events:none}
+.lyr.on{opacity:1}
+.yrlab{display:flex;justify-content:space-between;gap:4px;font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.2}
+.yrlab span{flex:1}
+.yrlab span.cur{color:var(--red-2)}
+.srow textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:.95rem;background:#fff;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cmp div{background:var(--gold-soft);border-radius:12px;padding:10px;font-size:.92rem}
+.cmp b{display:block;color:var(--gold-ink);font-family:var(--head)}
+figure img.tall{max-height:75vh}
+
+/* ===== добавки за урок 18 ===== */
+.routes path.vest{stroke:#1B2A41}
+.routes path.huns{stroke:#9E1B32}
+.routes path{stroke-width:2.4}
+.terr{cursor:pointer;transition:opacity .5s}
+.mapbox svg text.tl2{font:800 8px var(--body);fill:#2c3440;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:2.4px;stroke-linejoin:round;pointer-events:none;letter-spacing:.03em}
+.mapbox svg text.sea{font:700 9px var(--body);fill:#46617E;letter-spacing:.12em;text-anchor:middle;pointer-events:none}
+.invbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.legrow{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legrow span{display:inline-flex;align-items:center;gap:5px}
+.legrow i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.legrow u{display:inline-block;width:22px;height:0;border-top:3px solid;text-decoration:none}
+.tapv{background:#E4E8EE;border-radius:14px;padding:6px;margin-top:10px;border:2px solid var(--line)}
+.tapv svg.sc{display:none;width:100%;height:auto}
+.tapv svg.sc.on{display:block;animation:pop .4s}
+.tapnav{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tapnav .dots{flex:1;display:flex;justify-content:center;gap:8px}
+.tapnav .dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+.tapnav .dots i.on{background:var(--red)}
+.tapnav .dots i.seen{background:var(--gold)}
+.tapcap{min-height:5.2em}
+.cmp3{display:grid;gap:8px;margin-top:10px}
+.cmp3 div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.92rem}
+.cmp3 b{font-family:var(--head);color:var(--red-2);display:block}
+.rule-final{display:none}
+.rule-final.show{display:block}
+.srcimg{margin:10px 0 0}
+.stack>*+*{margin-top:8px}
+.vsb{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.92rem}
+.yrlab.four span{font-size:.76rem}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="bd" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#E4E8EE"/><path d="M0 10 L7 1 L14 10Z" fill="#9E1B32"/><path d="M7 10 L10.5 5 L14 10Z" fill="#1B2A41"/></pattern>
+<pattern id="lin" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#E4E8EE"/><path d="M0 3 H6" stroke="#D3D9E2" stroke-width=".8"/></pattern>
+<symbol id="sh" viewBox="0 0 100 60"><path d="M4 30 Q14 54 50 54 Q86 54 96 26 Q88 32 82 32 L10 32 Z" fill="#1B2A41"/><path d="M10 32 Q-2 22 8 8 Q6 20 14 26" fill="none" stroke="#9E1B32" stroke-width="3" stroke-linecap="round"/><line x1="48" y1="32" x2="48" y2="3" stroke="#5B6270" stroke-width="2.5"/><path d="M48 5 L82 9 L82 28 L48 28Z" fill="#9E1B32"/><path d="M48 12 H82 M48 20 H82" stroke="#fff" stroke-width="2" opacity=".8"/><circle cx="20" cy="38" r="5" fill="#C9962B"/><circle cx="34" cy="40" r="5" fill="#9E1B32"/><circle cx="48" cy="41" r="5" fill="#C9962B"/><circle cx="62" cy="40" r="5" fill="#9E1B32"/><circle cx="76" cy="38" r="5" fill="#C9962B"/></symbol>
+<symbol id="kn" viewBox="0 0 64 52"><ellipse cx="28" cy="30" rx="19" ry="9" fill="#C9962B"/><path d="M42 27 L50 13 L60 17 L56 25 L47 32Z" fill="#C9962B"/><path d="M9 28 Q2 34 5 44" fill="none" stroke="#7A5A10" stroke-width="3"/><g stroke="#7A5A10" stroke-width="3" stroke-linecap="round"><line x1="14" y1="36" x2="12" y2="50"/><line x1="21" y1="38" x2="21" y2="50"/><line x1="36" y1="38" x2="38" y2="50"/><line x1="43" y1="36" x2="47" y2="50"/></g><rect x="22" y="13" width="9" height="15" rx="3" fill="#9E1B32"/><circle cx="26.5" cy="9" r="5" fill="#EBC9B5"/><path d="M21 9 A5.5 5.5 0 0 1 32 9Z" fill="#8A909B"/><line x1="31" y1="20" x2="62" y2="3" stroke="#1D1F24" stroke-width="1.6"/><path d="M60 3 L63 9 L56 6Z" fill="#9E1B32"/><path d="M14 15 L22 15 L20 30Z" fill="#1B2A41"/></symbol>
+<symbol id="sd" viewBox="0 0 18 30"><path d="M1 2 H17 V14 Q17 24 9 29 Q1 24 1 14Z" fill="#9E1B32" stroke="#1B2A41" stroke-width="1.5"/><path d="M9 3 V28 M2 12 H16" stroke="#fff" stroke-width="1.6"/><circle cx="9" cy="12" r="2.4" fill="#C9962B"/></symbol>
+<symbol id="sd2" viewBox="0 0 18 30"><path d="M1 2 H17 V14 Q17 24 9 29 Q1 24 1 14Z" fill="#1B2A41" stroke="#9E1B32" stroke-width="1.5"/><path d="M1 12 H17" stroke="#C9962B" stroke-width="2"/><circle cx="9" cy="12" r="2.4" fill="#C9962B"/></symbol>
+<symbol id="ar" viewBox="0 0 34 46"><circle cx="14" cy="8" r="5" fill="#EBC9B5"/><path d="M9 8 A5 5 0 0 1 19 8Z" fill="#8A909B"/><rect x="10" y="13" width="9" height="17" rx="3" fill="#1B2A41"/><g stroke="#1B2A41" stroke-width="3" stroke-linecap="round"><line x1="12" y1="30" x2="10" y2="44"/><line x1="17" y1="30" x2="19" y2="44"/></g><path d="M26 4 Q36 22 26 40" fill="none" stroke="#5B6270" stroke-width="2"/><line x1="17" y1="22" x2="30" y2="22" stroke="#1D1F24" stroke-width="1.4"/><line x1="26" y1="4" x2="26" y2="40" stroke="#C9962B" stroke-width="1"/></symbol>
+<symbol id="tw" viewBox="0 0 60 60"><path d="M2 58 Q18 30 30 28 Q42 30 58 58Z" fill="#8A909B"/><rect x="18" y="8" width="24" height="24" fill="#5B6270"/><path d="M18 8 V3 H23 V8 M27.5 8 V3 H32.5 V8 M37 8 V3 H42 V8" fill="#5B6270"/><rect x="26" y="18" width="8" height="14" rx="4" fill="#1B2A41"/></symbol>
+<symbol id="th" viewBox="0 0 60 64"><rect x="12" y="26" width="36" height="34" rx="3" fill="#9E1B32"/><rect x="8" y="14" width="8" height="46" fill="#1B2A41"/><rect x="44" y="14" width="8" height="46" fill="#1B2A41"/><rect x="22" y="22" width="16" height="22" rx="5" fill="#1B2A41"/><circle cx="30" cy="16" r="6" fill="#EBC9B5"/><path d="M24 11 L26 4 L30 9 L34 4 L36 11Z" fill="#C9962B"/><path d="M22 60 H38" stroke="#C9962B" stroke-width="3"/></symbol>
+</defs>
+</svg>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="xp" id="xpBox"><span class="gem">◆</span><span id="xp">0</span> XP</div>
+    <div class="prog" aria-label="Напредък"><i id="progBar"></i></div>
+    <div class="badgecount">🏅 <span id="bCount">0</span>/<span id="bTot">10</span></div>
+  </div>
+  <div class="tm" aria-live="polite" aria-label="Машината на времето">
+    <span class="lbl">🕰</span>
+    <span class="cell"><b id="tmY">2026</b></span>
+    <span class="cell"><b id="tmC">XXI в.</b></span>
+    <span class="cell place"><b id="tmP">Бургас</b></span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="kicker">История и цивилизации · 6. клас · Урок 18</div>
+  <h1>Изграждане на западноевропейските държави (IX – XI в.)</h1>
+</header>
+
+<section class="board" id="machine" data-tm="2026|XXI в.|Бургас">
+  <h2>🕰 Машината на времето</h2>
+  <p>Детективе, от края на VIII в. почти три столетия европейският Запад е изправен пред нашествията на варварите от Севера. В тази опасност се раждат нови държави. Машината те пренася в един от най-решителните дни на епохата: <b>14 октомври 1066 г.</b>, на хълм до южния бряг на Англия. Натисни бутона!</p>
+  <div class="dials">
+    <div class="dial"><small>Година</small><b id="dY">2026</b></div>
+    <div class="dial"><small>Век</small><b id="dC">XXI в.</b></div>
+    <div class="dial wide"><small>Място</small><b id="dP">Бургас, България</b></div>
+  </div>
+  <button class="btn gold" id="jumpBtn">🚀 Скочи в 1066 г.</button>
+</section>
+
+<section class="case" id="case">
+  <div class="dossier-tag">🔍 СЛУЧАЯТ НА ДЕНЯ</div>
+  <h2>„Кралят, който е и васал“</h2>
+  <p>През 1066 г. един херцог пресича морето и става крал на Англия. Предците му са били нашественици от Севера, а за земите си във Франция той е <b>васал на френския крал</b>. <b>Как потомък на нашественици от Севера става крал на Англия, без да спира да бъде васал на френския крал?</b></p>
+  <p><b>Твоята задача, детективе:</b> прочети четирите досиета, събери 4 улики и накрая разкрий случая.</p>
+  <div class="clues" id="clues">
+    <div class="clue" data-clue="1"><b>УЛИКА 1</b>🔒 Досие №1</div>
+    <div class="clue" data-clue="2"><b>УЛИКА 2</b>🔒 Досие №2</div>
+    <div class="clue" data-clue="3"><b>УЛИКА 3</b>🔒 Досие №3</div>
+    <div class="clue" data-clue="4"><b>УЛИКА 4</b>🔒 Досие №4</div>
+  </div>
+</section>
+
+<div class="card" style="padding:12px 16px">
+  <div class="row">
+    <button class="btn ghost small" id="readAll">🔊 Чуй урока</button>
+    <button class="btn ghost small" id="resetLesson">↺ Започни урока отначало</button>
+    <span style="flex:1;min-width:160px;font-size:.9rem">Думите с <span class="term" style="pointer-events:none">точки отдолу</span> показват обяснение при докосване.</span>
+  </div>
+  <div class="note voicewarn" id="voiceWarn">
+    Телефонът няма български глас за четене. Можеш да го добавиш от настройките: <i>Език → Преобразуване на текст в говор → Услуги на Google → Инсталиране на гласови данни → Български</i> (пътят може да е малко различен).
+  </div>
+</div>
+
+<div class="chapter"><span class="num">1</span><span><b>Нашествениците от Севера</b><small>от края на VIII в. · викингите и маджарите</small></span></div>
+
+<!-- ===== ДОСИЕ 1 ===== -->
+<section class="card" id="s1">
+  <div class="dossier-tag">ДОСИЕ №1</div>
+  <h2>Новите нашественици от Севера</h2>
+  <div data-story>
+    <p data-tm="800 – 900|IX в.|крайбрежието на Западна Европа">Родината на <button class="term" data-t="normani">викингите</button> е <b>Скандинавският полуостров</b> — неплодородна земя със суров климат. Затова те предпочитат да живеят от мореплаването и войната. Вождовете им имат силни военни дружини, а смъртта в битка смятат за най-висока чест.</p>
+    <p>Норманите строят здрави и бързоходни кораби. С тях плават към непознати земи или плячкосват чужди територии. Опустошават крайбрежието на Западна Европа, грабят селища и манастири, а по реките проникват и във вътрешността. Превземат <b>Париж и Лондон</b>, както и други градове.</p>
+    <p>Западнофранкският крал е принуден да им отстъпи северозападните предели на владенията си. Там е създадено <b>херцогство Нормандия</b>. Норманите бързо усвояват езика и обичаите на местното население и приемат християнството.</p>
+    <p class="note">Били са изключителни воини, но големите им успехи се дължат и на <b>слабостта на държавите</b> в европейския Запад.</p>
+  </div>
+  <div class="task">
+    <h3>👆 От кораба до херцогството. Обърни всяка плочка</h3>
+    <div class="tiles" id="tiles">
+      <button class="tile" data-tile="0"><b>🏔 Родината</b>Докосни…</button>
+      <button class="tile" data-tile="1"><b>⛵ Корабите</b>Докосни…</button>
+      <button class="tile" data-tile="2"><b>🔥 Нападенията</b>Докосни…</button>
+      <button class="tile" data-tile="3"><b>🏰 Нормандия</b>Докосни…</button>
+    </div>
+  </div>
+  <button class="btn readbtn" data-done="s1" data-xp="10">✓ Прочетох досието · +10 XP</button>
+</section>
+
+<!-- ===== ИЗВОР Б: ВИКИНГСКОТО ПОГРЕБЕНИЕ ===== -->
+<section class="card" id="srcB" data-tm="800 – 1000|IX – X в.|Скандинавия">
+  <div class="dossier-tag">🔎 УЛИКА: ИЗВОР Б</div>
+  <h2>Погребение на викингски вожд</h2>
+  <div class="stage">
+    <b>🛶 Реконструкция от учебника</b>
+    <p>Погребението на знатен викинг символизира дълго пътешествие. Върху погребалната лодка са издълбани езически и церемониални символи. В нея слагат личните вещи на починалия, оръжията и щитовете му, кон и достатъчно храна и напитки (сушена риба, козе мляко, вино) за пътуването към земята на бог <b>Один</b> — върховния бог на скандинавците, повелител на небето и справедливата война. Със специална церемония са жертвани съпругата и конят му — това е част от вярванията на епохата. Лодката е изгаряна близо до брега.</p>
+    <figure class="srcimg"><img loading="lazy" src="images/osebergskipet.jpg" alt="Корабът от Осеберг, запазен викингски кораб, музей във Норвегия"><figcaption>Истински викингски кораб от Осеберг (Норвегия), IX в. Служил е и за погребение на знатна личност. <small>Автор: Petter Ulleland (Peulle) · лиценз CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Osebergskipet_2016.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>
+    <div id="srcB1" class="qblock"></div>
+    <div id="srcB2" class="qblock"></div>
+    <div id="srcB3" class="qblock"></div>
+  </div>
+</section>
+
+<!-- ===== КАРТАТА ===== -->
+<section class="card" id="map" data-tm="IX – XI в.|IX – XI в.|Западна Европа на картата">
+  <div class="dossier-tag navy">🗺 КАРТА НА ДЕТЕКТИВА · ФИГ. 9</div>
+  <h2>Франция, Англия и Германия през IX – XI в.</h2>
+  <p>Докосвай градовете, реките, морета и цветните държави. После натисни <b>„Пусни нашествията“</b> и гледай как пътуват викингите (тъмносини стрелки) и маджарите (червени).</p>
+  <div class="mapbox"><svg id="mapSvg" viewBox="0 18 400 362" role="img" aria-label="Карта на Западна Европа през IX – XI в.: Англия с Уесекс, херцогство Нормандия, кралство Франция с Ил дьо Франс, Свещената Римска империя, Унгария, Папската държава и норманските завоевания; походи на викингите и маджарите"></svg></div>
+  <div class="invbar">
+    <button class="btn gold" id="invBtn">▶ Пусни нашествията</button>
+    <button class="btn ghost small" id="invClear">Изчисти стрелките</button>
+  </div>
+  <p class="stepcap" id="invCap">Стрелките още не са пуснати.</p>
+  <div class="legrow" id="mapLegend"></div>
+  <div class="infobox" id="info"><h3>Избери точка или държава</h3><p>Тук ще се появи описание.</p></div>
+  <div class="chips" id="chips"></div>
+  <p class="note">Картата е опростена, границите са приблизителни. Направена е по фиг. 9 от учебника (с. 67): Франция, Англия и Германия през IX – XI в. Маршрутите на стрелките са схематични.</p>
+</section>
+
+<div class="chapter"><span class="num">2</span><span><b>Франция</b><small>843 – 987 г. · от Вердюн до Хуго Капет</small></span></div>
+
+<!-- ===== ДОСИЕ 2 ===== -->
+<section class="card" id="s2">
+  <div class="dossier-tag">ДОСИЕ №2</div>
+  <h2>Франция — установяването на династията на Капетингите</h2>
+  <div data-story>
+    <p data-tm="843|IX в.|Вердюн">През <span class="key">🔑 843 г.</span> във <b>Вердюн</b> Франкската империя е разделена между внуците на Карл Велики. От западната ѝ част възниква <b>Франция</b>, а от Източнофранкското кралство се обособява <b>Германия</b>. Третата част — Среднофранкското кралство — се оказва нетрайна и скоро се разпада. В европейския Запад се появяват нови държави.</p>
+    <p data-tm="900 – 987|X в.|Ил дьо Франс">Най-видима е <button class="term" data-t="razdrob">политическата раздробеност</button> в Западнофранкското кралство. В началото на X в. <b>Каролингите</b>, които го управляват, започват да губят реалната си власт. Нападенията на норманите принуждават аристокрацията да потърси закрилата на графовете от областта <b>Ил дьо Франс</b>, където е разположен <b>Париж</b>. Заради успехите им срещу нашествениците тяхната роля нараства.</p>
+    <p data-tm="987|X в.|Париж">През <span class="key">🔑 987 г.</span> един от тях — <b>Хуго Капет</b> — е избран за крал. Той поставя началото на нова <button class="term" data-t="dynasty">династия</button>, управлявала почти до края на Средновековието. Коронацията му отбелязва превръщането на Западнофранкското кралство във <b>Франция</b>.</p>
+    <p>В края на X в. реалната власт на Капетингите се простира само в Ил дьо Франс. В останалите части на държавата се разпореждат могъщи местни благородници. Те са <button class="term" data-t="vasal">васали</button> на краля, но водят самостоятелна политика и понякога пренебрегват волята му. Опрени на богатото си владение, на подкрепата на Църквата и на помощта на градовете, Капетингите започват постепенно да налагат властта си над непокорните васали.</p>
+  </div>
+  <div class="task">
+    <h3>👆 Как Капетингите стават крале? Докосвай стъпка по стъпка</h3>
+    <div class="chain" id="chain2">
+      <button data-n="0"><b>843 · Вердюн</b> · докосни</button>
+      <div class="arrow">↓</div>
+      <button data-n="1" disabled><b>Слабите Каролинги</b> · 🔒</button>
+      <div class="arrow">↓</div>
+      <button data-n="2" disabled><b>Графовете от Ил дьо Франс</b> · 🔒</button>
+      <div class="arrow">↓</div>
+      <button data-n="3" disabled><b>987 · Хуго Капет</b> · 🔒</button>
+      <div class="arrow">↓</div>
+      <button data-n="4" disabled><b>Борбата с васалите</b> · 🔒</button>
+    </div>
+  </div>
+  <button class="btn readbtn" data-done="s2" data-xp="10">✓ Прочетох досието · +10 XP</button>
+</section>
+
+<!-- ===== ЛЮБОПИТНО ===== -->
+<section class="card" id="curio" data-tm="987|X в.|Реймс и Париж">
+  <div class="dossier-tag gold">✨ ЛЮБОПИТНО ОТ УЧЕБНИКА</div>
+  <h2>Крале — чудотворци и кралят Артур</h2>
+  <p>Обърни двете плочки. Първата е за Франция, втората — за Англия.</p>
+  <div class="tiles" id="tilesM">
+    <button class="tile" data-tilem="0"><b>👑 Кралете — чудотворци</b>Докосни…</button>
+    <button class="tile" data-tilem="1"><b>⚔️ Сказанията за крал Артур</b>Докосни…</button>
+  </div>
+</section>
+
+<!-- ===== ДОСИЕ 3 ===== -->
+<div class="chapter"><span class="num">3</span><span><b>Германия</b><small>919 – 962 г. · от Хайнрих I до Отон I</small></span></div>
+<section class="card" id="s3">
+  <div class="dossier-tag">ДОСИЕ №3</div>
+  <h2>Свещената Римска империя — Германия</h2>
+  <div data-story>
+    <p data-tm="919|X в.|Източнофранкското кралство">Каролингите отстъпват властта си и в Източнофранкското кралство. В началото на X в. за крал е посочен <b>Хайнрих I Птицелов</b> (<span class="key">🔑 919 – 936</span>), основател на нова династия. В кралството има няколко силни херцози. Макар и формално подчинени на краля, те управляват земите си като самостоятелни владетели.</p>
+    <p>Пред Хайнрих I стоят две задачи: да подчини херцозите на своята власт и да спре нашествията на нормани и <button class="term" data-t="magyar">маджари</button>. Външната опасност принуждава херцозите да се обединят около него. Кралят създава силна <button class="term" data-t="cavalry">рицарска конница</button> и започва мащабно строителство на крепости и замъци из цяла Германия.</p>
+    <p data-tm="955|X в.|река Лех">Синът му <b>Отон I Велики</b> продължава политиката му. През <span class="key">🔑 955 г.</span> маджарите са разбити при река Лех и страната е спасена от набезите им.</p>
+    <p>За да обедини окончателно Германия, Отон I създава т.нар. <button class="term" data-t="church">„държавна Църква“</button>. Той раздава земи на висшите духовници срещу клетва, положена пред него. Те стават зависими от своя крал и се задължават да му оказват военна и парична помощ. Така влиянието на римския папа над германските духовници е ограничено. Отон I подчинява и част от италианските благородници.</p>
+    <p data-tm="962|X в.|Рим">Укрепването на властта му и военните му успехи го карат да поиска императорската корона. През <span class="key">🔑 962 г.</span> той е коронясан в <b>Рим</b> за император. Държавата, която обхваща Германия и Северна Италия, получава името <b>Свещена Римска империя</b>. Отон I се смята за наследник на Карл Велики, който отново възражда Римската империя.</p>
+  </div>
+  <div class="task">
+    <h3>⛪ Държавната Църква на Отон I (задача 3). Докосвай стъпка по стъпка</h3>
+    <div class="chain" id="chain3">
+      <button data-n="0"><b>1 · Земя за духовниците</b> · докосни</button>
+      <div class="arrow">↓</div>
+      <button data-n="1" disabled><b>2 · Клетва пред краля</b> · 🔒</button>
+      <div class="arrow">↓</div>
+      <button data-n="2" disabled><b>3 · Военна и парична помощ</b> · 🔒</button>
+    </div>
+    <p style="margin:12px 0 4px"><b>Какво печели и какво губи?</b> Обърни плочките.</p>
+    <div class="tiles" id="tilesC">
+      <button class="tile" data-tilec="0"><b>👑 Кралят печели</b>Докосни…</button>
+      <button class="tile" data-tilec="1"><b>⛪ Папата губи</b>Докосни…</button>
+    </div>
+  </div>
+  <button class="btn readbtn" data-done="s3" data-xp="10">✓ Прочетох досието · +10 XP</button>
+</section>
+
+<div class="chapter"><span class="num">4</span><span><b>Англия</b><small>802 – 1087 г. · от Егберт до Уилям Завоевателя</small></span></div>
+
+<!-- ===== ДОСИЕ 4 ===== -->
+<section class="card" id="s4">
+  <div class="dossier-tag">ДОСИЕ №4</div>
+  <h2>Английското кралство</h2>
+  <div data-story>
+    <p data-tm="802 – 839|IX в.|Британия">По време на Великото преселение на народите германските племена <b>англи, сакси и юти</b> нахлуват в Британия и създават свои държави. През първата половина на IX в. един от владетелите им — <b>Егберт</b> (<span class="key">🔑 802 – 839</span>) — ги обединява и поставя началото на <b>кралство Англия</b>. Помага му външната опасност — норманите, които опустошават целия остров и дори покоряват част от него.</p>
+    <p data-tm="871 – 899|IX в.|Уесекс">Най-успешна съпротива организира крал <b>Алфред Велики</b> (<span class="key">🔑 871 – 899</span>). Той създава нова войска и нанася няколко поражения на норманите. Алфред се слави и като образован владетел — по негова заповед е съставен първият общоанглийски сборник със закони.</p>
+    <p data-tm="14 окт. 1066|XI в.|Хейстингс">През втората половина на XI в. в Англия се разгаря ожесточена борба за престола. Сред претендентите е и <b>Гийом</b> — херцогът на Нормандия. В битката при Хейстингс на <span class="key">🔑 14 октомври 1066 г.</span> той печели категорична победа. Коронясан е за крал на Англия под името <b>Уилям Завоевателя</b> (<span class="key">🔑 1066 – 1087</span>). В същото време продължава да бъде и херцог на Нормандия, която е част от Френското кралство.</p>
+    <p>Кралят управлява с помощта на своите <button class="term" data-t="lord">лордове</button> — представители на висшата аристокрация, които участват в т.нар. <button class="term" data-t="witan">„Съвет на мъдрите“</button>. Местната власт е поверена на <button class="term" data-t="sheriff">шерифи</button>, които изпълняват военни и административни функции. По заповед на Уилям са описани всички владения в кралството в т.нар. <button class="term" data-t="domesday">„Книга на Страшния съд“</button>. По нея се определят данъците, които поданиците дължат на краля. Норманите от Франция оказват силно влияние върху традициите и нравите на английското общество.</p>
+  </div>
+  <div class="task">
+    <h3>👆 Пътят към норманска Англия. Докосвай стъпка по стъпка</h3>
+    <div class="chain" id="chain4">
+      <button data-n="0"><b>802 – 839 · Егберт</b> · докосни</button>
+      <div class="arrow">↓</div>
+      <button data-n="1" disabled><b>871 – 899 · Алфред</b> · 🔒</button>
+      <div class="arrow">↓</div>
+      <button data-n="2" disabled><b>1066 · Хейстингс</b> · 🔒</button>
+      <div class="arrow">↓</div>
+      <button data-n="3" disabled><b>Как управлява Уилям</b> · 🔒</button>
+    </div>
+  </div>
+  <button class="btn readbtn" data-done="s4" data-xp="10">✓ Прочетох досието · +10 XP</button>
+</section>
+
+<!-- ===== ГОБЛЕНЪТ ОТ БАЙО ===== -->
+<section class="card" id="bayeux" data-tm="1066|XI в.|от Нормандия до Хейстингс">
+  <div class="dossier-tag gold">🧵 ГОБЛЕНЪТ ОТ БАЙО</div>
+  <h2>Походът към Хейстингс — като средновековен комикс</h2>
+  <p>Гоблените разказват история в картини. Тук са 5 сцени, нарисувани <b>по мотиви</b> на гоблена от Байо (това не е копие). Докосни ‹ › и прегледай всички.</p>
+  <div class="tapv" id="tapv">
+    <svg class="sc on" data-sc="0" viewBox="0 0 300 150" role="img" aria-label="Нормандските кораби пресичат морето">
+      <rect width="300" height="150" fill="url(#lin)"/><rect width="300" height="10" fill="url(#bd)"/><rect y="140" width="300" height="10" fill="url(#bd)"/>
+      <path d="M0 108 Q15 100 30 108 T60 108 T90 108 T120 108 T150 108 T180 108 T210 108 T240 108 T270 108 T300 108" fill="none" stroke="#1B2A41" stroke-width="2"/>
+      <path d="M0 124 Q15 116 30 124 T60 124 T90 124 T120 124 T150 124 T180 124 T210 124 T240 124 T270 124 T300 124" fill="none" stroke="#9E1B32" stroke-width="2"/>
+      <use href="#sh" x="6" y="44" width="96" height="58"/><use href="#sh" x="100" y="38" width="100" height="62"/><use href="#sh" x="198" y="46" width="96" height="58"/>
+    </svg>
+    <svg class="sc" data-sc="1" viewBox="0 0 300 150" role="img" aria-label="Нормандците строят замък">
+      <rect width="300" height="150" fill="url(#lin)"/><rect width="300" height="10" fill="url(#bd)"/><rect y="140" width="300" height="10" fill="url(#bd)"/>
+      <path d="M0 128 H300" stroke="#5B6270" stroke-width="2"/>
+      <use href="#tw" x="110" y="52" width="86" height="86"/>
+      <use href="#ar" x="30" y="96" width="30" height="42"/><use href="#kn" x="196" y="86" width="64" height="52"/><use href="#sd" x="268" y="104" width="18" height="30"/>
+      <path d="M72 120 L90 100 M78 124 L100 106" stroke="#C9962B" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="sc" data-sc="2" viewBox="0 0 300 150" role="img" aria-label="Англичаните на хълма със стена от щитове">
+      <rect width="300" height="150" fill="url(#lin)"/><rect width="300" height="10" fill="url(#bd)"/><rect y="140" width="300" height="10" fill="url(#bd)"/>
+      <path d="M0 132 Q60 120 110 82 Q150 50 190 82 Q240 120 300 132 V140 H0Z" fill="#B7C0CC"/>
+      <g><use href="#sd" x="96" y="64" width="18" height="30"/><use href="#sd2" x="112" y="56" width="18" height="30"/><use href="#sd" x="128" y="50" width="18" height="30"/><use href="#sd2" x="144" y="48" width="18" height="30"/><use href="#sd" x="160" y="50" width="18" height="30"/><use href="#sd2" x="176" y="56" width="18" height="30"/><use href="#sd" x="192" y="64" width="18" height="30"/></g>
+      <line x1="150" y1="48" x2="150" y2="20" stroke="#5B6270" stroke-width="2"/><path d="M150 20 L176 26 L150 34Z" fill="#9E1B32"/>
+    </svg>
+    <svg class="sc" data-sc="3" viewBox="0 0 300 150" role="img" aria-label="Нормандските стрелци и конница атакуват">
+      <rect width="300" height="150" fill="url(#lin)"/><rect width="300" height="10" fill="url(#bd)"/><rect y="140" width="300" height="10" fill="url(#bd)"/>
+      <path d="M0 132 Q60 126 110 98 Q150 76 190 98 Q240 126 300 132 V140 H0Z" fill="#B7C0CC"/>
+      <use href="#ar" x="8" y="90" width="30" height="42"/><use href="#ar" x="40" y="92" width="30" height="42"/>
+      <path d="M44 96 Q90 40 130 78 M76 98 Q118 50 156 84" fill="none" stroke="#5B6270" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <use href="#kn" x="84" y="86" width="64" height="52"/><use href="#kn" x="140" y="82" width="64" height="52" transform="translate(0,0)"/>
+      <g><use href="#sd" x="222" y="62" width="18" height="30"/><use href="#sd2" x="238" y="62" width="18" height="30"/><use href="#sd" x="254" y="62" width="18" height="30"/><use href="#sd2" x="270" y="62" width="18" height="30"/></g>
+    </svg>
+    <svg class="sc" data-sc="4" viewBox="0 0 300 150" role="img" aria-label="Уилям на трона с корона">
+      <rect width="300" height="150" fill="url(#lin)"/><rect width="300" height="10" fill="url(#bd)"/><rect y="140" width="300" height="10" fill="url(#bd)"/>
+      <use href="#th" x="120" y="24" width="64" height="108"/>
+      <use href="#sd" x="62" y="92" width="18" height="30"/><use href="#sd2" x="84" y="92" width="18" height="30"/><use href="#sd" x="206" y="92" width="18" height="30"/><use href="#sd2" x="228" y="92" width="18" height="30"/>
+      <circle cx="40" cy="40" r="3" fill="#C9962B"/><circle cx="260" cy="40" r="3" fill="#C9962B"/>
+    </svg>
+  </div>
+  <div class="tapnav">
+    <button class="btn ghost small" id="tapPrev" aria-label="Предишна сцена">‹</button>
+    <div class="dots" id="tapDots"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="btn small" id="tapNext" aria-label="Следваща сцена">›</button>
+  </div>
+  <div class="infobox tapcap" id="tapCap"></div>
+  <div class="task">
+    <h3>📂 Досие: гобленът от Байо</h3>
+    <p style="margin:0">Средновековна <b>бродерия върху платно</b> с дължина <b>68 м</b> и ширина <b>0,5 м</b>. На него са изброидирани <b>над 70 сцени</b> от нормандското нашествие в Англия, което завършва с битката при Хейстингс. Освен произведение на изкуството гобленът е и <b>важен извор</b> за историята на Англия, за военната тактика и снаряжението (XI в.). <i>Забележка: други източници броят сцените по различен начин — например 58.</i></p>
+  </div>
+</section>
+
+<!-- ===== ИЗВОР А ===== -->
+<section class="card" id="srcA" data-tm="1066 – 1087|XI в.|Англия">
+  <div class="dossier-tag">🔎 УЛИКА: ИЗВОР А</div>
+  <h2>Какво пише нормандският летописец?</h2>
+  <div class="stage">
+    <b>📜 „История на нормандците“, Гийом дьо Жумиеж, XI в.</b>
+    <div class="quote">„Кралят, воден от мъдростта, която бележеше всички негови управленски действия, посети с изключителна грижа най-слабо защитените места в Англия. Изгради мощни замъци, за да потуши бунтовете на неприятелите, и разположи в тях елитни рицари, като им даде всякакви провизии и добра заплата. След като тази първа вълна от бунтове премина, кралят можеше да управлява английската монархия с по-голяма сила и увереност и да се наслади на своята слава…“</div>
+    <div id="srcA1" class="qblock"></div>
+    <div id="srcA2" class="qblock"></div>
+    <div id="srcA3" class="qblock"></div>
+  </div>
+</section>
+
+<!-- ===== ПЛЪЗГАЧ ===== -->
+<section class="card" id="div" data-tm="843 – 1066|IX – XI в.|Западна Европа">
+  <div class="dossier-tag navy">🧭 ПЛЪЗГАЧ ВЪВ ВРЕМЕТО</div>
+  <h2>От една империя към три държави</h2>
+  <p>Плъзни ползунката и виж как Франкската империя на Карл Велики се превръща в Франция, Германия и Англия.</p>
+  <div class="mapbox"><svg id="divSvg" viewBox="0 18 400 362" role="img" aria-label="Карта на промените на границите: 843 Вердюн, 962 Свещена Римска империя, 987 Франция, 1066 норманска Англия"></svg></div>
+  <input type="range" id="divRange" min="0" max="3" step="1" value="0" aria-label="Година на картата">
+  <div class="yrlab four" id="divLab"><span>843<br>Вердюн</span><span>962<br>Свещена Римска империя</span><span>987<br>Франция</span><span>1066<br>норманска Англия</span></div>
+  <div class="row" style="margin-top:10px"><button class="btn gold" id="divNext">Следваща година →</button></div>
+  <div class="infobox" id="divCap" style="margin-top:10px"></div>
+</section>
+
+<!-- ===== КОЙ УПРАВЛЯВА НАИСТИНА ===== -->
+<section class="card" id="rule" data-tm="1000 – 1100|XI в.|Франция, Германия, Англия">
+  <div class="dossier-tag navy">⚖️ ЗАДАЧА 4 ОТ УЧЕБНИКА</div>
+  <h2>Кой управлява наистина?</h2>
+  <p>Задачата пита: „Защо в Англия кралската власт е най-силна в сравнение с останалите западноевропейски държави?“ За всяко твърдение избери къде е вярно. Около 1000 – 1100 г.</p>
+  <div class="game" id="ruleGame"></div>
+  <div class="rule-final" id="ruleFinal">
+    <h3 style="margin-top:14px">Сравнение</h3>
+    <div class="cmp3">
+      <div><b>🇫🇷 Франция</b>Реалната власт на краля — само в Ил дьо Франс. Могъщи васали, които водят самостоятелна политика.</div>
+      <div><b>🇩🇪 Германия (Свещената Римска империя)</b>Кралят подчинява херцозите чрез рицарска конница, крепости и „държавна Църква“.</div>
+      <div><b>🇬🇧 Англия</b>Замъци с войници на краля, шерифи на местно ниво, лордове в Съвета на мъдрите и Книга на Страшния съд за данъците.</div>
+    </div>
+    <div class="infobox" style="margin-top:10px"><h3>Изводът</h3><p>В Англия кралят има най-силна власт, защото Уилям идва като завоевател и сам изгражда управлението: замъци, шерифи, описани владения и ясни данъци. Във Франция кралят е слаб, а в Германия властта се държи с договорки с херцозите и духовниците.</p></div>
+  </div>
+</section>
+
+<section class="card" id="conclusion" data-tm="1066|XI в.|Англия">
+  <div class="dossier-tag navy">🧭 ИЗВОДЪТ</div>
+  <h2>Три държави и един натиск</h2>
+  <p>През VIII – XI в. европейският Запад трудно устоява на новите нашественици — норманите. Техният натиск довежда до обособяването на Франция, Германия и Англия. Във Франция кралската власт е все още слаба. В германските земи е създадена Свещената Римска империя. През XI в. нормандски херцог се възкачва на английския престол и кралската власт в Англия става по-силна, отколкото в другите страни от Запада.</p>
+</section>
+
+<!-- ===== МИНИ ВРЕМЕВА ЛИНИЯ ===== -->
+<section class="card" id="tl">
+  <div class="dossier-tag navy">⏳ ЛИНИЯ НА ВРЕМЕТО</div>
+  <h2>Подреди събитията</h2>
+  <p>Хвани ☰ и плъзни събитието или използвай стрелките ▲▼. Най-ранното е горе.</p>
+  <ol class="sortl" id="sortl"></ol>
+  <div class="row"><button class="btn gold" id="tlCheck">Провери подредбата</button></div>
+  <div class="fb" id="tlFb"></div>
+</section>
+
+<section class="card" id="par">
+  <div class="dossier-tag navy">🇧🇬 ПО СЪЩОТО ВРЕМЕ У НАС</div>
+  <h2>Какво става в България?</h2>
+  <p>Лентата на времето в учебника показва и български дати. Докато на Запад се раждат Франция, Германия и Англия, в България се случва това (връзка с Урок 17):</p>
+  <div class="tiles" id="tilesP">
+    <button class="tile" data-tilep="0"><b>🔑 893 – 927</b>Докосни…</button>
+    <button class="tile" data-tilep="1"><b>🔑 927 – 969</b>Докосни…</button>
+    <button class="tile" data-tilep="2"><b>🔑 1018</b>Докосни…</button>
+  </div>
+</section>
+
+<section class="card" id="cent">
+  <div class="dossier-tag navy">🔢 КОЙ ВЕК Е?</div>
+  <h2>От година към век</h2>
+  <p>Подсказка: годините от 801 до 900 са IX в., от 901 до 1000 — X в., от 1001 до 1100 — XI в.</p>
+  <div id="centQs"></div>
+</section>
+
+<!-- ===== ЗАГАДКА ===== -->
+<section class="card" id="puzzle" data-tm="1066|XI в.|Хейстингс">
+  <div class="dossier-tag gold">🧩 ЗАГАДКАТА</div>
+  <h2>Кой лъже?</h2>
+  <p>Трима свидетели разказват за 1066 г. Двама казват само част от истината и гледат от своя страна. Само <b>един</b> описва събитията пълно. Познай кой!</p>
+  <div class="stage">
+    <p style="margin-top:0"><b>👤 Нормандски летописец:</b> „Бог даде победата на Гийом, защото правото беше негово. Английският крал бе клетвопрестъпник и получи наказанието си.“</p>
+    <p><b>👤 Английски монах:</b> „Страшно време настъпи. Чужденци дойдоха отвъд морето и нашата земя изгуби краля си и свободата си.“</p>
+    <p style="margin-bottom:0"><b>👤 Съвременен историк:</b> „През 1066 г. в борбата за английския престол херцог Гийом от Нормандия печели битката при Хейстингс и е коронясан за крал. Той остава и херцог на Нормандия, която е част от Френското кралство.“</p>
+  </div>
+  <div class="opts" id="liars"></div>
+  <div class="fb" id="liarFb"></div>
+</section>
+
+<!-- ===== РОЛЯ ===== -->
+<section class="card" id="role" data-tm="988|X в.|Париж">
+  <div class="dossier-tag">🎭 РОЛЯ</div>
+  <h2>Ти си пратеник на Хуго Капет</h2>
+  <p class="note">⚠️ Ситуацията е <b>измислена</b>. Фактите са по учебника.</p>
+  <div data-story>
+    <p>Годината е 988. Кралят те изпраща при един непокорен васал, който води самостоятелна политика и пренебрегва волята на краля.</p>
+  </div>
+  <div class="task">
+    <h3>👆 Първа задача</h3>
+    <div id="roleQ1" class="qblock"></div>
+    <h3 style="margin-top:14px">👆 Втора задача</h3>
+    <div id="roleQ2" class="qblock"></div>
+  </div>
+</section>
+
+<!-- ===== КАРТИ ===== -->
+<section class="card" id="people" data-tm="IX – XI в.|·|галерията">
+  <div class="dossier-tag gold">🃏 ДОСИЕТА НА ЛИЧНОСТИТЕ</div>
+  <h2>Моята колекция</h2>
+  <p>Картите се отключват, докато минаваш през урока. Докосни отключена карта, за да я обърнеш. Така ги ползваш и като флашкарти.</p>
+  <div class="pcards" id="pcards"></div>
+  <p id="pcount" style="font-weight:700;color:var(--red-2);margin-bottom:0"></p>
+</section>
+
+<!-- ===== СНИМКИ ===== -->
+<section class="card" id="photos">
+  <div class="dossier-tag">📷 ВЕЩЕСТВЕНИ ДОКАЗАТЕЛСТВА</div>
+  <h2>Какво щеше да видиш, ако беше там</h2>
+  <div class="gallery">
+    <figure>
+      <img class="tall" loading="lazy" src="images/bayeux-hastings.jpg" alt="Нормандски рицари и стрелци в битката при Хейстингс, сцена от гоблена от Байо">
+      <figcaption>Нормандски рицари и стрелци в битката при Хейстингс. Сцена от гоблена от Байо, XI в. (в учебника е № 13).<small>Автор: Myrabella (снимка) · оригиналът е от XI в., обществено достояние · <a href="https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene51_Battle_of_Hastings_Norman_knights_and_archers.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+    <figure>
+      <img class="tall" loading="lazy" src="images/tauar-london.jpg" alt="Тауър в Лондон, видян от река Темза">
+      <figcaption>Тауър в Лондон (Бялата кула). Започнат е при Уилям Завоевателя към 1078 г., днес е част от световното културно наследство на ЮНЕСКО (в учебника е № 8).<small>Автор: Bob Collowân · лиценз CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Tower_of_London_viewed_from_the_River_Thames.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== ЗНАЕШ ЛИ, ЧЕ ===== -->
+<section class="card" id="dyk" data-tm="XI в.|·|архивите на детектива">
+  <div class="dossier-tag gold">💡 ЗНАЕШ ЛИ, ЧЕ…</div>
+  <h2>Тайни от архива</h2>
+  <div class="dyk" data-story>
+    <div data-i="🏰">Тауър в Лондон се строи от Уилям Завоевателя от около 1078 г. Бялата кула е висока около 27 м и днес е част от световното културно наследство на ЮНЕСКО.</div>
+    <div data-i="⚡">Бог Один е бил почитан в Скандинавия. От името му идва английската дума „Wednesday“ (сряда) — „денят на Воден“, както англосаксите наричат Один.</div>
+    <div data-i="🧭">Думата „нормани“ означава „северни хора“. Затова областта, на която се заселват, се нарича Нормандия — „земята на северняците“.</div>
+    <div data-i="🗣">След 1066 г. френският е езикът на английския двор и английският взема хиляди френски думи. Така животното се казва „cow“ (староанглийска дума), а месото му — „beef“ (френска дума).</div>
+    <div data-i="⛰">Битката при Хейстингс всъщност се води на хълм на около 10 км от града, там, където днес е градчето Батъл („Битка“ на английски).</div>
+  </div>
+  <button class="btn readbtn" data-done="dyk" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ТВОРЧЕСКА ЗАДАЧА ===== -->
+<section class="card" id="draw">
+  <div class="dossier-tag">🎨 ТВОРЧЕСКА ЗАДАЧА</div>
+  <h2>Нарисувай в стил „гоблен от Байо“</h2>
+  <p>Нарисувай на лист своя сцена като от гоблена: кораби, рицари или замък, с цветна рамка отгоре и отдолу. Или нарисувай <b>щит с герб</b> — избери цветове и знак (лъв, кръст, дракон) и кажи на какво е символ.</p>
+  <button class="btn ghost readbtn" data-done="draw" data-xp="10">✓ Нарисувах · +10 XP</button>
+</section>
+
+<!-- ===== ЕЗИКОВ ЪГЪЛ ===== -->
+<section class="card" id="eng">
+  <div class="dossier-tag navy">🇬🇧 ENGLISH CORNER</div>
+  <h2>Words of the day</h2>
+  <p style="font-size:.95rem">Докосни 🔊, за да чуеш думата и изречението.</p>
+  <div class="vocab" id="vocabEn"></div>
+  <div class="hola" style="margin-top:18px">
+    <h3 style="color:#B0452E">¡Hola! 🇪🇸 Бонус на испански</h3>
+    <div class="vocab" id="vocabEs"></div>
+  </div>
+  <h3 style="margin-top:18px">🌳 Думи с история</h3>
+  <p style="font-size:.95rem;margin-top:0">Една дума, много езици. Докосни всяка карта, за да видиш „дървото“.</p>
+  <div class="etym" id="etym"></div>
+</section>
+
+<!-- ===== ТЕСТ ===== -->
+<section class="card" id="quiz">
+  <div class="dossier-tag">🎯 ПРОВЕРИ СЕ</div>
+  <h2>Изпитът на детектива</h2>
+  <p>3 нива по 3 въпроса. Всяко ниво отключва следващото. Грешните въпроси се връщат в края на нивото.</p>
+  <div class="pathwrap"><div class="path" id="path2">
+    <button class="node" data-lvl="0">1<span>Чирак</span></button>
+    <button class="node" data-lvl="1" disabled>2<span>Хронист</span></button>
+    <button class="node" data-lvl="2" disabled>3<span>Главен детектив</span></button>
+  </div></div>
+  <div id="qArea"></div>
+
+  <h3 style="margin-top:18px">🃏 Флашкарти</h3>
+  <p style="font-size:.95rem;margin-top:0">Докосни картата, за да я обърнеш.</p>
+  <div class="flash" id="flash"><div class="flash-in"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div></div>
+  <div class="row"><button class="btn ghost small" id="fPrev">← Назад</button><span id="fNum" style="flex:1;text-align:center;color:var(--muted)"></span><button class="btn ghost small" id="fNext">Напред →</button></div>
+</section>
+
+<!-- ===== РАЗКРИВАНЕ ===== -->
+<section class="card reveal" id="reveal" data-tm="1066|XI в.|Хейстингс">
+  <div class="dossier-tag">🔓 РАЗКРИВАНЕ</div>
+  <h2>Как потомък на нашественици става крал на Англия и остава васал на френския крал?</h2>
+  <p id="revealLock">Събери 4-те улики, за да отключиш разкриването.</p>
+  <div id="revealBody" style="display:none;text-align:left">
+    <p>Погледни уликите. Кое обяснение е вярно?</p>
+    <div class="opts" id="suspects"></div>
+    <div class="fb" id="revealFb"></div>
+  </div>
+  <div class="stamp" id="stamp">СЛУЧАЯТ Е РАЗКРИТ!</div>
+  <h3 style="margin-top:14px">Твоите значки</h3>
+  <div class="badges" id="badges"></div>
+  <p id="finalXp" style="margin-top:12px;font-weight:700;color:var(--red-2)"></p>
+</section>
+
+<!-- ===== ЗАПОМНИ ===== -->
+<section class="card" id="sum" data-tm="2026|XXI в.|обратно в Бургас">
+  <div class="dossier-tag">📌 ЗАПОМНИ</div>
+  <h2>Най-важното от урока</h2>
+  <div class="keydates">
+    <span><b>🔑 802 – 839</b> · крал Егберт, начало на кралство Англия</span>
+    <span><b>🔑 843</b> · Вердюнски договор — разделяне на Франкската империя</span>
+    <span><b>🔑 871 – 899</b> · Алфред Велики</span>
+    <span><b>🔑 919 – 936</b> · Хайнрих I Птицелов</span>
+    <span><b>🔑 955</b> · разбиване на маджарите при река Лех</span>
+    <span><b>🔑 962</b> · Отон I е коронясан за император</span>
+    <span><b>🔑 987</b> · начало на кралство Франция (Хуго Капет, 987 – 996)</span>
+    <span><b>🔑 14.X.1066</b> · битката при Хейстингс</span>
+    <span><b>🔑 1066 – 1087</b> · Уилям I Завоевателя</span>
+  </div>
+  <ol class="sum" id="sumList">
+    <li>Викингите (норманите) от Скандинавия нападат Западна Европа от края на VIII в. Западнофранкският крал им отстъпва земи, където е създадено <b>херцогство Нормандия</b>. Норманите усвояват езика и обичаите на местните и приемат християнството.</li>
+    <li>През <b>843 г.</b> във Вердюн Франкската империя е разделена между внуците на Карл Велики: от западната част възниква Франция, от Източнофранкското кралство — Германия, а Среднофранкското кралство се разпада.</li>
+    <li>През <b>987 г.</b> графът от Ил дьо Франс <b>Хуго Капет</b> е избран за крал и започва династията на Капетингите. В края на X в. реалната им власт е само в Ил дьо Франс, но постепенно подчиняват васалите си с помощта на Църквата, градовете и богатото си владение.</li>
+    <li><b>Хайнрих I Птицелов</b> подчинява херцозите и строи крепости. Синът му <b>Отон I Велики</b> разбива маджарите (<b>955 г.</b>), създава „държавна Църква“ и през <b>962 г.</b> е коронясан за император — държавата е наречена <b>Свещена Римска империя</b>.</li>
+    <li>Англия е обединена от <b>Егберт</b>, а <b>Алфред Велики</b> организира съпротива срещу норманите и дава първия общоанглийски сборник със закони.</li>
+    <li>На <b>14 октомври 1066 г.</b> <b>Гийом</b>, херцог на Нормандия, печели при <b>Хейстингс</b> и е коронясан като <b>Уилям Завоевателя</b>, като остава и херцог на Нормандия. Управлява с лордове, шерифи и „Книга на Страшния съд“. Гобленът от Байо е важен извор за тези събития.</li>
+    <li><b>Изводът:</b> нормандският натиск довежда до Франция, Германия и Англия. Кралската власт е слаба във Франция, силна в Англия, а в германските земи е създадена Свещената Римска империя.</li>
+  </ol>
+  <details>
+    <summary>📄 Текст за копиране (Google Docs / печат)</summary>
+    <textarea class="plain" id="plain" readonly></textarea>
+    <button class="btn small" id="copyBtn" style="margin-top:8px">📋 Копирай текста</button>
+  </details>
+</section>
+
+<!-- ===== ЗА РОДИТЕЛЯ ===== -->
+<section class="card" id="parent">
+  <details>
+    <summary>👤 За родителя: какво е добавено и източници</summary>
+    <p style="font-size:.92rem">Обхват: учебник „История и цивилизации“ за 6. клас, изд. „Просвета Плюс“ (Е. Михайлова и др.), урок 18, с. 64 – 67 (с лентата на времето от с. 65). Извън учебника: годините на Хуго Капет и Хайнрих I по лентата, българските дати по същата лента, датата на коронацията на Уилям (25.XII.1066) и мястото на битката (хълм Сенлак, днес Батъл), фактите в „Знаеш ли, че…“ (Один и „сряда“, „нормани“ = „северни хора“, френски думи в английския), картите на личностите, етимологиите и бележките под „Любопитно“ (че чудесата на кралете са вярване, а Артур е легендарен герой). Гобленът в урока е нарисуван по мотиви от автора на урока, не е копие. Сцените за жертвоприношение не са показвани, а в учебника то е упоменато с едно изречение.</p>
+    <p style="font-size:.92rem"><b>Разминавания, които проверих:</b> (1) Тауър: традиционно строежът започва ок. 1078 г. (дървесни пръстени дават 1075 – 1079); Бялата кула е висока около 27 м (източниците дават 27 – 27,5 м). (2) Гоблен от Байо: 68,38 × 0,5 м ✓; бродерия, не истински гоблен; сцените са над 70 по учебника, а други източници дават 58 или 75 според начина на броене. (3) Егберт (802 – 839) е крал на Уесекс; учебникът го отбелязва като начало на кралство Англия, обикновено единен крал на цяла Англия се смята Етелстан (927 г.) — следвам учебника. (4) Хейстингс: 14 октомври 1066 г. ✓. (5) „Книга на Страшния съд“ е съставена през 1086 г. (не е в учебника). (6) Етимологията на „крал“ от Карл Велики е най-разпространеното обяснение, но не е напълно безспорна — в урока е отбелязано. (7) Подписът към изображението на Хуго Капет и Кръглата маса е по мотиви на средновековни миниатюри, а не като в учебника.</p>
+    <ul class="src">
+      <li><a href="https://www.hrp.org.uk/tower-of-london/explore/white-tower/" target="_blank" rel="noopener">Историческите кралски дворци: Бялата кула</a> · <a href="https://en.wikipedia.org/wiki/White_Tower_(Tower_of_London)" target="_blank" rel="noopener">White Tower</a> · <a href="https://www.britannica.com/summary/Tower-of-London" target="_blank" rel="noopener">Britannica: Tower of London</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Bayeux_Tapestry" target="_blank" rel="noopener">Bayeux Tapestry</a> · <a href="https://www.britannica.com/topic/Bayeux-Tapestry" target="_blank" rel="noopener">Britannica</a> · <a href="https://www.history.com/articles/bayeux-tapestry-facts-england-battle-hastings" target="_blank" rel="noopener">History.com</a></li>
+      <li>Етимологии: <a href="https://en.wiktionary.org/wiki/Reconstruction:Proto-Slavic/kor%C4%BE%D1%8C" target="_blank" rel="noopener">*korľь (крал)</a> · <a href="https://ojs.zrc-sazu.si/sjsls/article/view/13497/11843" target="_blank" rel="noopener">Slovene Linguistic Studies: Charlemagne and All the King’s Men</a> · <a href="https://en.wiktionary.org/wiki/herizogo" target="_blank" rel="noopener">herizogo</a> · <a href="https://en.wikipedia.org/wiki/Herzog" target="_blank" rel="noopener">Herzog</a> · <a href="https://en.wikipedia.org/wiki/Sheriff" target="_blank" rel="noopener">Sheriff</a> · <a href="https://en.wiktionary.org/wiki/Ritter" target="_blank" rel="noopener">Ritter</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Hugh_Capet" target="_blank" rel="noopener">Hugh Capet</a> · <a href="https://en.wikipedia.org/wiki/Otto_I,_Holy_Roman_Emperor" target="_blank" rel="noopener">Otto I</a> · <a href="https://en.wikipedia.org/wiki/Alfred_the_Great" target="_blank" rel="noopener">Alfred the Great</a> · <a href="https://en.wikipedia.org/wiki/Battle_of_Hastings" target="_blank" rel="noopener">Battle of Hastings</a> · <a href="https://en.wikipedia.org/wiki/Domesday_Book" target="_blank" rel="noopener">Domesday Book</a></li>
+    </ul>
+  </details>
+</section>
+
+<p style="text-align:center;margin:10px 0 0"><a href="index.html">← Към всички уроци</a></p>
+
+</main>
+
+<div class="audiobar" id="audiobar">
+  <div class="audiobar-in">
+    <button class="btn small" id="aPause" aria-label="Пауза">⏸</button>
+    <button class="btn ghost small" id="aStop" aria-label="Спри">⏹</button>
+    <span class="t" id="aText">Чета…</span>
+    <select id="aRate" aria-label="Скорост"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><h3 id="sheetT"></h3><p id="sheetD" style="margin:0 0 12px"></p><button class="btn ghost small" id="sheetClose">Разбрах</button></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ================= ЗАПАЗЕН НАПРЕДЪК (localStorage) ================= */
+var SAVE_KEY='ist6-urok18-v1';
+var SAVED=null;
+try{var _raw=localStorage.getItem(SAVE_KEY);if(_raw)SAVED=JSON.parse(_raw)}catch(e){SAVED=null}
+var EX=(SAVED&&SAVED.ex)||{};
+var booted=false;
+function tlOrderNow(){return (typeof sortl!=='undefined'&&sortl)?$$('.sitem',sortl).map(function(li){return +li.getAttribute('data-i')}):(EX.tlOrder||[])}
+function saveNow(){
+  if(!booted)return;
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({S:S,ex:{
+      tSeen:tSeen,tmSeen:tmSeen,tcSeen:tcSeen,tpSeen:tpSeen,chain2N:chain2N,chain3N:chain3N,chain4N:chain4N,
+      invDone:invDone,divCur:divCur,divReach:divReach,tapSeen:tapSeen,tapCur:tapCur,ruleSeen:ruleSeen,
+      heard:heard,ySeen:ySeen,fI:fI,jumped:jumped,
+      tlOrder:tlOrderNow(),tlSolved:sortl.classList.contains('sorted'),tlTries:tlTries
+    }}))
+  }catch(e){}
+}
+function resetLesson(){
+  if(!window.confirm('Всичко в този урок ще започне отначало: XP, значките и решените нива. Другите уроци не се пипат. Продължаваме ли?'))return;
+  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+  location.reload();
+}
+
+/* ================= STATE ================= */
+var S={xp:0,done:{},badges:{},seen:{},pseen:{},clues:{},cards:{},flags:{},quizDone:[false,false,false],quizFirst:0,solved:false};
+if(SAVED&&SAVED.S){for(var _sk in S){if(SAVED.S[_sk]!==undefined)S[_sk]=SAVED.S[_sk]}}
+var GOALS=['s1','s2','s3','s4','dyk'];
+var FLAGS=['jump','tilesA','srcB','map','inv','chain2','tilesM','chain3','tilesC','chain4','bayeux','srcA','div','rule','tl','par','cent','puzzle','role'];
+function progress(){
+  var n=0,tot=GOALS.length+FLAGS.length+4;
+  GOALS.forEach(function(k){if(S.done[k])n++});
+  FLAGS.forEach(function(k){if(S.flags[k])n++});
+  S.quizDone.forEach(function(d){if(d)n++}); if(S.solved)n++;
+  $('#progBar').style.width=Math.min(100,Math.round(n/tot*100))+'%';
+  saveNow();
+}
+function flag(k){if(S.flags[k])return false;S.flags[k]=true;progress();return true}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function addXP(n,msg){S.xp+=n;$('#xp').textContent=S.xp;var b=$('#xpBox');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast('+'+n+' XP'+(msg?' · '+msg:''));progress()}
+
+/* ================= TIME MACHINE ================= */
+function setDial(el,val){if(el.textContent===val)return;el.textContent=val;el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')}
+function setTM(y,c,p){setDial($('#tmY'),y);setDial($('#tmC'),c);setDial($('#tmP'),p)}
+var jumped=EX.jumped||false;
+$('#jumpBtn').addEventListener('click',function(){
+  if(jumped)return;jumped=true;
+  var b=$('#jumpBtn');b.disabled=true;var t0=null,dur=1400,from=2026,to=1066;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);
+    $('#dY').textContent=Math.round(from-(from-to)*e);
+    if(k<1)requestAnimationFrame(step);else{
+      setDial($('#dC'),'XI в.');setDial($('#dP'),'Хейстингс, южното крайбрежие на Англия');setTM('1066','XI в.','Хейстингс');
+      b.textContent='✓ Пристигна в 1066 г.';b.classList.add('done');if(flag('jump'))addXP(5,'Скок във времето!');
+      setTimeout(function(){$('#case').scrollIntoView({behavior:'smooth',block:'start'})},500);
+    }}
+  requestAnimationFrame(step);
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(en){
+    if(en.isIntersecting&&!(en.target.id==='machine'&&!jumped)){var v=en.target.getAttribute('data-tm').split('|');setTM(v[0],v[1],v[2])}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  $$('[data-tm]').forEach(function(s){io.observe(s)});
+}
+
+/* ================= BADGES ================= */
+var BADGES=[
+  {id:'detective',ic:'🕵️',n:'Детектив',d:'Прочети всички досиета и архива'},
+  {id:'cartograph',ic:'🗺',n:'Картограф',d:'Открий всички места на картата'},
+  {id:'critic',ic:'🔎',n:'Критик на изворите',d:'Разпитай двата извора'},
+  {id:'invasion',ic:'⛵',n:'Свидетел на нашествията',d:'Пусни стрелките на викингите и маджарите'},
+  {id:'empire',ic:'🧭',n:'От империя към държави',d:'Мини през всички години на плъзгача'},
+  {id:'weaver',ic:'🧵',n:'Тъкач на истории',d:'Разгледай всички сцени от гоблена'},
+  {id:'ruler',ic:'⚖️',n:'Съдия на властта',d:'Реши кой управлява наистина'},
+  {id:'chrono',ic:'⏳',n:'Хронист',d:'Подреди линията на времето'},
+  {id:'epoch',ic:'🔢',n:'Майстор на вековете',d:'Познай века на всяка година'},
+  {id:'collector',ic:'🃏',n:'Колекционер',d:'Отключи всички карти-личности'},
+  {id:'chief',ic:'👑',n:'Главен детектив',d:'Поне 8 от 9 верни от първи опит'}
+];
+function renderBadges(){
+  $('#badges').innerHTML=BADGES.map(function(b){return '<div class="badge'+(S.badges[b.id]?' on':'')+'"><span class="ic">'+b.ic+'</span><b>'+b.n+'</b>'+b.d+'</div>'}).join('');
+  $('#bCount').textContent=Object.keys(S.badges).length;$('#bTot').textContent=BADGES.length;
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;var b=BADGES.filter(function(x){return x.id===id})[0];renderBadges();setTimeout(function(){toast('🏅 Нова значка: '+b.n)},900);progress()}
+
+/* ================= КАРТИ-ЛИЧНОСТИ ================= */
+var CARDS=[
+  {id:'egbert',n:'Егберт',y:'802 – 839',av:'🏴',sp:'⚡ Обединява англосаксонските държави',how:'Прочети Досие №4',back:'Владетел на англосаксонско кралство, който обединява държавите на англи, сакси и юти и поставя началото на кралство Англия (по учебника). Помага му външната опасност — норманите. Той е дядо на Алфред Велики.'},
+  {id:'alfred',n:'Алфред Велики',y:'871 – 899',av:'📚',sp:'⚡ Нова войска и първи закони',how:'Прочети Досие №4',back:'Крал, който организира най-успешната съпротива срещу норманите, създава нова войска и нанася няколко поражения. Слави се като образован владетел — по негова заповед е съставен първият общоанглийски сборник със закони. Единственият английски владетел с прозвище „Велики“.'},
+  {id:'heinrich',n:'Хайнрих I Птицелов',y:'919 – 936',av:'🏇',sp:'⚡ Крепости срещу нашествията',how:'Прочети Досие №3',back:'Основател на нова династия в Източнофранкското кралство. Подчинява херцозите, създава силна рицарска конница и започва мащабно строителство на крепости и замъци. Прозвището „Птицелов“ идва от предание, че са му съобщили избора за крал, докато залавял птици.'},
+  {id:'otto',n:'Отон I Велики',y:'коронясан 962',av:'👑',sp:'⚡ Император и победител над маджарите',how:'Прочети Досие №3',back:'Синът на Хайнрих I. През 955 г. разбива маджарите при река Лех. Създава „държавна Църква“, за да обедини Германия, и през 962 г. е коронясан в Рим за император (2 февруари 962 г.). Държавата му е Свещената Римска империя.'},
+  {id:'hugo',n:'Хуго Капет',y:'987 – 996',av:'⚜️',sp:'⚡ Първият крал на Франция',how:'Прочети Досие №2',back:'Граф от областта Ил дьо Франс, избран за крал през 987 г. Основава династията на Капетингите — тя управлява Франция почти до края на Средновековието. Прякото му потекло управлява до 1328 г.'},
+  {id:'william',n:'Уилям Завоевателя',y:'1066 – 1087',av:'🏰',sp:'⚡ Херцог на Нормандия и крал на Англия',how:'Прочети Досие №4 и гоблена',back:'Гийом, херцог на Нормандия, печели битката при Хейстингс (14 октомври 1066 г.) и е коронясан за крал на Англия. Остава и херцог на Нормандия — част от Френското кралство. Строи замъци (началото на Тауър, ок. 1078 г.) и заповядва да се опишат владенията в Книгата на Страшния съд.'}
+];
+function renderCards(){
+  $('#pcards').innerHTML=CARDS.map(function(c){var on=S.cards[c.id];
+    return '<button class="pcard'+(on?'':' locked')+'" data-c="'+c.id+'"><div class="pcard-in"><div class="pface pfront"><div class="av">'+(on?c.av:'❔')+'</div><b>'+(on?c.n:'Заключена карта')+'</b><small>'+(on?c.y:'🔒')+'</small><div class="sp">'+(on?c.sp:'Как се отключва: '+c.how)+'</div></div><div class="pface pback"><b>'+c.n+'</b>'+c.back+'</div></div></button>'}).join('');
+  $$('.pcard').forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('locked')){toast('🔒 '+CARDS.filter(function(c){return c.id===b.getAttribute('data-c')})[0].how);return}b.classList.toggle('flip')})});
+  var n=Object.keys(S.cards).length;$('#pcount').textContent='Отключени: '+n+' от '+CARDS.length;
+}
+function unlockCard(id){if(S.cards[id])return;S.cards[id]=true;renderCards();var el=$('.pcard[data-c="'+id+'"]');if(el)el.classList.add('new');
+  var c=CARDS.filter(function(x){return x.id===id})[0];setTimeout(function(){toast('🃏 Нова карта: '+c.n)},1200);addXP(3);
+  if(Object.keys(S.cards).length===CARDS.length)award('collector');}
+renderCards();
+
+/* ================= CLUES ================= */
+var CLUES={
+  1:'Викингите от Севера нападат Запада. Западнофранкският крал им отстъпва земи — херцогство Нормандия. Те приемат езика и християнството.',
+  2:'От Франкската империя (Вердюн, 843) възниква Франция. През 987 г. Хуго Капет става крал, а васалите са могъщи.',
+  3:'Хайнрих I и Отон I укрепват Германия. През 962 г. Отон I е коронясан за император — Свещената Римска империя.',
+  4:'През 1066 г. херцогът на Нормандия печели при Хейстингс и става крал Уилям, като остава херцог — част от Френското кралство.'
+};
+var CLUE_FOR={s1:1,s2:2,s3:3,s4:4};
+var CARD_FOR={s2:['hugo'],s3:['heinrich','otto'],s4:['egbert','alfred']};
+function giveClue(n){if(S.clues[n])return;S.clues[n]=true;var el=$('.clue[data-clue="'+n+'"]');el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n];toast('🔎 Нова улика!');checkReveal()}
+
+/* ================= READ BUTTONS ================= */
+$$('[data-done]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-done'); if(S.done[k])return;
+    S.done[k]=true; b.classList.add('done'); b.disabled=true; b.textContent='✓ Готово';
+    addXP(+b.getAttribute('data-xp'));
+    if(CLUE_FOR[k])setTimeout(function(){giveClue(CLUE_FOR[k])},700);
+    if(CARD_FOR[k])CARD_FOR[k].forEach(function(id,i){setTimeout(function(){unlockCard(id)},1000+i*1500)});
+    if(GOALS.every(function(x){return S.done[x]}))award('detective');
+  });
+});
+
+/* ================= GLOSSARY ================= */
+var G={
+  normani:['Викинги (нормани)','Морски воини и търговци от Скандинавия. „Нормани“ означава „северни хора“. Нападат крайбрежията и реките на Западна Европа, а част от тях се заселват там.'],
+  razdrob:['Политическа раздробеност','Състояние, при което държавата е разпокъсана на области, управлявани от могъщи благородници, а кралят има малко реална власт.'],
+  dynasty:['Династия','Владетели от един и същи род, които предават властта от баща на син.'],
+  vasal:['Васал','Благородник, който получава земя от по-силен господар (краля) и се заклева да му е верен и да му помага във война.'],
+  magyar:['Маджари','Конен народ, дошъл в Централна Европа. През X в. нападат Германия, Италия и Франция, а през 955 г. са разбити при река Лех. От тях идва днешният унгарски народ.'],
+  cavalry:['Рицарска конница','Тежковъоръжени конници. Хайнрих I създава силна такава, за да отблъсква нападенията.'],
+  church:['„Държавна Църква“','Църква, зависима от краля: висшите духовници получават земя от него, полагат клетва пред него и му помагат с войска и пари.'],
+  lord:['Лорд','Представител на висшата аристокрация в Англия. Лордовете са съветници на краля.'],
+  witan:['„Съвет на мъдрите“','Съвет, в който участват лордовете и помагат на английския крал при управлението.'],
+  sheriff:['Шериф','Кралски управител на област в Англия, с военни и административни функции.'],
+  domesday:['„Книга на Страшния съд“','Опис на всички владения в Англия по заповед на крал Уилям. По нея се определят данъците, които поданиците дължат на краля.']
+};
+var sheet=$('#sheet'),sbg=$('#sheetBg');
+function openSheet(k){$('#sheetT').textContent=G[k][0];$('#sheetD').textContent=G[k][1];sbg.style.display='block';requestAnimationFrame(function(){sheet.classList.add('open')})}
+function closeSheet(){sheet.classList.remove('open');setTimeout(function(){sbg.style.display='none'},250)}
+$$('.term[data-t]').forEach(function(t){t.addEventListener('click',function(){openSheet(t.getAttribute('data-t'))})});
+sbg.addEventListener('click',closeSheet);$('#sheetClose').addEventListener('click',closeSheet);
+
+/* ================= SPEECH ================= */
+var synth=window.speechSynthesis, voices=[], queue=[], qi=0, speaking=false, paused=false, curLang='bg-BG', gen=0;
+function loadVoices(){if(!synth)return;voices=synth.getVoices()||[];
+  $('#voiceWarn').style.display=(voices.length&&!pickVoice('bg'))?'block':'none';}
+function pickVoice(lang){var l=lang.toLowerCase();var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace('_','-').indexOf(l)===0});
+  var g=v.filter(function(x){return /google/i.test(x.name)});return g[0]||v[0]||null}
+if(synth){loadVoices();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=loadVoices;}
+function splitText(t){t=t.replace(/\s+/g,' ').trim();var parts=t.match(/[^.!?…]+[.!?…]*/g)||[t];var out=[];
+  parts.forEach(function(p){p=p.trim();if(!p)return;while(p.length>180){var i=p.lastIndexOf(',',180);if(i<60)i=180;out.push(p.slice(0,i+1));p=p.slice(i+1).trim()}if(p)out.push(p)});return out}
+function speakNext(){
+  if(qi>=queue.length){stopSpeech();return}
+  var my=gen;var u=new SpeechSynthesisUtterance(queue[qi]);var v=pickVoice(curLang.slice(0,2));if(v)u.voice=v;u.lang=curLang;u.rate=+$('#aRate').value;
+  u.onend=u.onerror=function(){if(my!==gen||!speaking||paused)return;qi++;speakNext()};
+  $('#aText').textContent=queue[qi];synth.speak(u);
+}
+function speak(text,lang,showBar){
+  if(!synth){toast('Този браузър не може да чете на глас');return}
+  gen++;synth.cancel();queue=splitText(text);qi=0;speaking=true;paused=false;curLang=lang||'bg-BG';
+  $('#aPause').textContent='⏸';if(showBar!==false)$('#audiobar').classList.add('show');
+  var g0=gen;setTimeout(function(){if(g0===gen)speakNext()},60);
+}
+function stopSpeech(){gen++;speaking=false;paused=false;if(synth)synth.cancel();$('#audiobar').classList.remove('show')}
+$('#aPause').addEventListener('click',function(){
+  if(!speaking)return;
+  if(!paused){paused=true;gen++;synth.cancel();this.textContent='▶'}
+  else{paused=false;gen++;this.textContent='⏸';speakNext()}
+});
+$('#aStop').addEventListener('click',stopSpeech);
+$('#aRate').addEventListener('change',function(){if(speaking&&!paused){gen++;synth.cancel();setTimeout(speakNext,60)}});
+$('#readAll').addEventListener('click',function(){
+  var txt=$$('section[id^="s"] h2, [data-story]').map(function(e){return e.innerText}).join('. ');
+  speak(txt,'bg-BG');
+});
+
+/* ================= generic one-question helper ================= */
+function oneQ(box,Q,flagKey,xp){
+  var tried=false;
+  box.innerHTML='<p class="qtext">'+Q.q+'</p><div class="opts">'+shuffle(Q.o.map(function(_,i){return i})).map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="'+flagKey+'fb"></div>';
+  $$('.opt',box).forEach(function(b){b.addEventListener('click',function(){
+    if(tried)return;tried=true;
+    var i=+b.getAttribute('data-i');
+    $$('.opt',box).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    var fb=$('#'+flagKey+'fb');
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+Q.e;if(flag(flagKey))addXP(xp);}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>Не съвсем.</b> '+Q.e;flag(flagKey);addXP(Math.max(1,xp-2))}
+    if(Q.after)Q.after();
+  })});
+}
+function restoreOneQ(box,Q,flagKey){if(S.flags[flagKey]){var b=$('.opt[data-i="'+Q.a+'"]',box);if(b)b.click()}}
+function qGroup(prefix,boxes,QS,xp,done){
+  var n=0;
+  QS.forEach(function(Q,i){Q.after=function(){n++;if(n===QS.length)done()};oneQ($(boxes[i]),Q,prefix+i,xp)});
+  QS.forEach(function(Q,i){restoreOneQ($(boxes[i]),Q,prefix+i)});
+}
+
+/* ================= плочки / верига (общи помощници) ================= */
+function tilesInit(attr,TXT,seen,flagKey,bonusMsg,onAll){
+  $$('.tile['+attr+']').forEach(function(t){t.addEventListener('click',function(){
+    var i=+t.getAttribute(attr);if(seen[i])return;seen[i]=1;
+    t.innerHTML=t.querySelector('b').outerHTML+TXT[i];t.classList.add('open');addXP(2);
+    if(Object.keys(seen).length===TXT.length&&flag(flagKey)){addXP(3,bonusMsg);if(onAll)onAll()}
+  })});
+}
+function tilesRestore(attr,TXT,seen){
+  Object.keys(seen).forEach(function(i){var t=$('.tile['+attr+'="'+i+'"]');if(t&&!t.classList.contains('open')){t.innerHTML=t.querySelector('b').outerHTML+TXT[i];t.classList.add('open')}});
+}
+function chainInit(sel,TXT,getN,setN,flagKey,msg){
+  $$(sel+' button').forEach(function(b){b.addEventListener('click',function(){
+    var n=+b.getAttribute('data-n');if(b.classList.contains('open'))return;
+    b.classList.add('open');b.innerHTML=TXT[n];addXP(2);setN(Math.max(getN(),n+1));
+    var nx=$(sel+' button[data-n="'+(n+1)+'"]');if(nx){nx.disabled=false;nx.innerHTML=nx.querySelector('b').outerHTML+' · докосни'}
+    else if(flag(flagKey))addXP(3,msg);
+  })});
+}
+function chainRestore(sel,TXT,N){
+  for(var cn=0;cn<N;cn++){(function(n){var b=$(sel+' button[data-n="'+n+'"]');if(b){b.classList.add('open');b.innerHTML=TXT[n]}var nx=$(sel+' button[data-n="'+(n+1)+'"]');if(nx){nx.disabled=false;if(!nx.classList.contains('open'))nx.innerHTML=nx.querySelector('b').outerHTML+' · докосни'}})(cn)}
+}
+
+/* ================= ДОСИЕ 1 (плочки) ================= */
+var TA=['Скандинавският полуостров е неплодородна земя със суров климат. Затова викингите живеят от мореплаване и война. Вождовете им имат силни военни дружини, а смъртта в битка смятат за най-висока чест.','Норманите строят здрави и бързоходни кораби. С тях плават към непознати земи или плячкосват чужди територии — и по морето, и нагоре по реките.','Опустошават крайбрежието на Западна Европа, грабят и разрушават селища и манастири. Превземат Париж и Лондон. Големите им успехи се дължат и на слабостта на държавите на Запад.','Западнофранкският крал им отстъпва северозападните предели на владенията си. Там е създадено херцогство Нормандия. Норманите бързо усвояват езика и обичаите на местните и приемат християнството.'];
+var tSeen=EX.tSeen||{};
+tilesInit('data-tile',TA,tSeen,'tilesA','Пътят на викингите е разучен!');
+
+/* ================= ЛЮБОПИТНО ================= */
+var TM_=['Църквата подкрепя Капетингите, за да се поддържа редът в кралството. Чрез ритуала на <b>миропомазването</b>, извършван от архиепископа, кралят е обявяван за „избраник на Бог“. Духовниците разказват, че владетелите от новата династия могат да лекуват някои болести само с докосване на ръката и че тези способности се предават от баща на син. Така по-лесно се установява наследственият принцип в управлението. <i>Това е вярване на епохата, а не медицински факт.</i>','Голяма популярност през Средновековието в Англия добиват сказанията за храбрия крал Артур и рицарите на <b>Кръглата маса</b>. Те извършват подвизи в борба със зли магьосници, великани и чудовища. Сказанията са в основата на редица средновековни поеми и романи. От легендата идва идеята за „кръглата маса“: и днес тя по време на преговори е свидетелство за равноправието и достойнството на всеки участник. <i>Артур е легендарен герой, не е доказана историческа личност.</i>'];
+var tmSeen=EX.tmSeen||{};
+tilesInit('data-tilem',TM_,tmSeen,'tilesM','Любопитното е разкрито!');
+
+/* ================= ДОСИЕ 3: държавната Църква ================= */
+var CHAIN3=['<b>1 · Земя за духовниците</b> · Отон I раздава земи на висшите духовници — епископи и абати.','<b>2 · Клетва пред краля</b> · Срещу земята духовниците полагат клетва пред самия крал.','<b>3 · Военна и парична помощ</b> · Така те стават зависими от своя крал и се задължават да му оказват военна и парична помощ.'];
+var chain3N=EX.chain3N||0;
+chainInit('#chain3',CHAIN3,function(){return chain3N},function(v){chain3N=v},'chain3','Схемата е сглобена!');
+var TC=['Кралят печели верни помощници: духовниците му дават войска и пари и така той по-лесно подчинява херцозите и обединява Германия.','Римският папа губи влияние над германските духовници, защото те вече зависят от краля, който им е дал земята.'];
+var tcSeen=EX.tcSeen||{};
+tilesInit('data-tilec',TC,tcSeen,'tilesC','Какво печели и какво губи!');
+
+/* ================= ДОСИЕ 2 и 4 (вериги) ================= */
+var CHAIN2=['<b>843 · Вердюн</b> · Франкската империя е разделена между внуците на Карл Велики. От западната част възниква Франция.','<b>Слабите Каролинги</b> · В началото на X в. те започват да губят реалната си власт в Западнофранкското кралство.','<b>Графовете от Ил дьо Франс</b> · Нападенията на норманите принуждават аристокрацията да потърси закрилата им. Ролята им нараства.','<b>987 · Хуго Капет</b> · Един от тях е избран за крал и започва нова династия. Западнофранкското кралство се превръща във Франция.','<b>Борбата с васалите</b> · Реалната власт е само в Ил дьо Франс. С богатото владение, Църквата и градовете Капетингите постепенно налагат властта си над непокорните васали.'];
+var chain2N=EX.chain2N||0;
+chainInit('#chain2',CHAIN2,function(){return chain2N},function(v){chain2N=v},'chain2','Пътят на Капетингите!');
+var CHAIN4=['<b>802 – 839 · Егберт</b> · Англи, сакси и юти имат свои държави в Британия. Егберт ги обединява и поставя началото на кралство Англия.','<b>871 – 899 · Алфред</b> · Създава нова войска, побеждава норманите няколко пъти и поръчва първия общоанглийски сборник със закони.','<b>1066 · Хейстингс</b> · Гийом, херцогът на Нормандия, печели битката и е коронясан за Уилям Завоевателя. Остава и херцог на Нормандия.','<b>Как управлява Уилям</b> · С помощта на лордовете („Съвет на мъдрите“), шерифи на местно ниво и „Книга на Страшния съд“, по която се определят данъците.'];
+var chain4N=EX.chain4N||0;
+chainInit('#chain4',CHAIN4,function(){return chain4N},function(v){chain4N=v},'chain4','Пътят до норманска Англия!');
+
+function checkCritic(){if(S.flags.srcA&&S.flags.srcB)award('critic')}
+/* ================= ИЗВОР Б ================= */
+(function(){
+  var done=0;function chk(){done++;if(done===3&&flag('srcB')){addXP(5,'Погребението е разпитано!');checkCritic()}}
+  var Q1={q:'Какви вещи слагат в погребалната лодка и защо?',o:['Оръжия, щитове, храна и напитки — за дългото пътуване към земята на Один','Само цветя','Само златни монети за плащане на данък'],a:0,e:'В лодката слагат личните вещи на вожда, оръжията и щитовете му, кон и храна и напитки (сушена риба, козе мляко, вино) за пътуването към земята на Один.',after:chk};
+  var Q2={q:'Един от щитовете е различен от останалите. Какво е най-вероятното обяснение? (предположение)',o:['Различният знак показва, че щитът е със специално значение — например на воина или на рода му','Щитът е сбъркан по случайност','Щитът е само украса за вятъра'],a:0,e:'Това е предположение: щитовете са знак за воина и неговата чест. Различен щит най-вероятно има личен или родов знак. Учебникът оставя въпроса за размисъл.',after:chk};
+  var Q3={q:'Какво ни казва това погребение за вярванията на викингите?',o:['Вярвали са в живот след смъртта и в земята на Один, затова са готвили вожда за дълъг път','Не са вярвали в нищо','Вярвали са само в Христос'],a:0,e:'Погребението символизира дълго пътешествие към земята на Один — върховния бог, повелител на небето и справедливата война. Ценят воинската чест и смятат смъртта в битка за най-висока чест.',after:chk};
+  oneQ($('#srcB1'),Q1,'sb1',4);oneQ($('#srcB2'),Q2,'sb2',4);oneQ($('#srcB3'),Q3,'sb3',4);
+  restoreOneQ($('#srcB1'),Q1,'sb1');restoreOneQ($('#srcB2'),Q2,'sb2');restoreOneQ($('#srcB3'),Q3,'sb3');
+})();
+
+/* ================= ИЗВОР А ================= */
+(function(){
+  var done=0;function chk(){done++;if(done===3&&flag('srcA')){addXP(5,'Летописецът е разпитан!');checkCritic()}}
+  var Q1={q:'Какво е отношението на летописеца към краля?',o:['Възхвалява го — „воден от мъдростта“, „слава“','Критикува го за жестокост','Не го споменава'],a:0,e:'Летописецът пише хвалебно: кралят е „воден от мъдростта“, посещава „с изключителна грижа“ слабо защитените места и се „наслаждава на славата си“.',after:chk};
+  var Q2={q:'Какви мерки взема крал Уилям за защитата на Англия?',o:['Построява мощни замъци и поставя в тях елитни рицари с провизии и добра заплата','Забранява на всички да носят оръжие','Премахва данъците'],a:0,e:'Кралят изгражда мощни замъци, за да потуши бунтовете на неприятелите, и ги пълни с елитни рицари, като им дава провизии и заплата.',after:chk};
+  var Q3={q:'Може ли да се вярва напълно на този летописец?',o:['Не напълно — пише за своя владетел и го хвали; трябва да сравним с други извори','Да, винаги казва само истината','Не, защото е писал преди 100 години'],a:0,e:'Фактите за замъците са вероятни, но тонът е хвалебен. Затова историците сравняват извора с други — например с гоблена от Байо и с английски свидетелства.',after:chk};
+  oneQ($('#srcA1'),Q1,'sa1',4);oneQ($('#srcA2'),Q2,'sa2',4);oneQ($('#srcA3'),Q3,'sa3',4);
+  restoreOneQ($('#srcA1'),Q1,'sa1');restoreOneQ($('#srcA2'),Q2,'sa2');restoreOneQ($('#srcA3'),Q3,'sa3');
+})();
+
+/* ================= КАРТА (общи помощници) ================= */
+var KX=11.1,KY=16.6,LON0=-11,LAT0=60.3;
+function P(lon,lat){return [((lon-LON0)*KX).toFixed(1),((LAT0-lat)*KY).toFixed(1)]}
+function poly(pts){return 'M'+pts.map(function(p){return P(p[0],p[1]).join(',')}).join(' L')+' Z'}
+function linePath(pts){return 'M'+pts.map(function(p){return P(p[0],p[1]).join(',')}).join(' L')}
+var LAND=[
+ [[-8.9,37.0],[-9.5,38.7],[-8.8,40.2],[-8.9,41.8],[-9.3,43.0],[-8.0,43.7],[-5.8,43.6],[-3.0,43.4],[-1.8,43.4],[-1.2,44.6],[-1.2,46.0],[-2.3,47.2],[-4.5,47.8],[-4.7,48.4],[-3.0,48.8],[-1.6,48.7],[-1.5,49.5],[-1.2,49.7],[-0.2,49.3],[1.2,49.9],[1.6,50.9],[2.5,51.1],[3.5,51.4],[4.2,52.0],[4.8,53.0],[5.9,53.4],[7.2,53.5],[8.5,53.6],[8.6,54.9],[8.1,55.5],[8.1,57.0],[9.5,57.5],[10.6,57.7],[10.4,56.5],[10.9,56.0],[10.0,55.0],[9.9,54.8],[10.2,54.4],[11.0,54.0],[12.3,54.2],[13.5,54.4],[14.3,53.9],[16.0,54.2],[18.5,54.7],[19.9,54.4],[21.0,55.0],[21.1,56.0],[21.8,57.5],[24.0,57.0],[24.4,58.3],[26,58.5],[26,40.5],[23.0,40.0],[22.8,38.0],[21.5,37.0],[21.0,38.7],[20.2,39.5],[19.5,40.3],[19.4,41.5],[18.5,42.4],[17.0,43.2],[15.5,44.2],[14.4,45.0],[13.6,44.9],[13.6,45.6],[12.4,45.3],[12.3,44.5],[13.6,43.6],[14.2,42.4],[16.2,41.9],[16.9,41.1],[18.5,40.1],[17.0,40.5],[16.6,39.7],[17.1,39.0],[16.1,37.9],[15.7,38.3],[15.7,39.6],[15.4,40.0],[14.7,40.6],[14.2,40.8],[13.0,41.3],[12.3,41.7],[11.1,42.4],[10.5,42.9],[10.3,43.6],[9.8,44.1],[8.9,44.4],[7.5,43.8],[6.2,43.1],[4.8,43.4],[3.3,43.2],[3.1,42.2],[2.2,41.4],[0.9,40.7],[-0.3,39.5],[-0.2,38.7],[-0.7,37.6],[-2.2,36.7],[-4.4,36.7],[-5.6,36.0],[-6.3,36.7],[-7.4,37.2]],
+ [[-5.7,50.1],[-3.5,50.3],[-1.5,50.7],[0.3,50.8],[1.4,51.2],[0.6,51.5],[1.2,52.7],[1.7,52.5],[0.3,53.0],[-0.2,53.7],[-0.1,54.2],[-1.5,55.0],[-2.0,55.8],[-3.0,56.0],[-2.0,57.5],[-3.5,57.7],[-3.1,58.6],[-5.0,58.6],[-6.0,57.5],[-5.5,56.3],[-5.0,55.5],[-4.9,54.9],[-3.2,54.8],[-3.0,53.9],[-3.1,53.4],[-4.6,53.3],[-4.1,52.7],[-4.2,52.2],[-5.2,51.8],[-3.2,51.4],[-4.2,51.2],[-5.0,50.6]],
+ [[-10.0,51.8],[-6.0,52.2],[-6.1,53.5],[-5.7,54.5],[-6.2,55.2],[-7.5,55.2],[-8.5,54.5],[-10.0,54.0],[-9.8,52.5]],
+ [[5.0,60.6],[5.3,59.3],[6.0,58.6],[7.0,58.0],[8.5,58.2],[10.0,59.0],[11.2,58.9],[11.8,58.0],[12.6,56.5],[12.9,55.6],[14.2,55.4],[14.9,56.2],[16.4,56.7],[16.6,57.8],[17.0,58.7],[18.5,59.5],[18.0,60.6]],
+ [[12.4,38.0],[13.4,38.2],[15.6,38.2],[15.1,36.7],[12.5,37.6]],
+ [[8.2,41.0],[9.5,41.2],[9.7,39.2],[8.5,39.1],[8.4,40.0]],
+ [[8.6,42.4],[9.4,43.0],[9.5,41.5],[9.0,41.4]],
+ [[11.0,55.7],[12.6,55.9],[12.5,55.0],[11.2,55.2]]
+];
+var TERR={
+ fr:[[-2.0,43.3],[-5,45],[-5,48.5],[-1.7,50.2],[1.2,50.6],[2.5,51.4],[3.6,51.6],[3.8,50.6],[5.0,49.3],[5.2,47.0],[4.8,45.0],[4.7,43.0],[3.2,42.2],[0.5,42.7]],
+ idf:[[1.7,48.9],[2.6,49.5],[3.3,49.2],[3.3,48.4],[2.3,48.1],[1.7,48.4]],
+ nor:[[-1.6,48.7],[-1.5,49.6],[0.2,49.4],[1.6,49.9],[1.7,49.1],[0.5,48.6]],
+ eng:[[-5.7,50.0],[-4.0,51.2],[-3.0,51.4],[-2.7,52.0],[-3.0,53.3],[-3.1,54.0],[-3.0,54.8],[-2.2,55.7],[-1.5,55.5],[-1.2,54.6],[0,53.7],[0.3,53.0],[1.8,52.7],[1.5,51.3],[0.0,50.7]],
+ wes:[[-5.7,50.0],[-5.7,51.3],[-3.0,51.8],[-1.3,51.7],[0.0,51.4],[0.9,51.0],[0.3,50.7],[-1.5,50.6]],
+ sri:[[4.2,52],[7.0,54.5],[9,55],[14,54],[15,51],[14,49],[17,48.2],[13.7,46.5],[13.6,45.6],[12.4,45.3],[12.3,44.5],[12.4,43.8],[11.5,42.4],[10,42.3],[8.8,44.3],[8.4,45.5],[7.7,46.5],[7.6,47.6],[7.9,49.0],[5.0,49.3],[3.8,50.6]],
+ hu:[[16.5,48.6],[22.8,48.6],[22.5,46.0],[18.8,45.9],[16.5,46.4]],
+ papal:[[11.8,42.3],[12.3,43.8],[13.5,43.7],[13.3,42.3],[13.5,41.5],[12.8,41.3],[12.0,41.8]],
+ nconq:[[13.7,41.3],[14.8,41.9],[16.2,41.9],[18.6,40.2],[16.9,38.9],[16.0,37.9],[15.6,39.6],[14.6,40.5]],
+ sic:[[12.4,38.0],[13.4,38.2],[15.6,38.2],[15.1,36.7],[12.5,37.6]],
+ w43:[[-2.0,43.3],[-5,45],[-5,48.5],[-1.7,50.2],[1.2,50.6],[2.5,51.4],[3.6,51.6],[3.8,50.6],[5.0,49.3],[5.2,47.0],[4.8,45.0],[4.7,43.0],[3.2,42.2],[0.5,42.7]],
+ m43:[[3.8,52],[6.3,51.8],[6.8,50.6],[8.2,50.0],[7.9,49.0],[7.6,47.6],[8.5,47.2],[10.5,46.8],[13.7,46.5],[13.6,45.6],[12.4,45.3],[12.3,44.5],[12.4,43.8],[11.5,42.4],[10.0,42.3],[9.0,43.0],[6.0,42.8],[4.7,43.0],[4.8,45.0],[5.2,47.0],[5.0,49.3],[3.8,50.6]],
+ e43:[[7.0,54.5],[9,55],[14,54],[15,51],[14,49],[17,48.2],[13,47.5],[11,47.0],[10.5,46.8],[8.5,47.2],[7.6,47.6],[7.9,49.0],[8.2,50],[6.8,50.6],[6.3,51.8],[7.0,53]]
+};
+function baseOpen(uid){
+  var s='<defs><clipPath id="lc'+uid+'">'+LAND.map(function(p){return '<path d="'+poly(p)+'"/>'}).join('')+'</clipPath></defs>';
+  s+='<rect width="400" height="400" style="fill:var(--sea)"/>';
+  s+=LAND.map(function(p){return '<path d="'+poly(p)+'" style="fill:var(--land)"/>'}).join('');
+  return s;
+}
+function baseCoast(){return LAND.map(function(p){return '<path class="coast" d="'+poly(p)+'"/>'}).join('')}
+function T(txt,lon,lat,cls,extra){var p=P(lon,lat);return '<text x="'+p[0]+'" y="'+p[1]+'" class="'+cls+'"'+(extra||'')+'>'+txt+'</text>'}
+function terPath(id,fill,extra){return '<path class="terr" data-ter="'+id+'" d="'+poly(TERR[id])+'" style="fill:'+fill+';stroke:#fff;stroke-width:.8" '+(extra||'')+'/>'}
+
+/* ================= АКТИВНА КАРТА ================= */
+(function(){
+  var s=baseOpen('m');
+  s+='<g clip-path="url(#lcm)">'+terPath('fr','#CDB8E6')+terPath('nconq','#D7E36A')+terPath('sri','#F0A0A0')+terPath('hu','#F2B45A')+terPath('papal','#2F8F5B')+terPath('eng','#BFE08F')+terPath('wes','#8CC25A')+terPath('nor','#5FA34B')+terPath('idf','#8B5FBF')+'<path class="terr" data-ter="nconq" d="'+poly(TERR.sic)+'" style="fill:#D7E36A;stroke:#fff;stroke-width:.8"/></g>';
+  s+=baseCoast();
+  var RIV={rhine:[[9.1,47.5],[7.6,47.6],[7.9,49.0],[8.3,50.0],[6.9,51.4],[6.0,51.9],[4.2,52.0]],elbe:[[14,50.5],[13.8,51.5],[12,52.0],[10.5,53.2],[9,53.8]],vistula:[[19.2,49.8],[21,50],[21.0,52.2],[19.1,53.2],[18.8,54.3]],danube:[[8.5,48],[10,48.4],[12,48.9],[14.4,48.3],[16.5,48.2],[18.8,47.5],[19.0,46.5],[21,45.2]]};
+  Object.keys(RIV).forEach(function(k){s+='<path class="river" d="'+linePath(RIV[k])+'"/>'});
+  s+=T('АТЛАНТИЧЕСКИ',-7.2,46.2,'sea')+T('ОКЕАН',-7.2,45.4,'sea');
+  s+=T('АНГЛИЯ',-1.6,53.2,'tl2')+T('УЕСЕКС',-3.0,51.05,'tl2')+T('ФРАНЦИЯ',-0.4,45.8,'tl2')+T('ИЛ ДЬО ФРАНС',3.4,47.3,'tl2')+T('СВЕЩЕНА РИМСКА',11.8,51.2,'tl2')+T('ИМПЕРИЯ',11.8,50.4,'tl2')+T('УНГАРИЯ',20.3,46.7,'tl2')+T('ПАПСКА',11.6,43.4,'tl2')+T('ДЪРЖАВА',11.6,42.9,'tl2');
+  s+='<g class="routes" id="routesG"></g><g id="mkG"></g>';
+  $('#mapSvg').innerHTML=s;
+})();
+var TERD={
+  eng:['Англия','Кралство, възникнало след обединяването на англосаксонските държави (начало — Егберт, IX в.). През 1066 г. го завладява нормандският херцог Уилям.'],
+  wes:['Уесекс','Англосаксонското кралство на юг от Темза. Крал Алфред Велики организира оттук съпротивата срещу норманите.'],
+  nor:['Нормандия','Херцогство в северозападна Франция — земите, отстъпени на норманите от Западнофранкския крал. Херцогът на Нормандия е васал на френския крал, а от 1066 г. е и крал на Англия.'],
+  fr:['Кралство Франция','Възниква от Западнофранкското кралство. От 987 г. го управлява династията на Капетингите, но кралската власт е слаба — васалите са могъщи.'],
+  idf:['Ил дьо Франс','Областта около Париж. В края на X в. тук се простира реалната власт на Капетингите.'],
+  sri:['Свещена Римска империя','Германия и Северна Италия. Отон I е коронясан за император през 962 г. Смята се за наследник на Карл Велики.'],
+  hu:['Унгария','Земята на маджарите. През X в. те нападат Германия, Италия и Франция, а през 955 г. са разбити при река Лех.'],
+  papal:['Папската държава','Земите на римския папа в Средна Италия. Римският папа коронясва императора.'],
+  nconq:['Норманските завоевания','Южна Италия и Сицилия — по-късни нормански завоевания.']
+};
+var MCOL='#9E1B32',CCOL='#1B2A41',BCOL='#C9962B',RCOL='#3E78B2';
+var PTS=[
+ {id:'london',n:'Лондон',lon:-0.1,lat:51.5,a:'start',dy:-9,cap:1,d:'Столицата на Англия. Викингите го превземат през IX в. През 1066 г. Уилям Завоевателя е коронясан за крал на Англия.'},
+ {id:'hastings',n:'Хейстингс 1066',lbl:'Хейстингс',lon:0.6,lat:50.85,a:'start',dy:10,bt:1,d:'★ 14 октомври 1066 г. Херцогът на Нормандия Гийом печели категорична победа и става английски крал Уилям Завоевателя.'},
+  {id:'paris',n:'Париж',lon:2.35,lat:48.85,a:'end',dy:12,cap:1,d:'Градът в Ил дьо Франс. Викингите го превземат. Тук е владението на графовете, от които идва Хуго Капет.'},
+ {id:'aachen',n:'Аахен',lon:6.1,lat:50.8,a:'start',dy:-3,cap:1,d:'Любимата резиденция на Карл Велики. По-късно е в земите на Свещената Римска империя.'},
+ {id:'rome',n:'Рим',lon:12.5,lat:41.9,a:'start',dy:6,cap:1,d:'Градът на римския папа. През 962 г. тук Отон I е коронясан за император.'},
+ {id:'milan',n:'Милано',lon:9.2,lat:45.5,a:'end',dy:-3,cap:1,d:'Голям град в Северна Италия, част от Свещената Римска империя.'},
+ {id:'esz',n:'Естергом',lon:18.7,lat:47.8,a:'end',dy:-4,cap:1,d:'Град на Дунав в Унгария — земята на маджарите.'},
+ {id:'barc',n:'Барселона',lon:2.2,lat:41.4,a:'end',dy:12,cap:1,d:'Пристанище в Северна Испания. Викингите плават около Иберия до Средиземно море.'},
+ {id:'rhine',n:'р. Рейн',lon:7.9,lat:49.4,a:'end',dy:4,riv:1,d:'Голяма река, по която викингите проникват във вътрешността. Границата между Франция и Германия.'},
+ {id:'elbe',n:'р. Елба',lon:12.0,lat:52.0,a:'start',dy:-4,riv:1,d:'Голяма река в Германия. Хайнрих I строи крепости из германските земи, за да спре нашествията.'},
+ {id:'vistula',n:'р. Висла',lon:21.0,lat:52.2,a:'end',dy:-4,riv:1,d:'Голяма река на изток. Викингите плават на изток по реките към земите на източните славяни.'},
+ {id:'danube',n:'р. Дунав',lon:14.4,lat:48.3,a:'end',dy:12,riv:1,d:'Река, свързваща Германия и Унгария. Маджарите нападат от Дунавската равнина на запад.'},
+ {id:'north',n:'Северно море',lon:3.5,lat:56.6,a:'middle',dy:-12,sea:1,d:'Оттук викингите плават към Англия и Франция на своите здрави кораби.'},
+ {id:'med',n:'Средиземно море',lon:7.5,lat:39.8,a:'middle',dy:-6,sea:1,d:'Викингите стигат дори дотук, като заобикалят Иберийския полуостров.'}
+];
+(function(){
+  var g='';PTS.forEach(function(p){var c=P(p.lon,p.lat);var col=p.bt?BCOL:(p.riv||p.sea?RCOL:(p.cap?CCOL:MCOL));var a=p.a||'start',dx=(p.dx!==undefined?p.dx:(a==='end'?-8:(a==='middle'?0:8))),dy=(p.dy||0)+4;
+    g+='<g class="mk" data-id="'+p.id+'" transform="translate('+c[0]+','+c[1]+')"><circle class="halo" r="6" stroke="'+col+'"/><circle class="dot" r="'+(p.bt?7:5)+'" fill="'+col+'"/>'+(p.bt?'<text x="0" y="3.5" text-anchor="middle" style="font:700 9px sans-serif;fill:#1B2A41;stroke:none;paint-order:normal">★</text>':'')+'<text x="'+dx+'" y="'+dy+'" text-anchor="'+(a==='middle'?'middle':a)+'">'+(p.lbl||p.n)+'</text><circle r="15" fill="transparent"/></g>'});
+  $('#mkG').innerHTML=g;
+  $('#chips').innerHTML=PTS.map(function(p){return '<button class="chip" data-id="'+p.id+'"><i style="background:'+(p.bt?BCOL:(p.riv||p.sea?RCOL:(p.cap?CCOL:MCOL)))+'"></i>'+p.n+'</button>'}).join('');
+  $('#mapLegend').innerHTML='<span><i style="background:#BFE08F"></i>Англия</span><span><i style="background:#5FA34B"></i>Нормандия</span><span><i style="background:#CDB8E6"></i>Франция</span><span><i style="background:#8B5FBF"></i>Ил дьо Франс</span><span><i style="background:#F0A0A0"></i>Св. Римска империя</span><span><i style="background:#F2B45A"></i>Унгария</span><span><i style="background:#2F8F5B"></i>Папска държава</span><span><i style="background:#D7E36A"></i>нормански завоевания</span><span><u style="color:#1B2A41"></u>викинги</span><span><u style="color:#9E1B32"></u>маджари</span>';
+})();
+function seenMark(id){$$('#map [data-id="'+id+'"]').forEach(function(e){e.classList.add('seen')})}
+function showPt(id){
+  var p=PTS.filter(function(x){return x.id===id})[0];
+  $$('#map .mk, #map .chip').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-id')===id)});
+  $('#info').innerHTML='<h3>📍 '+p.n+'</h3><p>'+p.d+'</p>';
+  if(!S.seen[id]){S.seen[id]=true;seenMark(id);addXP(2);
+    if(PTS.every(function(x){return S.seen[x.id]})&&flag('map')){addXP(3,'Всички места са открити!');award('cartograph')}}
+}
+$$('#map .mk, #map .chip[data-id]').forEach(function(e){e.addEventListener('click',function(){showPt(e.getAttribute('data-id'))})});
+$$('#mapSvg [data-ter]').forEach(function(t){t.addEventListener('click',function(){
+  var d=TERD[t.getAttribute('data-ter')];
+  $('#info').innerHTML='<h3>🏳️ '+d[0]+'</h3><p>'+d[1]+'</p>';
+})});
+
+/* нашествията (стрелки) */
+var ROUTES=[
+ {c:'vest',cap:'<b>Викингите плават към Англия.</b> От Скандинавския полуостров през Северно море — опустошават острова и превземат Лондон.',pts:[[8.0,58.0],[4.0,56.0],[1.5,54.5],[-0.3,53.8]]},
+ {c:'vest',cap:'<b>Викингите нагоре по реките към Париж.</b> По Сена те проникват във вътрешността на Франкското кралство и превземат Париж.',pts:[[7.5,57.5],[5,54.5],[3,52.3],[0.8,50.6],[0.2,49.6],[1.2,49.3],[2.2,48.9]]},
+ {c:'vest',cap:'<b>Около Иберия към Средиземно море.</b> Част от норманите плават покрай Испания чак до Италия.',pts:[[4,54],[-2,50.5],[-7,47.5],[-10.5,43],[-10,38.5],[-6,36.4],[0,37.3],[6,38.8],[11.5,40.9]]},
+ {c:'vest',cap:'<b>На изток по реките.</b> Други викинги плават по реките към земите на източните славяни.',pts:[[12,57.6],[18,57.8],[22.5,57.0],[24.8,56.0]]},
+ {c:'huns',cap:'<b>Маджарите към Германия.</b> Конници от Дунавската равнина нападат на запад — до разбиването им при река Лех през 955 г.',pts:[[17.5,48.0],[14,48.4],[10.9,48.3],[8.5,48.8]]},
+ {c:'huns',cap:'<b>Маджарите към Италия.</b> Нападат и на юг и запад, към Северна Италия.',pts:[[17.5,46.5],[14,45.8],[11,45.3],[9.0,45.2]]},
+ {c:'huns',cap:'<b>Маджарите към Франция.</b> Достигат и до земите на запад от Рейн.',pts:[[10.9,48.3],[7.5,47.4],[4.5,46.8]]}
+];
+(function(){
+  var h='';ROUTES.forEach(function(r,i){
+    var d=linePath(r.pts);var a=P(r.pts[r.pts.length-2][0],r.pts[r.pts.length-2][1]),b=P(r.pts[r.pts.length-1][0],r.pts[r.pts.length-1][1]);
+    var ang=Math.atan2(b[1]-a[1],b[0]-a[0]),x=+b[0],y=+b[1],L=9,W=5;
+    var p1=[x,y],p2=[x-L*Math.cos(ang)+W*Math.sin(ang),y-L*Math.sin(ang)-W*Math.cos(ang)],p3=[x-L*Math.cos(ang)-W*Math.sin(ang),y-L*Math.sin(ang)+W*Math.cos(ang)];
+    h+='<path class="'+r.c+'" id="rt'+i+'" pathLength="1" d="'+d+'"/><polygon id="rh'+i+'" style="fill:'+(r.c==='vest'?'#1B2A41':'#9E1B32')+'" points="'+[p1,p2,p3].map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'"/>';
+  });
+  $('#routesG').innerHTML=h;
+})();
+var invDone=EX.invDone||false,invTimers=[];
+function showRoute(i,on){var p=$('#rt'+i),hh=$('#rh'+i);if(on){p.classList.add('show');hh.classList.add('show')}else{p.classList.remove('show');hh.classList.remove('show')}}
+function clearRoutes(){invTimers.forEach(clearTimeout);invTimers=[];ROUTES.forEach(function(_,i){showRoute(i,false)});$('#invCap').textContent='Стрелките са изчистени.'}
+$('#invClear').addEventListener('click',clearRoutes);
+$('#invBtn').addEventListener('click',function(){
+  clearRoutes();var btn=this;btn.disabled=true;
+  ROUTES.forEach(function(r,i){invTimers.push(setTimeout(function(){showRoute(i,true);$('#invCap').innerHTML=r.cap},i*1600+100))});
+  invTimers.push(setTimeout(function(){
+    btn.disabled=false;btn.textContent='↺ Пусни пак';
+    $('#invCap').innerHTML='<b>Нашествията от Севера и Изтока.</b> Западът трудно им устоява, но под натиска им се обособяват Франция, Германия и Англия.';
+    if(!invDone){invDone=true;addXP(5,'Нашествията са проследени!');award('invasion');flag('inv')}
+  },ROUTES.length*1600+900));
+});
+if(invDone){ROUTES.forEach(function(_,i){showRoute(i,true)});$('#invCap').textContent='Нашествията вече са пуснати. Натисни пак, за да ги видиш отново.';$('#invBtn').textContent='↺ Пусни пак';S.flags.inv=true}
+
+/* ================= ПЛЪЗГАЧ „ОТ ЕДНА ИМПЕРИЯ КЪМ ТРИ ДЪРЖАВИ“ ================= */
+(function(){
+  var s=baseOpen('d');
+  function L(y,body){return '<g class="lyr" data-y="'+y+'">'+body+'</g>'}
+  function tp(id,fill,y){return '<path class="lyr" data-y="'+y+'" d="'+poly(TERR[id])+'" style="fill:'+fill+';stroke:#fff;stroke-width:.8"/>'}
+  s+='<g clip-path="url(#lcd)">'+tp('w43','#CDB8E6','0 1 2 3')+tp('m43','#BFE3C5','0')+tp('e43','#F0A0A0','0')+tp('sri','#F0A0A0','1 2 3')+tp('nor','#CDB8E6','1 2')+tp('eng','#BFE08F','3')+tp('nor','#5FA34B','3')+tp('idf','#8B5FBF','2 3')+'</g>';
+  s+=baseCoast();
+  s+=L('0',T('ЗАПАДНО-',-1.0,48.0,'tl2')+T('ФРАНКСКО',-1.0,47.2,'tl2')+T('СРЕДНО-',7.8,48.0,'tl2')+T('ФРАНКСКО',7.8,47.2,'tl2')+T('ИЗТОЧНО-',11.5,51.6,'tl2')+T('ФРАНКСКО',11.5,50.8,'tl2'));
+  s+=L('1',T('ЗАПАДНО-',-1.0,48.0,'tl2')+T('ФРАНКСКО',-1.0,47.2,'tl2'));
+  s+=L('1 2 3',T('СВЕЩЕНА РИМСКА',11.8,51.2,'tl2')+T('ИМПЕРИЯ',11.8,50.4,'tl2'));
+  s+=L('2 3',T('ФРАНЦИЯ',-0.4,46.0,'tl2')+T('ИЛ ДЬО ФРАНС',3.4,47.3,'tl2'));
+  s+=L('3',T('АНГЛИЯ',-1.6,53.2,'tl2')+T('НОРМАНДИЯ',-3.6,49.6,'tl2'));
+  var vp=P(5.4,49.16),rp=P(12.5,41.9),pp=P(2.35,48.85),hp=P(0.6,50.85),np=P(0.0,49.5);
+  function mk(p,col,lbl,dx,dy,a){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+col+'" stroke="#fff" stroke-width="1.6"/><text x="'+(+p[0]+dx)+'" y="'+(+p[1]+dy)+'" text-anchor="'+a+'" style="font:700 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px">'+lbl+'</text>'}
+  s+=L('0',mk(vp,'#9E1B32','Вердюн',8,4,'start'));
+  s+=L('1',mk(rp,'#9E1B32','Рим',8,12,'start'));
+  s+=L('2',mk(pp,'#9E1B32','Париж',-8,12,'end'));
+  s+=L('3','<path d="M'+np[0]+','+np[1]+' L'+(+hp[0]-1)+','+(+hp[1]+3)+'" stroke="#1B2A41" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"/><circle cx="'+hp[0]+'" cy="'+hp[1]+'" r="6" fill="#C9962B" stroke="#fff" stroke-width="1.6"/><text x="'+(+hp[0]+9)+'" y="'+(+hp[1]+14)+'" style="font:700 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px">Хейстингс</text>');
+  $('#divSvg').innerHTML=s;
+})();
+var DIVC=[
+  '<h3>843 · Вердюн</h3><p>Франкската империя на Карл Велики е разделена между внуците му на три части: Западнофранкско, Среднофранкско и Източнофранкско кралство.</p>',
+  '<h3>962 · Свещената Римска империя</h3><p>Среднофранкското кралство е разпаднало, а Отон I е коронясан в Рим за император. Германия и Северна Италия образуват Свещената Римска империя. Западнофранкското кралство още не е Франция. Нормандия вече е създадена на северозапад.</p>',
+  '<h3>987 · Франция</h3><p>Хуго Капет е избран за крал. Западнофранкското кралство се превръща във Франция. Реалната власт на краля е само в Ил дьо Франс около Париж.</p>',
+  '<h3>1066 · норманска Англия</h3><p>Херцогът на Нормандия печели при Хейстингс и е коронясан за крал на Англия. Остава и херцог на Нормандия, която е част от Френското кралство.</p>'
+];
+var divCur=EX.divCur||0,divReach=EX.divReach||0;
+function divStep(i,quiet){
+  divCur=i;$('#divRange').value=i;
+  $$('#divLab span').forEach(function(s,k){s.classList.toggle('cur',k===i)});
+  $$('#divSvg .lyr').forEach(function(p){p.classList.toggle('on',(' '+p.getAttribute('data-y')+' ').indexOf(' '+i+' ')>=0)});
+  $('#divCap').innerHTML=DIVC[i];
+  $('#divNext').textContent=i>=3?'↺ Отначало':'Следваща година →';
+  if(!quiet&&i>divReach){divReach=i;addXP(3);if(i===3&&flag('div')){addXP(4,'От империя към три държави!');award('empire')}}
+  saveNow();
+}
+$('#divRange').addEventListener('input',function(){divStep(+this.value)});
+$('#divNext').addEventListener('click',function(){divStep(divCur>=3?0:divCur+1)});
+divStep(divCur,true);
+
+/* ================= ГОБЛЕНЪТ ОТ БАЙО ================= */
+var TAPC=[
+  '<h3>1 · Флотът пресича морето</h3><p>Нормандците строят кораби и плават през морето към Англия. Това са същите потомци на викингите, но вече с френски език и християнска вяра.</p>',
+  '<h3>2 · Замък до брега</h3><p>След слизането на брега Гийом строи укрепление. Замъците са важно оръжие на норманите — после ги строят из цяла Англия.</p>',
+  '<h3>3 · Англичаните на хълма</h3><p>Англичаните заемат височина и се подреждат в стена от щитове. На 14 октомври 1066 г. при Хейстингс битката продължава почти целия ден.</p>',
+  '<h3>4 · Стрелци и конница</h3><p>Нормандците атакуват със стрелци и тежка конница. Гобленът показва колко важна е била тактиката и снаряжението.</p>',
+  '<h3>5 · Победа и корона</h3><p>Гийом печели категорична победа. На Коледа 1066 г. е коронясан в Уестминстър за крал на Англия под името Уилям Завоевателя.</p>'
+];
+var tapCur=EX.tapCur||0,tapSeen=EX.tapSeen||{};
+function tapGo(i,quiet){
+  tapCur=i;
+  $$('#tapv .sc').forEach(function(sv,k){sv.classList.toggle('on',k===i)});
+  $$('#tapDots i').forEach(function(d,k){d.classList.toggle('on',k===i);d.classList.toggle('seen',!!tapSeen[k]&&k!==i)});
+  $('#tapCap').innerHTML=TAPC[i];
+  if(!quiet&&!tapSeen[i]){tapSeen[i]=1;addXP(2);$$('#tapDots i').forEach(function(d,k){d.classList.toggle('seen',!!tapSeen[k]&&k!==i)});
+    if(Object.keys(tapSeen).length===TAPC.length&&flag('bayeux')){addXP(5,'Гобленът е разгледан!');award('weaver');unlockCard('william')}}
+  saveNow();
+}
+$('#tapPrev').addEventListener('click',function(){tapGo((tapCur+TAPC.length-1)%TAPC.length)});
+$('#tapNext').addEventListener('click',function(){tapGo((tapCur+1)%TAPC.length)});
+$$('#tapDots i').forEach(function(d,k){d.addEventListener('click',function(){tapGo(k)})});
+if(Object.keys(tapSeen).length)tapSeen[tapCur]=1;
+tapGo(tapCur,true);
+
+/* ================= КОЙ УПРАВЛЯВА НАИСТИНА ================= */
+var RULE=[
+  {q:'Реалната власт на краля стига само до една област — Ил дьо Франс. Останалите земи се управляват от могъщи благородници.',a:0,e:'Във Франция в края на X в. Капетингите владеят реално само Ил дьо Франс. Васалите са могъщи и понякога пренебрегват волята на краля.'},
+  {q:'Кралят раздава земи на висшите духовници срещу клетва и получава от тях военна и парична помощ („държавна Църква“).',a:1,e:'Така Отон I Велики подчинява духовниците, ограничава влиянието на римския папа и обединява Германия.'},
+  {q:'Всички владения са описани в „Книга на Страшния съд“ и по нея се определят данъците, които се дължат на краля.',a:2,e:'Това е Англия при Уилям Завоевателя. Подобен опис в Англия дава на краля ясна представа какво притежава всеки и какви данъци да събере.'},
+  {q:'Местната власт е поверена на шерифи с военни и административни функции, а кралят управлява с помощта на лордове.',a:2,e:'Шерифите и „Съветът на мъдрите“ са част от английското управление. Кралят държи страната в по-здрав юмрук, отколкото във Франция.'},
+  {q:'Кралят създава силна рицарска конница и започва мащабно строителство на крепости и замъци из цялата държава, за да спре нашествията и да подчини херцозите.',a:1,e:'Това прави Хайнрих I Птицелов в Германия. Външната опасност кара херцозите да се обединят около него.'}
+];
+var CNAMES=['🇫🇷 Франция','🇩🇪 Германия','🇬🇧 Англия'];
+var ruleSeen=EX.ruleSeen||{};
+$('#ruleGame').innerHTML=RULE.map(function(r,i){return '<div class="grow" id="rg'+i+'"><p style="margin:0 0 8px">'+r.q+'</p><div class="gbtns">'+CNAMES.map(function(n,k){return '<button data-r="'+i+'" data-k="'+k+'">'+n+'</button>'}).join('')+'</div><div class="fb"></div></div>'}).join('');
+function rulePick(i,k,quiet){
+  var row=$('#rg'+i),R=RULE[i],fb=$('.fb',row),b=$('button[data-k="'+k+'"]',row);
+  if(row.classList.contains('solved'))return;
+  if(k===R.a){row.classList.add('solved');$$('button',row).forEach(function(x){x.disabled=true});b.classList.add('right');fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+R.e;
+    if(!quiet){ruleSeen[i]=1;addXP(3);}
+    if(Object.keys(ruleSeen).length===RULE.length){$('#ruleFinal').classList.add('show');if(!quiet&&flag('rule')){addXP(5,'Кой управлява наистина!');award('ruler')}}
+  }else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> Опитай друга държава.'}
+}
+$$('#ruleGame button').forEach(function(b){b.addEventListener('click',function(){rulePick(+b.getAttribute('data-r'),+b.getAttribute('data-k'))})});
+Object.keys(ruleSeen).forEach(function(i){rulePick(+i,RULE[+i].a,true)});
+
+/* ================= УСПОРЕДНА БЪЛГАРСКА ЛИНИЯ ================= */
+var TP=['Цар Симеон (893 – 927) управлява България в нейния „Златен век“ — по същото време, когато на Запад се оформят Франция и Германия.','Цар Петър (927 – 969) — наследникът на Симеон. В неговото време Хайнрих I и Отон I укрепват Германия.','1018 г. — България пада под византийска власт (връзка с Урок 17). 48 години по-късно, през 1066 г., на Запад нормандският херцог става крал на Англия.'];
+var tpSeen=EX.tpSeen||{};
+tilesInit('data-tilep',TP,tpSeen,'par','Успоредната линия е разучена!');
+
+/* ================= ЛИНИЯ НА ВРЕМЕТО ================= */
+var TL=[['843 г.','Вердюнският договор разделя Франкската империя'],['871 г.','Алфред Велики започва да управлява Англия'],['955 г.','Маджарите са разбити при река Лех'],['962 г.','Отон I е коронясан за император'],['987 г.','Хуго Капет е избран за крал — начало на кралство Франция'],['14 октомври 1066 г.','Битката при Хейстингс']];
+var sortl=$('#sortl');
+function tlRender(order){
+  sortl.innerHTML=order.map(function(i){return '<li class="sitem" data-i="'+i+'"><span class="handle" aria-label="Плъзни">☰</span><span class="txt"><span class="yr">'+TL[i][0]+' ·</span>'+TL[i][1]+'</span><span class="mark"></span><span class="mv"><button data-mv="-1" aria-label="Нагоре">▲</button><button data-mv="1" aria-label="Надолу">▼</button></span></li>'}).join('');
+  $$('.sitem',sortl).forEach(bindItem);
+}
+var IDX=TL.map(function(_,i){return i});
+var order0=(EX.tlOrder&&EX.tlOrder.length===TL.length)?EX.tlOrder:(function(){var o;do{o=shuffle(IDX)}while(o.join()===IDX.join());return o})();
+tlRender(order0);
+var TLOK='<b>Отлично, хронисте!</b> От разделянето на империята във Вердюн (843) до Хейстингс (1066) минават 223 години.';
+if(EX.tlSolved){
+  sortl.classList.add('sorted');
+  $$('.sitem',sortl).forEach(function(li){li.classList.add('ok');$('.mark',li).textContent='✓'});
+  $('#tlCheck').disabled=true;
+  $('#tlFb').className='fb ok';
+  $('#tlFb').innerHTML=TLOK;
+}
+function clearMarks(){if(sortl.classList.contains('sorted'))return;$$('.sitem',sortl).forEach(function(li){li.classList.remove('ok','bad');$('.mark',li).textContent=''});$('#tlFb').className='fb';saveNow()}
+function bindItem(li){
+  $$('[data-mv]',li).forEach(function(b){b.addEventListener('click',function(){
+    if(sortl.classList.contains('sorted'))return;
+    var d=+b.getAttribute('data-mv');
+    if(d<0&&li.previousElementSibling)sortl.insertBefore(li,li.previousElementSibling);
+    else if(d>0&&li.nextElementSibling)sortl.insertBefore(li.nextElementSibling,li);
+    clearMarks();
+  })});
+  var h=$('.handle',li),startY=0,dragging=false,pid=null;
+  h.addEventListener('pointerdown',function(ev){
+    if(sortl.classList.contains('sorted'))return;
+    dragging=true;pid=ev.pointerId;startY=ev.clientY;li.classList.add('dragging');
+    try{h.setPointerCapture(pid)}catch(e){}
+    ev.preventDefault();
+  });
+  h.addEventListener('pointermove',function(ev){
+    if(!dragging||ev.pointerId!==pid)return;
+    var dy=ev.clientY-startY;li.style.transform='translateY('+dy+'px)';
+    var prev=li.previousElementSibling,next=li.nextElementSibling;
+    if(next&&dy>next.offsetHeight/2+4){var nh=next.offsetHeight+8;sortl.insertBefore(next,li);startY+=nh;dy-=nh;li.style.transform='translateY('+dy+'px)'}
+    else if(prev&&dy<-(prev.offsetHeight/2+4)){var ph=prev.offsetHeight+8;sortl.insertBefore(li,prev);startY-=ph;dy+=ph;li.style.transform='translateY('+dy+'px)'}
+  });
+  function end(ev){if(!dragging||(ev&&ev.pointerId!==pid))return;dragging=false;li.classList.remove('dragging');li.style.transform='';clearMarks()}
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+}
+var tlTries=EX.tlTries||0;
+$('#tlCheck').addEventListener('click',function(){
+  if(sortl.classList.contains('sorted'))return;
+  tlTries++;saveNow();var items=$$('.sitem',sortl),ok=0;
+  items.forEach(function(li,pos){var good=+li.getAttribute('data-i')===pos;li.classList.toggle('ok',good);li.classList.toggle('bad',!good);$('.mark',li).textContent=good?'✓':'✗';if(good)ok++});
+  var fb=$('#tlFb');
+  if(ok===items.length){sortl.classList.add('sorted');fb.className='fb ok';fb.innerHTML=TLOK;
+    this.disabled=true;if(flag('tl')){addXP(tlTries===1?15:8,'Линията е подредена');award('chrono')}}
+  else{fb.className='fb bad';fb.innerHTML='<b>✗ Верни места: '+ok+' от '+items.length+'.</b> Премести събитията с ✗ и провери пак. Подсказка: първо е разделянето на империята, после Алфред, победата над маджарите, императорската корона, Хуго Капет и накрая — Хейстингс.'}
+});
+
+/* ================= КОЙ ВЕК Е? ================= */
+(function(){
+  var R=[[843,'IX'],[871,'IX'],[919,'X'],[955,'X'],[987,'X'],[1066,'XI']];
+  $('#centQs').innerHTML=R.map(function(r,i){return '<div class="qblock" id="centQ'+i+'"></div>'}).join('');
+  var QS=R.map(function(r){
+    var o=['IX в.','X в.','XI в.'],a=r[1]==='IX'?0:(r[1]==='X'?1:2);
+    return {q:'В кой век е <b>'+r[0]+' г.</b>?',o:o,a:a,e:r[0]+' г. е в '+r[1]+' век ('+(r[1]==='IX'?'801 – 900':(r[1]==='X'?'901 – 1000':'1001 – 1100'))+').'};
+  });
+  qGroup('ce',R.map(function(r,i){return '#centQ'+i}),QS,2,function(){if(flag('cent')){addXP(5,'Вековете са разучени!');award('epoch')}});
+})();
+
+/* ================= ЗАГАДКА: КОЙ ЛЪЖЕ? ================= */
+var LIARS=[
+  {t:'Нормандският летописец',ok:0,e:'Той е пристрастен: твърди, че правото е било на Гийом, и нарича английския крал клетвопрестъпник. Това е гледната му точка, не цялата история.'},
+  {t:'Английският монах',ok:0,e:'Той не лъже, но разказва само от английска гледна точка — за загубата и покоряването. Не споменава Нормандия и спора за престола.'},
+  {t:'Съвременният историк',ok:1,e:'Само той описва събитията пълно и спокойно: борбата за трона, победата при Хейстингс, коронацията и двойната роля на Уилям като крал на Англия и херцог на Нормандия — васал на френския крал.'}
+];
+$('#liars').innerHTML=shuffle([0,1,2]).map(function(i){return '<button class="opt" data-l="'+i+'">'+LIARS[i].t+'</button>'}).join('');
+$$('[data-l]').forEach(function(b){b.addEventListener('click',function(){
+  var s=LIARS[+b.getAttribute('data-l')],fb=$('#liarFb');
+  if(s.ok){b.classList.add('right');$$('[data-l]').forEach(function(x){x.disabled=true});fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+s.e;
+    if(flag('puzzle'))addXP(10,'Свидетелят е разкрит!')}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> '+s.e}
+})});
+
+/* ================= РОЛЯ: ПРАТЕНИК НА ХУГО КАПЕТ ================= */
+(function(){
+  var Q1={q:'Какво е положението на краля спрямо този васал в края на X в.?',o:['Васалът е подчинен на краля, но води самостоятелна политика и понякога пренебрегва волята му','Васалът е по-силен крал и не признава Хуго Капет','Васалът е слуга без земя'],a:0,e:'Така учебникът описва могъщите местни благородници: васали на краля, но с собствена политика. Реалната власт на Капетингите е най-вече в Ил дьо Франс.'};
+  var Q2={q:'Какво имаш на своя страна, когато говориш от името на краля?',o:['Богато владение, подкрепата на Църквата и помощта на градовете','Нищо — нямаш никаква подкрепа','Само армията на императора'],a:0,e:'Опрени на богатото си владение, на Църквата и на градовете, Капетингите постепенно налагат властта си над непокорните васали. Църквата помага и чрез миропомазването — кралят е „избраник на Бог“.'};
+  function chk(){if(S.flags.rq1&&S.flags.rq2&&flag('role'))addXP(5,'Влезе в ролята!')}
+  Q1.after=chk;Q2.after=chk;
+  oneQ($('#roleQ1'),Q1,'rq1',4);oneQ($('#roleQ2'),Q2,'rq2',4);
+  restoreOneQ($('#roleQ1'),Q1,'rq1');restoreOneQ($('#roleQ2'),Q2,'rq2');
+})();
+
+/* ================= ЕЗИКОВ ЪГЪЛ ================= */
+var EN=[['king','крал','The king lives in a castle.'],['duke','херцог','The duke has a big army.'],['knight','рицар','The knight rides a horse.'],['castle','замък','The castle is on a hill.'],['ship','кораб','The ship is fast.'],['battle','битка','The battle is in autumn.'],['law','закон','The law is for everyone.'],['tax','данък','People pay a tax to the king.']];
+var ES=[['el rey','кралят','El rey vive en Francia.'],['el duque','херцогът','El duque es fuerte.'],['el castillo','замъкът','El castillo es grande.'],['el barco','корабът','El barco es rápido.'],['la batalla','битката','La batalla es en octubre.']];
+$('#vocabEn').innerHTML=EN.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1]+'<br><i>'+w[2]+'</i></span><button data-en="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+$('#vocabEs').innerHTML=ES.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1]+'<br><i>'+w[2]+'</i></span><button data-es="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+var heard=EX.heard||{};
+function heardOne(k){if(heard[k])return;heard[k]=1;addXP(1)}
+$$('[data-en]').forEach(function(b){b.addEventListener('click',function(){var w=EN[+b.getAttribute('data-en')];speak(w[0]+'. '+w[2],'en-US',false);heardOne('en'+b.getAttribute('data-en'))})});
+$$('[data-es]').forEach(function(b){b.addEventListener('click',function(){var w=ES[+b.getAttribute('data-es')];speak(w[0]+'. '+w[2],'es-ES',false);heardOne('es'+b.getAttribute('data-es'))})});
+var ETY=[
+  {r:'Karl (стар.-в.-нем.)',s:'името на Карл Велики',b:['крал (бълг.)','король (рус.)','król (пол.)','király (унг.)'],p:'Според най-разпространеното обяснение славянските думи за „крал“ идват от името на Карл Велики — първия владетел, когото славяните са наричали с него. Не всички езиковеди са съгласни, но това е водещата версия.'},
+  {r:'herizogo (стар.-в.-нем.)',s:'„водач на войска“',b:['херцог (бълг.)','Herzog (нем.)','hertog (нидерл.)'],p:'Съставна дума: heri („войска“) + zogo („водач“). Английското duke и испанското duque са от друга дума — латинското dux („водач“), но означават същото.'},
+  {r:'Ritter (нем.)',s:'„ездач“',b:['рицар (бълг.)','rycerz (пол.)','ridder (нидерл.)'],p:'Немската дума Ritter е от reiten („яздя“) — рицарят е конник. Английското knight е различна дума: в староанглийски cniht означава „младеж, слуга“.'},
+  {r:'scīrgerēfa (староангл.)',s:'„управител на област“',b:['sheriff (англ.)','шериф (бълг.)'],p:'Състои се от scīr („област, графство“, откъдето и shire) + gerēfa („управител“). Така в Англия кралският управител на областта е шериф.'}
+];
+$('#etym').innerHTML=ETY.map(function(e,i){return '<button class="ety" data-y="'+i+'"><div class="root">'+e.r+' <small>'+e.s+'</small></div><div class="tree"><div class="branches">'+e.b.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><p>'+e.p+'</p></div></button>'}).join('');
+var ySeen=EX.ySeen||{};
+$$('.ety').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('open');var i=b.getAttribute('data-y');if(!ySeen[i]){ySeen[i]=1;addXP(2)}})});
+
+/* ================= ТЕСТ ================= */
+var LV=[
+ [{q:'Защо викингите предпочитат да живеят от мореплаване и война?',o:['Родината им, Скандинавският полуостров, е неплодородна земя със суров климат','Нямат кораби','Живеят в богата равнина'],a:0,e:'Скандинавският полуостров е неплодороден и със суров климат. Затова викингите живеят от мореплаване и война.'},
+  {q:'Как се нарича херцогството, създадено в северозападната част на Западнофранкското кралство за норманите?',o:['Нормандия','Уесекс','Ил дьо Франс'],a:0,e:'Западнофранкският крал им отстъпва северозападните си предели и там е създадено херцогство Нормандия.'},
+  {q:'Какво става през 843 г. във Вердюн?',o:['Франкската империя е разделена между внуците на Карл Велики','Битка при Хейстингс','Отон I е коронясан за император'],a:0,e:'Вердюнският договор от 843 г. разделя Франкската империя. От западната ѝ част възниква Франция, а от Източнофранкското — Германия.'}],
+ [{q:'Кой е избран за крал през 987 г. и започва династията на Капетингите?',o:['Хуго Капет','Хайнрих I Птицелов','Алфред Велики'],a:0,e:'Хуго Капет е избран за крал през 987 г. и поставя началото на нова династия. Тогава Западнофранкското кралство се превръща във Франция.'},
+  {q:'До коя област се простира реалната власт на Капетингите в края на X в.?',o:['Ил дьо Франс','До цяла Франция','Нормандия'],a:0,e:'В края на X в. реалната власт на Капетингите е само в Ил дьо Франс (областта около Париж).'},
+  {q:'Кое събитие е през 955 г.?',o:['Разбиването на маджарите при река Лех','Битката при Хейстингс','Коронацията на Хуго Капет'],a:0,e:'През 955 г. Отон I разбива маджарите при река Лех и Германия е спасена от набезите им.'}],
+ [{q:'Какво получава Отон I през 962 г. и как се нарича държавата му?',o:['Императорска корона в Рим; Свещена Римска империя','Кралска корона на Англия; кралство Англия','Папска тиара; Папска държава'],a:0,e:'През 962 г. Отон I е коронясан в Рим за император. Държавата, обхващаща Германия и Северна Италия, е наречена Свещена Римска империя.'},
+  {q:'Кой английски крал организира най-успешната съпротива срещу норманите и дава първия общоанглийски сборник със закони?',o:['Алфред Велики','Уилям Завоевателя','Егберт'],a:0,e:'Крал Алфред Велики (871 – 899) създава нова войска, побеждава норманите няколко пъти и по негова заповед е съставен сборник със закони.'},
+  {q:'Какво се случва на 14 октомври 1066 г.?',o:['Херцогът на Нормандия печели битката при Хейстингс и става крал на Англия','Алфред побеждава викингите','Хуго Капет е избран за крал'],a:0,e:'Гийом, херцог на Нормандия, печели при Хейстингс и е коронясан за крал на Англия като Уилям Завоевателя.'}]
+];
+var FB_OK=['Браво!','Точно!','Отлично, детективе!','Вярно!'],FB_BAD=['Почти…','Не съвсем.','Опа!'];
+var qState=null;
+function startLevel(l){qState={l:l,queue:[0,1,2],firstOk:0,missed:{}};$('#qArea').scrollIntoView({behavior:'smooth',block:'start'});renderQ()}
+function renderQ(){
+  var st=qState,area=$('#qArea');
+  if(!st.queue.length){finishLevel();return}
+  var qi=st.queue[0],Q=LV[st.l][qi],order=shuffle([0,1,2]);
+  area.innerHTML='<div class="stage"><div class="qhead"><span>Ниво '+(st.l+1)+'</span><button class="btn ghost small" id="qQuit" aria-label="Затвори">✕</button></div>'+
+   '<div class="qprog"><i style="width:'+Math.round((3-st.queue.length)/3*100)+'%"></i></div>'+
+   '<p class="qtext">'+Q.q+'</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="qfb"></div></div>';
+  $('#qQuit').addEventListener('click',function(){qState=null;area.innerHTML=''});
+  $$('.opt',area).forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-i'),fb=$('#qfb');$$('.opt',area).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>'+FB_OK[Math.floor(Math.random()*FB_OK.length)]+'</b> '+Q.e;
+      if(!st.missed[qi]){st.firstOk++;addXP(10)}else addXP(3);st.queue.shift();}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>'+FB_BAD[Math.floor(Math.random()*FB_BAD.length)]+'</b> '+Q.e+' <i>Въпросът ще се върне по-късно.</i>';
+      st.missed[qi]=true;st.queue.push(st.queue.shift());}
+    fb.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn small '+(i===Q.a?'done':'')+'" id="qNext">Продължи →</button></div>');
+    $('#qNext').addEventListener('click',renderQ);
+  })});
+}
+function finishLevel(){
+  var st=qState,l=st.l,area=$('#qArea');
+  if(!S.quizDone[l]){S.quizDone[l]=true;S.quizFirst+=st.firstOk;}
+  var nodes=$$('.node');nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false;
+  var names=['Чирак','Хронист','Главен детектив'];
+  area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.4rem">⭐</div><p class="qtext">Ниво „'+names[l]+'“ е преминато!</p><p>От първи опит: <b>'+st.firstOk+' от 3</b></p>'+
+   (l<2?'<button class="btn gold" id="qNextLvl">Към ниво '+(l+2)+' →</button>':'<p>Всички нива са готови! Сега отиди към <b>Разкриването</b> ↓</p>')+'</div>';
+  if(l<2)$('#qNextLvl').addEventListener('click',function(){startLevel(l+1)});
+  progress();
+  if(S.quizDone.every(Boolean)){if(S.quizFirst>=8)award('chief');checkReveal();}
+  qState=null;
+}
+$$('.node').forEach(function(n){n.addEventListener('click',function(){if(!n.disabled)startLevel(+n.getAttribute('data-lvl'))})});
+
+var FC=[['Вердюн, 843','Франкската империя е разделена между внуците на Карл Велики — от нея възникват Франция и Германия.'],['Нормандия','Херцогство в северозападната част на Западнофранкското кралство, отстъпено на норманите.'],['Ил дьо Франс','Областта около Париж, където е реалната власт на първите Капетинги.'],['Хуго Капет, 987','Избран за крал — начало на династията на Капетингите и на кралство Франция.'],['Хайнрих I','Основател на нова династия в Източнофранкското кралство, създава рицарска конница и строи крепости.'],['Лех, 955','Отон I разбива маджарите при река Лех.'],['Отон I, 962','Коронясан в Рим за император. Държавата му е Свещената Римска империя.'],['Свещена Римска империя','Германия и Северна Италия под властта на император, наследник на Карл Велики.'],['Егберт','Крал, който обединява англосаксонските държави и поставя началото на кралство Англия.'],['Алфред Велики','Организира съпротива срещу норманите и дава първия общоанглийски сборник със закони.'],['Хейстингс, 1066','Битката, в която Гийом, херцог на Нормандия, печели английския трон и става Уилям Завоевателя.'],['„Книга на Страшния съд“','Опис на всички владения в Англия, по който се определят данъците.'],['„Съвет на мъдрите“','Събрание на лордовете, които помагат на английския крал.'],['Шерифи','Кралски управители на области в Англия, с военни и административни функции.']];
+var fI=EX.fI||0,flash=$('#flash');
+function renderFC(){flash.classList.remove('flip');setTimeout(function(){$('#fFront').textContent=FC[fI][0];$('#fBack').textContent=FC[fI][1];$('#fNum').textContent=(fI+1)+' / '+FC.length},150)}
+flash.addEventListener('click',function(){flash.classList.toggle('flip')});
+$('#fPrev').addEventListener('click',function(){fI=(fI-1+FC.length)%FC.length;renderFC();saveNow()});
+$('#fNext').addEventListener('click',function(){fI=(fI+1)%FC.length;renderFC();saveNow()});
+renderFC();
+
+/* ================= РАЗКРИВАНЕ ================= */
+function checkReveal(){
+  var n=Object.keys(S.clues).length;
+  if(n===4){$('#revealLock').textContent=S.quizDone.every(Boolean)?'Уликите са събрани, изпитът е издържан. Време е да разкриеш случая!':'Всички 4 улики са събрани! Можеш да разкриеш случая (а после да минеш и изпита).';$('#revealBody').style.display='block';}
+  else $('#revealLock').textContent='Събрани улики: '+n+' от 4. Прочети досиетата №1, №2, №3 и №4.';
+}
+var SUS=[
+  {t:'Нормандците са завладели Англия, а френският крал е изгубил властта си над Нормандия, затова вече не са му васали',ok:0,e:'Не. Нормандия е част от Френското кралство и херцогът ѝ остава негов васал, дори и да е крал на Англия.'},
+  {t:'Норманите са получили земи в северозападна Франция (Нормандия) и са станали васали на френския крал; през 1066 г. херцогът на Нормандия печели при Хейстингс, коронясан е за крал на Англия, но остава херцог на Нормандия — васал на френския крал',ok:1,e:'Точно! Улика 1: Нормандия е създадена от отстъпените на норманите земи. Улика 4: Гийом печели при Хейстингс (1066) и става Уилям Завоевателя, но продължава да е херцог на Нормандия — част от Френското кралство.'},
+  {t:'Хуго Капет е завладял Англия през 987 г.',ok:0,e:'Не. През 987 г. Хуго Капет е избран за крал на Франция. Англия е завладяна от Нормандия през 1066 г.'},
+  {t:'Отон I е коронясал Уилям за император в Рим',ok:0,e:'Не. Отон I е германски император (962 г.) и няма нищо общо с коронацията на Уилям в Англия.'}
+];
+$('#suspects').innerHTML=shuffle([0,1,2,3]).map(function(i){return '<button class="opt" data-s="'+i+'">'+SUS[i].t+'</button>'}).join('');
+$$('[data-s]').forEach(function(b){b.addEventListener('click',function(){
+  var s=SUS[+b.getAttribute('data-s')],fb=$('#revealFb');
+  if(s.ok){b.classList.add('right');$$('[data-s]').forEach(function(x){x.disabled=true});fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+s.e;
+    $('#stamp').classList.add('show');if(!S.solved){S.solved=true;addXP(20,'Случаят е разкрит!');progress()}
+    $('#finalXp').textContent='Общо събра '+S.xp+' XP, '+Object.keys(S.badges).length+' от '+BADGES.length+' значки и '+Object.keys(S.cards).length+' от '+CARDS.length+' карти-личности.';}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> '+s.e;}
+})});
+checkReveal();
+
+/* ================= ТЕКСТ ЗА КОПИРАНЕ ================= */
+var plain='Урок 18. Изграждане на западноевропейските държави (IX – XI в.)\n\nЗАПОМНИ:\n'+
+ $$('#sumList li').map(function(li,i){return (i+1)+'. '+li.innerText}).join('\n')+
+ '\n\nКлючови дати: 802 – 839 – Егберт, начало на кралство Англия; 843 – Вердюнски договор; 871 – 899 – Алфред Велики; 919 – 936 – Хайнрих I; 955 – разбиване на маджарите при р. Лех; 962 – Отон I е коронясан за император; 987 – начало на кралство Франция (Хуго Капет); 14.X.1066 – битка при Хейстингс; 1066 – 1087 – Уилям I Завоевателя.\n\nПонятия: викинги (нормани), Нормандия, васал, династия, Ил дьо Франс, държавна Църква, Свещена Римска империя, лордове, „Съвет на мъдрите“, шерифи, „Книга на Страшния съд“.';
+$('#plain').value=plain;
+$('#copyBtn').addEventListener('click',function(){
+  var ta=$('#plain');
+  function ok(){toast('Текстът е копиран ✓')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(plain).then(ok,function(){ta.select();document.execCommand('copy');ok()})}
+  else{ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')}
+});
+
+/* снимки: резервен вариант без интернет */
+$$('figure img').forEach(function(img){img.addEventListener('click',function(){window.open(img.src,'_blank','noopener')});
+  var cap=img.parentNode.querySelector('figcaption small');if(cap)cap.insertAdjacentHTML('beforeend','<span class="zoomhint"><br>🔍 Докосни снимката, за да я видиш в пълен размер.</span>');
+  img.addEventListener('error',function(){var d=document.createElement('div');d.className='noimg';d.textContent='📷 Снимката не може да се зареди.';img.replaceWith(d)})});
+
+$('#resetLesson').addEventListener('click',resetLesson);
+
+/* ================= ВЪЗСТАНОВЯВАНЕ НА НАПРЕДЪКА (визуално) ================= */
+(function restoreUI(){
+  $('#xp').textContent=S.xp;
+  if(jumped){
+    $('#dY').textContent='1066';$('#dC').textContent='XI в.';$('#dP').textContent='Хейстингс, южното крайбрежие на Англия';
+    setTM('1066','XI в.','Хейстингс');
+    var jb=$('#jumpBtn');jb.textContent='✓ Пристигна в 1066 г.';jb.classList.add('done');jb.disabled=true;
+  }
+  Object.keys(S.done).forEach(function(k){if(!S.done[k])return;var b=$('[data-done="'+k+'"]');if(b){b.classList.add('done');b.disabled=true;b.textContent='✓ Готово'}});
+  Object.keys(S.clues).forEach(function(n){if(!S.clues[n])return;var el=$('.clue[data-clue="'+n+'"]');if(el){el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n]}});
+  checkReveal();
+  if(S.solved){var okIdx=null;SUS.forEach(function(s,i){if(s.ok)okIdx=i});if(okIdx!==null){var sb=$('[data-s="'+okIdx+'"]');if(sb)sb.click()}}
+  if(S.flags.puzzle){var lb=$('[data-l="2"]');if(lb)lb.click()}
+  tilesRestore('data-tile',TA,tSeen);tilesRestore('data-tilem',TM_,tmSeen);tilesRestore('data-tilec',TC,tcSeen);tilesRestore('data-tilep',TP,tpSeen);
+  chainRestore('#chain2',CHAIN2,chain2N);chainRestore('#chain3',CHAIN3,chain3N);chainRestore('#chain4',CHAIN4,chain4N);
+  Object.keys(S.seen).forEach(function(id){if(S.seen[id])seenMark(id)});
+  Object.keys(ySeen).forEach(function(i){var b=$('.ety[data-y="'+i+'"]');if(b)b.classList.add('open')});
+  var _nodes=$$('.node');
+  S.quizDone.forEach(function(d,i){if(d){_nodes[i].classList.add('done');if(_nodes[i+1])_nodes[i+1].disabled=false}});
+})();
+
+renderBadges();progress();booted=true;
+})();
+</script>
+</body>
+</html>
