@@ -250,7 +250,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:6px 0 0}
 figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E4E6EA;cursor:zoom-in}
 .zoomhint{font-size:.78rem;color:var(--muted)}
-figure .noimg{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
+figure .noimg{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
 figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
 figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
 
@@ -714,7 +714,7 @@ summary{font-weight:700;color:var(--red-2);cursor:pointer;min-height:32px}
   <div class="gallery">
     <figure>
       <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Meister%20von%20San%20Vitale%20in%20Ravenna%20003.jpg?width=900" alt="Мозайка в църквата Сан Витале в Равена: император Юстиниан със свитата си">
-      <figcaption>Мозайка от църквата Сан Витале в Равена (до 547 г.): император Юстиниан със свитата си. Равена е един от градовете, които византийците отвоюват в Италия.<small>Автор и лиценз: на <a href="https://commons.wikimedia.org/wiki/File:Meister_von_San_Vitale_in_Ravenna_003.jpg" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
+      <figcaption>Мозайка от църквата Сан Витале в Равена (до 547 г.): император Юстиниан със свитата си. Равена е един от градовете, които византийците отвоюват в Италия.<small>Автор: Майстор от Сан Витале, Равена. Лиценз: обществено достояние, <a href="https://commons.wikimedia.org/wiki/File:Meister_von_San_Vitale_in_Ravenna_003.jpg" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
     </figure>
     <figure>
       <img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Hagia%20Sophia%20Mars%202013.jpg?width=900" alt="Храмът „Света София“ в Истанбул, външен изглед">
@@ -1620,7 +1620,7 @@ $('#copyBtn').addEventListener('click',function(){
 /* снимки: резервен вариант без интернет */
 $$('figure img').forEach(function(img){img.addEventListener('click',function(){window.open(img.src.replace(/\?width=\d+/,''),'_blank','noopener')});
   var cap=img.parentNode.querySelector('figcaption small');if(cap)cap.insertAdjacentHTML('beforeend','<span class="zoomhint"><br>🔍 Докосни снимката, за да я видиш в пълен размер.</span>');
-  img.addEventListener('error',function(){var d=document.createElement('div');d.className='noimg';d.textContent='📷 Снимката се показва, когато има интернет.';img.replaceWith(d)})});
+  var fail=function(){if(!img.parentNode)return;var d=document.createElement('div');d.className='noimg';d.textContent='📷 '+(img.alt||'Снимка')+' — снимката не се зареди.';img.replaceWith(d)};img.addEventListener('error',fail);if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))fail()});
 
 $('#resetLesson').addEventListener('click',resetLesson);
 
