@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9E1B32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<title>Урок 19 · Всекидневният живот в Европа (V – XI в.)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --red:#9E1B32; --red-2:#7A1426; --red-soft:#FBE9EC;
+  --navy:#1B2A41;
+  --gold:#C9962B; --gold-soft:#FFF4DA; --gold-ink:#7A5A10;
+  --paper:#F6F7F9; --card:#FFFFFF;
+  --ink:#1D1F24; --muted:#5B6270; --line:#E3E5EA;
+  --ok:#1E8E4E; --ok-soft:#E3F5EA;
+  --bad:#D1491F; --bad-soft:#FDEBE3;
+  --soft:#F1F2F5;
+  --sea:#CFE0EE; --land:#E6E8EC; --west:#E3A1AC; --east:#9DB0CF; --unit:#E9CF8E;
+  --r:16px; --shadow:0 2px 0 rgba(27,42,65,.08), 0 6px 18px rgba(29,31,36,.06);
+  --head:"PT Serif", Georgia, "Times New Roman", serif;
+  --body:system-ui, "Roboto", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .5em;color:var(--red-2)}
+h1{font-size:1.7rem}
+h2{font-size:1.35rem}
+h3{font-size:1.1rem}
+p{margin:.5em 0 .8em}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+/* ---------- Top bar + машината на времето ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:8px 16px 6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.xp{display:flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:1.05rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.xp .gem{color:var(--gold)}
+.xp.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.prog{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .6s}
+.badgecount{font-size:.95rem;white-space:nowrap;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.tm{max-width:760px;margin:6px auto 0;display:flex;gap:6px;align-items:stretch;font-size:.8rem}
+.tm .lbl{display:flex;align-items:center;color:var(--gold);font-size:1rem}
+.tm .cell{background:#0F1A2B;border:1px solid #33455F;border-radius:8px;padding:2px 8px;overflow:hidden;display:flex;align-items:center;min-height:28px}
+.tm .cell b{display:block;font-family:"Courier New",monospace;font-weight:700;color:#FFE6A8;letter-spacing:.04em;white-space:nowrap}
+.tm .cell.place{flex:1;min-width:0}
+.tm .cell.place b{overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-weight:600;letter-spacing:0;color:#fff}
+.tm .cell b.roll{animation:roll .45s ease-out}
+@keyframes roll{0%{transform:translateY(-110%);opacity:0}60%{transform:translateY(12%);opacity:1}100%{transform:translateY(0)}}
+.toast{position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-20px);opacity:0;background:var(--gold);color:#2E2000;font-family:var(--head);font-weight:700;padding:8px 16px;border-radius:999px;z-index:60;transition:.3s;pointer-events:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{font-family:var(--body);font-weight:700;color:var(--gold-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.board{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.board h2{color:#fff;margin-bottom:6px}
+.board p{color:#D6DCE6;margin:.3em 0 .8em;font-size:.95rem}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.dial{background:#0F1A2B;border:1px solid #33455F;border-radius:12px;padding:8px 10px;overflow:hidden}
+.dial small{display:block;color:#9FB0C8;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.dial b{display:block;font-family:"Courier New",monospace;font-size:1.5rem;color:#FFE6A8;line-height:1.2}
+.dial.wide{grid-column:1/-1}
+.dial.wide b{font-family:var(--body);font-size:1.1rem;color:#fff}
+.dial b.roll{animation:roll .45s ease-out}
+.case{background:var(--card);border:2px dashed var(--red);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.clue{border-radius:12px;padding:10px;font-size:.88rem;line-height:1.4;background:var(--soft);color:var(--muted);min-height:74px}
+.clue b{display:block;font-family:var(--body);color:var(--muted);font-size:.78rem;margin-bottom:2px}
+.clue.on{background:var(--gold-soft);color:var(--ink);animation:pop .4s}
+.clue.on b{color:var(--gold-ink)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:18px 16px;margin:18px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.dossier-tag{display:inline-block;font-family:var(--body);font-weight:700;font-size:.78rem;color:#fff;background:var(--red);padding:3px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.06em}
+.dossier-tag.navy{background:var(--navy)}
+.dossier-tag.gold{background:var(--gold);color:#2E2000}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-family:var(--body);font-weight:700;font-size:1rem;background:var(--red);color:#fff;box-shadow:0 4px 0 #5E0F1D;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5E0F1D}
+.btn.ghost{background:var(--red-soft);color:var(--red-2);box-shadow:0 4px 0 #EBC6CD}
+.btn.gold{background:var(--gold);color:#2E2000;box-shadow:0 4px 0 #9A7118}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #0B1320}
+.btn.done{background:var(--ok);box-shadow:0 4px 0 #146638}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.small{min-height:44px;padding:8px 12px;font-size:.92rem}
+.readbtn{margin-top:10px}
+.term{background:none;border:0;padding:0 2px;color:var(--red-2);font-weight:700;border-bottom:2px dotted var(--gold);font-size:inherit;line-height:inherit}
+.hl{background:var(--gold-soft);padding:0 4px;border-radius:4px}
+.key{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;border:1px solid #EBD39A;border-radius:6px;padding:0 5px;white-space:nowrap}
+.task{background:var(--soft);border-radius:14px;padding:12px;margin-top:14px}
+.task h3{font-size:1rem;margin-bottom:6px;color:var(--navy);font-family:var(--body)}
+.note{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px}
+
+/* ribbons (стъпки, периоди) */
+.ribbon{display:flex;gap:3px;margin:10px 0 6px}
+.ribbon button{border:0;border-radius:8px;min-height:52px;padding:4px 2px;font-size:.72rem;font-weight:700;color:#fff;line-height:1.15;position:relative;min-width:0;overflow:hidden}
+.ribbon button.seen:after{content:"✓";position:absolute;top:1px;right:4px;font-size:.7rem}
+.ribbon button.active{outline:3px solid var(--gold);outline-offset:1px}
+.ribticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.infobox{background:var(--gold-soft);border-radius:12px;padding:12px;min-height:84px;margin-top:6px}
+.infobox h3{margin:0 0 4px;color:var(--gold-ink);font-size:1.05rem}
+.infobox p{margin:0}
+
+/* flip tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tile{border:0;border-radius:14px;min-height:104px;padding:10px;text-align:left;background:var(--navy);color:#fff;font-size:.9rem;line-height:1.35}
+.tile b{display:block;font-family:var(--head);font-size:1.02rem;margin-bottom:4px;color:#FFE6A8}
+.tile.open{background:var(--gold-soft);color:var(--ink);animation:pop .35s}
+.tile.open b{color:var(--gold-ink)}
+
+/* sorter */
+.sorter{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.sortcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;min-height:64px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.col{border-radius:12px;padding:8px;font-size:.82rem;line-height:1.35;min-height:60px}
+.col h4{margin:0 0 4px;font-size:.85rem}
+.col.w{background:var(--red-soft)}.col.w h4{color:var(--red-2)}
+.col.e{background:#E6ECF5}.col.e h4{color:var(--navy)}
+.col div{margin-bottom:4px}
+
+/* names chain */
+.chain{display:grid;gap:8px;margin-top:10px}
+.chain button{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:52px;text-align:left;padding:10px 12px;font-size:.95rem;color:var(--ink)}
+.chain button b{font-family:var(--head);color:var(--red-2);font-size:1.1rem}
+.chain button[disabled]{opacity:.45}
+.chain button.open{border-color:var(--gold);background:var(--gold-soft);opacity:1}
+.chain .arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1}
+
+/* map */
+.mapbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;touch-action:manipulation}
+.mapbox svg{display:block;width:100%;height:auto}
+.maplabel{font:700 11px var(--body);fill:#46617E;letter-spacing:.1em;pointer-events:none}
+.regionlabel{font:800 11px var(--body);letter-spacing:.06em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.contlabel{font:700 13px var(--body);fill:#8A909B;letter-spacing:.3em;pointer-events:none}
+.river{fill:none;stroke:#7FA8CB;stroke-width:1.3;pointer-events:none}
+.coast{fill:none;stroke:#8FAAC4;stroke-width:.8;pointer-events:none}
+.mk{cursor:pointer}
+.mk .dot{stroke:#fff;stroke-width:1.8}
+.mk .halo{fill:none;stroke-width:2.5;opacity:0}
+.mk.active .halo{opacity:1;animation:ring 1.2s infinite}
+@keyframes ring{0%{r:6;opacity:1}100%{r:18;opacity:0}}
+.mk.seen .dot{stroke:var(--ink)}
+.mk.fallen .dot{fill:#fff!important;stroke-width:3}
+.mk text{font:700 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:0;border-radius:999px;padding:8px 12px;min-height:44px;font-size:.9rem;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.chip.seen{background:#E6ECF5}
+.chip.active{background:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:4px;font-size:.8rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.steps button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.steps button.seen:not(.active){border-color:var(--gold)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:6px 0 0}
+.stepcap{font-size:.95rem;margin:6px 0 0;min-height:3em}
+
+/* routes on the map (Великото преселение) */
+.routes path{fill:none;stroke-width:2.6;stroke-linecap:round;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:opacity .3s}
+.routes path.show{opacity:1;stroke-dashoffset:0;animation:draw .9s ease forwards}
+.routes path.huns{stroke:var(--red)}
+.routes path.vest{stroke:var(--navy)}
+.routes path.vand{stroke:var(--gold-ink)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* timeline sorting */
+.sortl{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;position:relative}
+.sitem{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 4px;min-height:56px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sitem.dragging{z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.18);border-color:var(--gold);transition:none}
+.sitem .handle{flex:none;width:44px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--muted);touch-action:none;cursor:grab;border-radius:10px;background:var(--soft)}
+.sitem .txt{flex:1;font-size:.95rem;line-height:1.3}
+.sitem .yr{display:none;font-weight:800;color:var(--gold-ink);margin-right:4px}
+.sitem .mv{flex:none;display:flex;flex-direction:column;gap:2px}
+.sitem .mv button{border:0;background:var(--soft);border-radius:8px;width:44px;height:24px;font-size:.8rem;color:var(--ink);padding:0}
+.sitem.ok{border-color:var(--ok);background:var(--ok-soft)}
+.sitem.bad{border-color:var(--bad);background:var(--bad-soft)}
+.sitem .mark{flex:none;font-weight:800;width:18px;text-align:center}
+.sorted .sitem .yr{display:inline}
+
+/* quiz/options */
+.stage{background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;padding:12px 14px;min-height:52px;text-align:left;font-size:1rem;color:var(--ink)}
+.opt:active{transform:translateY(2px)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right:before{content:"✓ ";color:var(--ok);font-weight:800}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong:before{content:"✗ ";color:var(--bad);font-weight:800}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border:2px solid var(--ok)}
+.fb.bad{display:block;background:var(--bad-soft);border:2px solid var(--bad)}
+.fb b{font-family:var(--body)}
+.fb.ok b{color:#146638}.fb.bad b{color:#9C3312}
+.fb.ok b:before{content:"✓ "}.fb.bad b:before{content:"✗ "}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.qprog{height:14px;background:#DDE1E7;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.qprog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.qtext{font-family:var(--head);font-weight:700;font-size:1.12rem;color:var(--ink);margin:.3em 0}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+.node{width:84px;height:84px;border-radius:50%;border:0;font-family:var(--head);font-weight:700;font-size:1.6rem;color:#fff;background:var(--red);box-shadow:0 6px 0 #5E0F1D;position:relative}
+.node:nth-child(2){margin-left:90px}.node:nth-child(3){margin-right:90px}
+.node[disabled]{background:#C3C7CF;box-shadow:0 6px 0 #9A9FA9;cursor:default}
+.node.done{background:var(--gold);box-shadow:0 6px 0 #9A7118;color:#2E2000}
+.node span{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;color:var(--muted);font-weight:700;font-family:var(--body)}
+.pathwrap{padding-bottom:26px}
+
+/* source clue */
+.qblock{margin-top:14px}
+.qblock .qtext{font-size:1.02rem}
+
+/* personality cards */
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:10px}
+.pcard{perspective:900px;height:262px;border:0;padding:0;background:none;text-align:left}
+.pcard-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.pcard.flip .pcard-in{transform:rotateY(180deg)}
+.pface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:10px;overflow:hidden;display:flex;flex-direction:column}
+.pfront{background:linear-gradient(160deg,var(--red) 0%,var(--red-2) 100%);color:#fff;border:3px solid var(--gold)}
+.pfront .av{font-size:2.6rem;line-height:1;margin:4px 0 6px;height:74px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.pfront .av img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pfront b{font-family:var(--head);font-size:1rem;line-height:1.2}
+.pfront small{color:#FFE6A8;font-size:.78rem;display:block;margin-top:2px}
+.pfront .sp{margin-top:auto;font-size:.78rem;background:rgba(0,0,0,.2);border-radius:8px;padding:4px 6px;line-height:1.3}
+.pback{overflow-y:auto;background:var(--gold-soft);color:var(--ink);transform:rotateY(180deg);font-size:.76rem;line-height:1.35;border:3px solid var(--gold)}
+.pback b{font-family:var(--head);color:var(--red-2);font-size:.95rem;margin-bottom:4px}
+.pcard.locked .pfront{background:#D5D9E0;color:var(--muted);border-color:#C3C7CF}
+.pcard.locked .pfront .av{filter:grayscale(1) blur(2px);opacity:.5}
+.pcard.locked .pfront small,.pcard.locked .pfront .sp{color:var(--muted);background:rgba(255,255,255,.5)}
+.pcard.new .pfront{animation:pop .5s}
+
+/* gallery */
+.gallery{display:grid;gap:14px}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E4E6EA;cursor:zoom-in}
+.zoomhint{font-size:.78rem;color:var(--muted)}
+figure .noimg{height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
+figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
+figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+
+/* did you know */
+.dyk{display:grid;gap:10px}
+.dyk div{background:var(--soft);border-radius:12px;padding:12px 12px 12px 48px;position:relative}
+.dyk div:before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:1.4rem}
+
+/* короната пътува (анимация) */
+.crownbox{background:var(--soft);border-radius:14px;padding:16px;position:relative;height:120px;overflow:hidden;margin-top:10px}
+.crownbox .city{position:absolute;top:8px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.crownbox .city.rome{left:8px}
+.crownbox .city.cpl{right:8px;text-align:right}
+.crownbox .track{position:absolute;left:44px;right:44px;top:56px;height:2px;border-top:2px dashed #B7BFCB}
+.crownicon{position:absolute;top:56px;left:44px;transform:translate(-50%,-50%);font-size:2.1rem}
+.crownicon.go{animation:crowntrip 2.8s ease-in-out forwards}
+@keyframes crowntrip{0%{left:44px}100%{left:calc(100% - 44px)}}
+.crowncap{position:absolute;bottom:6px;left:8px;right:8px;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* links */
+.linkcard{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:12px;margin:8px 0;border:1px solid var(--line)}
+.linkcard b{font-family:var(--body);color:var(--red-2);display:block}
+.linkcard small{color:var(--muted)}
+
+/* interview / role */
+.chat{display:grid;gap:8px;margin-top:10px}
+.bubble{border-radius:14px;padding:10px 12px;font-size:.95rem;line-height:1.45;max-width:92%}
+.bubble.q{background:var(--navy);color:#fff;justify-self:end}
+.bubble.a{background:var(--soft);justify-self:start}
+.bubble.v{background:var(--gold-soft);justify-self:start;border:1px solid #EBD39A}
+.bubble small{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px;font-weight:700}
+.qbtns{display:grid;gap:8px;margin-top:10px}
+
+/* vocab */
+.vocab{display:grid;gap:8px}
+.word{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.word .w{font-family:var(--head);font-weight:700;color:var(--red-2);min-width:96px}
+.word .ex{font-size:.92rem;color:var(--muted);line-height:1.4}
+.word button{margin-left:auto;flex:none;border:0;background:#fff;border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+.hola .word .w{color:#B0452E}
+.etym{display:grid;gap:10px;margin-top:10px}
+.ety{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px;text-align:left;color:var(--ink);font-size:.95rem;width:100%}
+.ety .root{font-family:var(--head);font-weight:700;color:var(--red-2);font-size:1.08rem}
+.ety .root small{font-family:var(--body);color:var(--muted);font-weight:400;font-size:.85rem}
+.ety .tree{display:none;margin-top:8px}
+.ety.open{border-color:var(--gold)}
+.ety.open .tree{display:block}
+.branches{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;padding-left:12px;border-left:3px solid var(--gold)}
+.branches span{background:var(--soft);border-radius:8px;padding:3px 8px;font-size:.88rem}
+.ety p{margin:.3em 0 0;font-size:.88rem;color:var(--muted)}
+
+/* reveal / badges */
+.reveal{text-align:center;overflow:hidden}
+.stamp{display:none;margin:12px auto;width:max-content;max-width:100%;border:4px solid var(--red);color:var(--red);font-family:var(--head);font-weight:700;font-size:1.5rem;padding:6px 18px;border-radius:10px;transform:rotate(-6deg);letter-spacing:.06em}
+.stamp.show{display:block;animation:stamp .5s}
+@keyframes stamp{0%{transform:rotate(-6deg) scale(2.2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.badge{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;font-size:.78rem;color:var(--muted);filter:grayscale(1);opacity:.6}
+.badge .ic{font-size:2rem;display:block}
+.badge.on{filter:none;opacity:1;background:var(--gold-soft);color:var(--ink);animation:pop .4s}
+.badge b{display:block;font-size:.85rem}
+
+/* flashcards */
+.flash{perspective:900px;margin:12px 0}
+.flash-in{position:relative;height:180px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.front{background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;font-size:1.45rem}
+.back{background:var(--gold-soft);color:var(--ink);transform:rotateY(180deg);font-size:1rem;line-height:1.45}
+
+/* summary */
+.sum li{margin-bottom:6px}
+.keydates{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keydates span{background:var(--gold-soft);border:1px solid #EBD39A;border-radius:10px;padding:4px 8px;font-size:.9rem}
+.keydates b{color:var(--gold-ink)}
+textarea.plain{width:100%;min-height:200px;font:15px/1.5 var(--body);border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+
+/* glossary sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(29,31,36,.45);z-index:70;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;max-width:760px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+.sheet.open{transform:translateY(0)}
+.sheet h3{margin-bottom:6px}
+
+/* audio panel */
+.audiobar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.audiobar.show{display:block}
+.audiobar-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.audiobar .t{flex:1;min-width:0;font-size:.85rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.audiobar select{font:inherit;font-size:.9rem;padding:6px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:44px}
+.voicewarn{display:none;margin-top:8px}
+
+details{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-weight:700;color:var(--red-2);cursor:pointer;min-height:32px}
+.src li{font-size:.88rem;margin-bottom:4px;word-break:break-word}
+@media (min-width:600px){ .gallery{grid-template-columns:1fr 1fr} }
+@media (max-width:370px){ .steps button{font-size:.72rem} .tm{font-size:.74rem} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ===== добавки за урок 9 ===== */
+.tlabel{font:800 8px var(--body);fill:#2c3440;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none;letter-spacing:.04em}
+.river{fill:none;stroke:#7FA9D1;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.rivlabel{font:italic 700 7px var(--body);fill:#46617E;pointer-events:none}
+.lyr2{opacity:0;transition:opacity .8s ease}
+.lyr2.on{opacity:1}
+.steps.six{grid-template-columns:repeat(3,1fr)}
+.tdl{font:800 8.5px var(--body);fill:#1B2A41;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
+#mapSvg.today .tlabel{display:none!important}
+#todayG{opacity:0;transition:opacity .5s;pointer-events:none}
+#todayG.on{opacity:1}
+.todaylist{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}
+.todaylist.on{display:flex}
+.todaylist span{background:#E6ECF5;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:700;color:var(--navy)}
+.todaylist span.part{background:var(--gold-soft);color:var(--gold-ink)}
+.pulse{animation:pop .7s}
+blockquote{margin:0}
+/* две коронации */
+.crowns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.crown{border-radius:14px;padding:12px 10px;text-align:center;color:#fff;font-size:.9rem;line-height:1.3}
+.crown .big{font-size:2.2rem;line-height:1.1}
+.crown b{display:block;font-family:var(--head);font-size:1.02rem;margin:4px 0}
+.crown.bz{background:#5B3A8C}.crown.fr{background:var(--navy)}
+.cgame .sortcard{font-size:1rem;line-height:1.35}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cbtns .btn{min-height:52px}
+.btn.purple{background:#5B3A8C;border-color:#43296A;color:#fff}
+.ccols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ccols .col{border-radius:12px;padding:8px;font-size:.82rem;min-height:40px}
+.ccols .col h4{margin:0 0 4px;font-size:.9rem}
+.ccols .col.w{background:#ECE6F5}.ccols .col.e{background:#E6ECF5}
+.ccols .col div{margin-top:3px}
+/* схема на управлението */
+.org{display:grid;gap:6px;margin-top:10px}
+.orgrow{display:grid;gap:6px}
+.orgrow.c4{grid-template-columns:repeat(2,1fr)}
+.orgrow.c3{grid-template-columns:repeat(3,1fr)}
+.orgrow.c1{grid-template-columns:1fr}
+.orgb{border:2px solid var(--navy);background:#fff;border-radius:12px;min-height:52px;padding:6px 6px;font-weight:700;font-size:.88rem;color:var(--navy);text-align:center;line-height:1.2;position:relative}
+.orgb.top{background:var(--red);border-color:var(--red-2);color:#fff;font-size:1rem}
+.orgb.mis{background:var(--navy);color:#FFE6A8}
+.orgb.seen{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+.orgb.seen:after{content:"✓";position:absolute;top:1px;right:5px;font-size:.7rem}
+.orgb.active{outline:3px solid var(--gold);outline-offset:1px}
+.orgarrow{text-align:center;color:var(--muted);font-size:.78rem;line-height:1.1}
+/* свързване */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mbtn{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;min-height:56px;padding:8px;font-size:.86rem;text-align:left;color:var(--ink);line-height:1.25}
+.mbtn.sel{border-color:var(--navy);background:#E6ECF5}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-soft)}
+.mbtn.ok:before{content:"✓ ";color:var(--ok);font-weight:800}
+.mbtn.no{border-color:var(--bad);background:var(--bad-soft);animation:shk .35s}
+.mbtn.no:before{content:"✗ ";color:var(--bad);font-weight:800}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* слон */
+.elbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;margin-top:10px}
+.elbox svg{display:block;width:100%;height:auto}
+.elcap{min-height:52px;margin-top:8px;font-size:.95rem}
+/* линия от учебника */
+.tbl{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.tbl .yr{font-family:var(--head);font-weight:700;font-size:1.5rem;color:var(--red-2);line-height:1.1}
+.tbl .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle;color:#fff}
+.tag.eu{background:var(--navy)}.tag.bg{background:var(--red)}
+.tbl p{margin:.3em 0 0}
+.tbdots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.tbdots span{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:.7rem;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+.tbdots span.on{background:var(--gold);border-color:var(--gold);color:#2E2000}
+.tbdots span.cur{outline:3px solid var(--navy);outline-offset:1px}
+.fix{border-left:5px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0;padding:10px 12px;margin:12px 0;font-size:.95rem}
+.fix b{color:var(--gold-ink)}
+.scroll{display:grid;gap:8px;margin-top:10px}
+.scroll .opt{font-size:.95rem}
+/* ===== добавки за урок 10 ===== */
+.ccols.three{grid-template-columns:1fr 1fr 1fr}
+.ccols .col.c0{background:#ECE6F5}.ccols .col.c1{background:#E6ECF5}.ccols .col.c2{background:var(--gold-soft)}
+.cbtns.three{grid-template-columns:repeat(3,1fr)}
+.cbtns.three .btn{font-size:.82rem;padding:8px 2px;min-height:56px;line-height:1.2}
+.btn.purple{background:#5B3A8C;border-color:#43296A;color:#fff}
+.btn.green{background:#2E7D4F;box-shadow:0 4px 0 #1C5A35;color:#fff}
+.orgb.lord{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+.orgb.vas{background:#E6ECF5}
+.orgb.dim{opacity:.4}
+.orgrow.c2{grid-template-columns:repeat(2,1fr)}
+.opt.sel{border-color:var(--navy);background:#E6ECF5}
+.opt.sel:before{content:"● ";color:var(--navy)}
+.pyr{display:grid;gap:4px;justify-items:center;margin-top:10px}
+.pyr button{border:0;min-height:58px;font-weight:800;font-size:.92rem;color:#fff;line-height:1.15;position:relative;transition:transform .15s,filter .15s}
+.pyr button:nth-child(1){width:42%;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--red);padding-top:22px;min-height:70px}
+.pyr button:nth-child(2){width:64%;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);background:#6B7280}
+.pyr button:nth-child(3){width:84%;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);background:#2F6FB0}
+.pyr button:nth-child(4){width:100%;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);background:var(--gold);color:#2E2000}
+.pyr button.active{filter:brightness(1.18) saturate(1.2);transform:scale(1.03)}
+.pyr button.seen:after{content:"✓";position:absolute;right:14%;top:8px;font-size:.9rem}
+.cer{background:#EEF0F5;border-color:var(--line)}
+.cl{opacity:0;transition:opacity .5s}.cl.on{opacity:1}
+.cglow{animation:ring 1.2s infinite}
+.manor{background:#D6E6C4;border-color:#B5CC9C}
+.arr{pointer-events:none}
+.arrlab{font:800 8px var(--body);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
+.shieldbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.shieldbox svg{width:150px;height:auto;flex:none}
+.swl{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);padding:0}
+.sw.on{box-shadow:0 0 0 4px var(--navy)}
+.chg{border:2px solid var(--line);background:#fff;border-radius:12px;min-width:48px;min-height:48px;font-size:1.4rem}
+.chg.on{border-color:var(--navy);background:#E6ECF5}
+.mottoin{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}
+.estbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.estbtns .btn{font-size:.82rem;padding:8px 2px;min-height:56px;line-height:1.2}
+.estbtns .btn.on{outline:3px solid var(--gold);outline-offset:2px}
+.argl{display:grid;gap:8px;margin-top:10px}
+/* ===== добавки за урок 19 ===== */
+.scenebox{background:#DCE9F2;border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;touch-action:manipulation}
+.scenebox svg{display:block;width:100%;height:auto}
+.smoke circle{fill:#B9BEC8;opacity:0;transform-box:fill-box;transform-origin:center;animation:smk 3.4s ease-out infinite}
+.smoke circle:nth-child(2){animation-delay:1.1s}.smoke circle:nth-child(3){animation-delay:2.2s}
+@keyframes smk{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.75}100%{transform:translate(10px,-38px) scale(1.8);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(.82) scaleX(1.05)}to{transform:scaleY(1.18) scaleX(.92)}}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg2 button{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;min-height:52px;font-weight:700;font-size:1rem;color:var(--ink);padding:6px}
+.seg2 button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.seg2 button.seen:not(.on):after{content:" ✓";color:var(--ok)}
+.cmpbody{margin-top:10px;display:grid;gap:8px}
+.cmprow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem;line-height:1.4}
+.cmprow b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-ink);margin-bottom:2px}
+.wheelbox{background:var(--soft);border-radius:14px;padding:8px;margin-top:10px}
+.wheelbox svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.wseg{cursor:pointer}
+.wseg path{stroke:#fff;stroke-width:2.5;transition:filter .15s}
+.wseg.seen path{filter:brightness(1.12) saturate(.85)}
+.wseg.active path{stroke:var(--gold);stroke-width:4}
+.wseg text{pointer-events:none;font-family:var(--body);font-weight:800;fill:#fff;text-anchor:middle}
+.wseg .ck{font-size:11px;fill:#FFE6A8}
+.wcenter{cursor:pointer}
+.wcenter circle{fill:var(--gold);stroke:#fff;stroke-width:3}
+.wcenter.active circle{stroke:var(--navy);stroke-width:4}
+.wcenter text{pointer-events:none;font-family:var(--body);font-weight:800;fill:#2E2000;text-anchor:middle}
+.rolepick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rolepick .btn{font-size:.82rem;padding:8px 4px;min-height:64px;line-height:1.2}
+.rolepick .btn.on{outline:3px solid var(--gold);outline-offset:2px}
+.dayprog{display:flex;gap:6px;margin:10px 0 4px}
+.dayprog i{flex:1;height:8px;border-radius:999px;background:#DDE1E7}
+.dayprog i.on{background:var(--gold)}
+.endcard{background:var(--gold-soft);border:2px solid var(--gold);border-radius:14px;padding:12px;margin-top:10px}
+.scrollbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;margin-top:10px}
+.scrollbox .opt{border-width:1px;border-bottom-width:3px;font-size:.95rem;margin-bottom:6px;min-height:48px}
+.ticks{display:grid;gap:8px;margin-top:10px}
+.house{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.house li{margin-bottom:4px}
+.typtag{display:inline-block;font-size:.7rem;font-weight:800;background:rgba(0,0,0,.25);color:#fff;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:middle}
+</style>
+
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="xp" id="xpBox"><span class="gem">◆</span><span id="xp">0</span> XP</div>
+    <div class="prog" aria-label="Напредък"><i id="progBar"></i></div>
+    <div class="badgecount">🏅 <span id="bCount">0</span>/10</div>
+  </div>
+  <div class="tm" aria-live="polite" aria-label="Машината на времето">
+    <span class="lbl">🕰</span>
+    <span class="cell"><b id="tmY">2026</b></span>
+    <span class="cell"><b id="tmC">XXI в.</b></span>
+    <span class="cell place"><b id="tmP">Бургас</b></span>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="kicker">История и цивилизации · 6. клас · Раздел II · Урок 19</div>
+  <h1>Всекидневният живот в Европа (V – XI в.)</h1>
+</header>
+
+<section class="board" id="machine" data-tm="2026|XXI в.|Бургас">
+  <h2>🕰 Машината на времето</h2>
+  <p>Детективе, днес няма битки и крале на коне. Скачаме в обикновения ден на обикновените хора: в селска къща, зад стените на един град и на трибуните на един хиподрум. Няма и една-единствена дата, която трябва да помниш: епохата е дълга — от V до XI век. Натисни бутона и влез в нея!</p>
+  <div class="dials">
+    <div class="dial"><small>Епоха</small><b id="dY">2026</b></div>
+    <div class="dial"><small>Континент</small><b id="dC">XXI в.</b></div>
+    <div class="dial wide"><small>Място</small><b id="dP">Бургас, България</b></div>
+  </div>
+  <button class="btn gold" id="jumpBtn">🚀 Влез в епохата V – XI в.</button>
+</section>
+
+<section class="case" id="case">
+  <div class="dossier-tag">🔍 СЛУЧАЯТ НА ДЕНЯ</div>
+  <h2>„Кой е господарят на времето?“</h2>
+  <p>Никой няма часовник, календар на телефона или будилник. Тогава <b>кой казва на средновековния човек кога да стане, кога да работи и кога да празнува?</b></p>
+  <p><b>Твоята задача, детективе:</b> разгледай четирите досиета, събери 4 улики и накрая разкрий случая.</p>
+  <div class="clues" id="clues">
+    <div class="clue" data-clue="1"><b>УЛИКА 1</b>🔒 Досие №1</div>
+    <div class="clue" data-clue="2"><b>УЛИКА 2</b>🔒 Досие №2</div>
+    <div class="clue" data-clue="3"><b>УЛИКА 3</b>🔒 Досие №3</div>
+    <div class="clue" data-clue="4"><b>УЛИКА 4</b>🔒 Досие №4</div>
+  </div>
+</section>
+
+<div class="card" style="padding:12px 16px">
+  <div class="row">
+    <button class="btn ghost small" id="readAll">🔊 Чуй</button>
+    <button class="btn ghost small" id="resetLesson">↺ Започни урока отначало</button>
+    <span style="flex:1;min-width:160px;font-size:.9rem">Думите с <span class="term" style="pointer-events:none">точки отдолу</span> показват обяснение при докосване.</span>
+  </div>
+  <div class="note voicewarn" id="voiceWarn">
+    Телефонът няма български глас за четене. Можеш да го добавиш от настройките: <i>Език → Преобразуване на текст в говор → Услуги на Google → Инсталиране на гласови данни → Български</i> (пътят може да е малко различен).
+  </div>
+  <p class="note" style="margin:10px 0 0">Този урок е за ритъма на живота — Църквата, природата и положението на човека. Затова няма карта с походи и лента с битки. Вместо тях ще влезеш в сцени и ще докосваш, за да откриваш.</p>
+</div>
+
+<!-- ===== ДОСИЕ 1: СЕЛОТО ===== -->
+<section class="card" id="s1" data-tm="V – XI в.|Европа|едно село в Западна Европа">
+  <div class="dossier-tag">ДОСИЕ №1</div>
+  <h2>Селото: животът, който следва природата</h2>
+  <div data-story>
+    <p>Ако се озовеш някъде в Европа между V и XI век, най-вероятно ще си в <b>село</b>. Огромната част от хората тогава живеят по селата.</p>
+    <p>В началото на Средновековието по-голямата част от континента е покрита с гори. Земеделците бавно, макар и упорито, разширяват обработваемите земи. Селяните имат <b>примитивни оръдия на труда</b>, затова реколтата им зависи изцяло от <b>климата</b>. А когато дойде суша или наводнение, започва голям глад и мнозина умират. Така е било и е по-добре да го знаем честно.</p>
+    <p>Типичната селска къща често е само от <b>едно помещение</b>. В него има <button class="term" data-t="ognishte">огнище</button>, а вместо <button class="term" data-t="komin">комин</button> — дупка в покрива. Прозорците са малко и са покрити не със стъкла, а с дървени капаци.</p>
+  </div>
+  <div class="task">
+    <h3>👆 Четири ключа към селото</h3>
+    <div class="tiles" id="tiles1">
+      <button class="tile" data-t1="0"><b>🌲 Гората</b>Докосни…</button>
+      <button class="tile" data-t1="1"><b>🛠 Оръдията</b>Докосни…</button>
+      <button class="tile" data-t1="2"><b>☁ Климатът</b>Докосни…</button>
+      <button class="tile" data-t1="3"><b>🏠 Къщата</b>Докосни…</button>
+    </div>
+  </div>
+  <div class="task"><h3>🧠 Провери се</h3><div id="s1q"></div></div>
+  <button class="btn readbtn" data-done="s1" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ИНТЕРАКТИВНА СЦЕНА ===== -->
+<section class="card" id="map" data-tm="V – XI в.|Европа|едно село в Западна Европа">
+  <div class="dossier-tag navy">🏡 ВЛИЗАНЕ В ЕПОХАТА · ИЗВОР-УЛИКА А</div>
+  <h2>Едно средновековно село</h2>
+  <p>Това е опростена рисунка по реконструкцията „Средновековно селско семейство“ от учебника. Докосни светещите точки, за да откриеш какво става в селото. Или използвай бутоните отдолу.</p>
+  <div class="scenebox"><svg id="sceneSvg" viewBox="0 0 400 280" role="img" aria-label="Селска къща с един покой, сламен покрив с дупка за дим, дървени капаци, огнище, кон, овце, кокошки, каруца, нива и хора на работа"></svg></div>
+  <div class="infobox" id="info"><h3>Избери точка</h3><p>Докосни покрива, къщата, нивата, каруцата…</p></div>
+  <div class="chips" id="chips"></div>
+  <p id="sceneCount" style="font-weight:700;color:var(--red-2);margin:0"></p>
+  <div class="task">
+    <h3>🔎 Въпроси към реконструкцията</h3>
+    <p style="margin:0 0 6px;font-size:.92rem">Селското семейство е съставено от брачната двойка, децата им и голям брой роднини, включително вдовици, осиновени деца, племенници и племеннички, лели и чичовци. Всички те живеят под един покрив и са отдадени на селскостопанска дейност под контрола на господаря, чиято земя обработват.</p>
+    <div id="sceneQs"></div>
+  </div>
+  <p class="note">Рисунката е схематична. Подробностите за къщата са по учебника: едно помещение, огнище, дупка вместо комин, дървени капаци, скромно жилище от материали от околността.</p>
+</section>
+
+<!-- ===== ДОСИЕ 2: ГРАДЪТ ===== -->
+<section class="card" id="s2" data-tm="V – XI в.|Европа|град зад крепостни стени">
+  <div class="dossier-tag">ДОСИЕ №2</div>
+  <h2>Градът зад крепостните стени</h2>
+  <div data-story>
+    <p>Великото преселение на народите разклаща градовете на Запад и градският живот там запада. Във Византия е различно: градовете продължават да се развиват като <b>стопански и търговски центрове</b>. В по-големите от тях живеят служителите на държавата и на Църквата.</p>
+    <p>В града мястото е малко, защото зад <b>крепостните стени</b> няма къде да се разшириш. Затова къщите се строят плътно една до друга, на няколко етажа и с повече жилищни помещения от селските.</p>
+  </div>
+  <div class="task">
+    <h3>🔀 Град или село?</h3>
+    <p style="margin:0;font-size:.92rem">Превключвай между двете и сравнявай.</p>
+    <div class="seg2" id="cmpA"><button data-s="0" class="on">🌾 Село</button><button data-s="1">🏙 Град</button></div>
+    <div class="cmpbody" id="cmpAbody"></div>
+  </div>
+  <div class="task">
+    <h3>🔀 Запад или Византия?</h3>
+    <p style="margin:0;font-size:.92rem">След Великото преселение двата свята тръгват по различни пътища.</p>
+    <div class="seg2" id="cmpB"><button data-s="0" class="on">🏰 Запад</button><button data-s="1">🏛 Византия</button></div>
+    <div class="cmpbody" id="cmpBbody"></div>
+  </div>
+  <div class="task"><h3>🧠 Провери се</h3><div id="s2q"></div></div>
+  <button class="btn readbtn" data-done="s2" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ДОСИЕ 3: СЕМЕЙСТВОТО ===== -->
+<section class="card" id="s3" data-tm="V – XI в.|Европа|едно село в Западна Европа">
+  <div class="dossier-tag">ДОСИЕ №3</div>
+  <h2>Семейството</h2>
+  <div data-story>
+    <p>Християнството определя <b>брака</b> като съюз, скрепен от Бога. Рядко се сключва по любов, а изискванията към съпрузите са изключително строги. Църквата като цяло отрича развода и строго наказва съпружеската изневяра.</p>
+    <p>В семейството се раждат много деца, но малко от тях доживяват пълнолетие. Това е тъжен факт, но показва колко труден е бил животът.</p>
+    <p>Според християнската традиция глава на семейството е <b>мъжът</b>. Жената отговаря за отглеждането на децата и за домакинската работа. Така е подредено семейството в онази епоха. Ще видиш откъде идва тази представа, когато разпиташ един извор.</p>
+  </div>
+  <div class="task">
+    <h3>👆 Четири неща за семейството</h3>
+    <div class="tiles" id="tiles3">
+      <button class="tile" data-t3="0"><b>💍 Бракът</b>Докосни…</button>
+      <button class="tile" data-t3="1"><b>👶 Децата</b>Докосни…</button>
+      <button class="tile" data-t3="2"><b>🏠 Главата</b>Докосни…</button>
+      <button class="tile" data-t3="3"><b>🧶 Работата</b>Докосни…</button>
+    </div>
+  </div>
+  <div class="task">
+    <h3>👨‍👩‍👧 Кой живее под един покрив?</h3>
+    <p style="margin:0 0 6px;font-size:.92rem">Селското семейство е голямо. Докосни всички, които живеят под един покрив, и провери.</p>
+    <div id="roofBox"></div>
+  </div>
+  <div class="task"><h3>🧠 Провери се</h3><div id="s3q"></div></div>
+  <button class="btn readbtn" data-done="s3" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ИЗВОР-УЛИКА Б: БИБЛИЯТА ===== -->
+<section class="card" id="clue" data-tm="V – XI в.|Европа|правилата на епохата">
+  <div class="dossier-tag navy">📜 УЛИКАТА: ИЗВОР Б</div>
+  <h2>„Мъжът и жената в семейството“</h2>
+  <p>Откъс из Библията, Нов завет (написан в първите векове на християнството). През Средновековието хората са подреждали живота си и по такива текстове:</p>
+  <blockquote style="margin:10px 0;padding:10px 12px;border-left:4px solid var(--red);background:var(--soft);border-radius:0 12px 12px 0;font-style:italic">
+    „Вие, жените, покорявайте се на мъжете си като на Господа, защото мъжът е глава на жената… вие, мъжете, обичайте жените си, както и Христос обикна църквата и предаде Себе си на нея.“
+    <div style="font-style:normal;font-size:.85rem;color:var(--muted);margin-top:4px">Из Библията, Нов завет</div>
+  </blockquote>
+  <p class="note">Историкът не оценява вярата на хората. Той пита: какви правила са имали те и как са ги обяснявали?</p>
+  <div class="task"><h3>1. Как е обосновано изискването жената да се подчинява на мъжа?</h3><div id="b1"></div></div>
+  <div class="task"><h3>2. Кое в този текст се отнася и до мъжете?</h3><div id="b2"></div></div>
+  <div class="task"><h3>🔎 Детективска задача: можем ли да вярваме на текста, че така са живели всички?</h3><div id="b3"></div></div>
+  <div class="fix"><b>Днес:</b> равенството на мъжете и жените е записано в законите. Затова текстът ни показва как са мислили хората тогава, а не как е правилно сега.</div>
+</section>
+
+<!-- ===== ИЗВОР-УЛИКА В: СВАТБАТА ===== -->
+<section class="card" id="wed" data-tm="V – XI в.|Европа|сватба в средновековна Европа">
+  <div class="dossier-tag navy">🖼 УЛИКАТА: ИЗВОР В</div>
+  <h2>Миниатюра „Сключване на брак“ (XIII в.)</h2>
+  <p>Отвори учебника на с. 68. До текста за семейството има миниатюра от XIII век. Фигури в дрехи с различни цветове стоят в група, а в центъра е една фигура в бяло. Разгледай я внимателно и отговори.</p>
+  
+  <div class="task"><h3>1. Коя е фигурата в центъра и каква е ролята ѝ в церемонията?</h3><div id="w1"></div></div>
+  <div class="task"><h3>2. Защо бракът се сключва пред такава фигура?</h3><div id="w2"></div></div>
+  <div class="task">
+    <h3>👀 Втори въпрос на учебника</h3>
+    <p style="margin:0 0 8px">По какво се различава брачната двойка от останалите хора на миниатюрата? Огледай облеклото, позата и мястото им спрямо фигурата в центъра. Кажи отговора на глас или го запиши.</p>
+    <button class="btn ghost small readbtn" data-done="wedLook" data-xp="3">✓ Огледах и отговорих · +3 XP</button>
+  </div>
+</section>
+
+<!-- ===== ДОСИЕ 4: ПРАЗНИЦИТЕ ===== -->
+<section class="card" id="s4" data-tm="V – XI в.|Европа|храмът в селото">
+  <div class="dossier-tag">ДОСИЕ №4</div>
+  <h2>Празниците и колелото на годината</h2>
+  <div data-story>
+    <p>Празниците следват <b>календара на Църквата</b>. Всички християни почитат <b>неделята</b>: тогава отиват в храма на <button class="term" data-t="liturgiya">литургия</button> — най-важната служба, която изнася свещеникът.</p>
+    <p>Честват се най-големите християнски празници — <b>Коледа и Великден</b> — както и дните, свързани с почитта към светци и мъченици. Особено почитан от благородниците на Запад е <button class="term" data-t="petdesetnitsa">Петдесетница</button>, защото на този ден се извършва церемонията за <b>посвещаване в рицарство</b>.</p>
+    <p>Във Византия официален държавен празник е <b>11 май</b>. Това е датата, на която Константин Велики тържествено освещава Константинопол. Шумно се отбелязват и личните празници на семейството: <b>сватба</b> и <b>кръщене</b>.</p>
+  </div>
+  <div class="task">
+    <h3>🎡 Колелото на църковната година</h3>
+    <p style="margin:0 0 6px;font-size:.92rem">В центъра е неделята — тя се повтаря всяка седмица. Около нея са празниците. Докосни ги един по един. Колелото показва какви празници има, а не точните им месеци.</p>
+    <div class="wheelbox"><svg id="wheelSvg" viewBox="0 0 300 300" role="img" aria-label="Колело на църковната година: неделя в центъра, около нея Коледа, Великден, Петдесетница, дни на светци, 11 май, сватба и кръщене"></svg></div>
+    <div class="infobox" id="wheelInfo"><h3>Избери празник</h3><p>Докосни неделята в центъра или някой сектор на колелото.</p></div>
+    <p id="wheelCount" style="font-weight:700;color:var(--red-2);margin:6px 0 0"></p>
+  </div>
+  <div class="task"><h3>🧠 Провери се</h3><div id="s4q"></div></div>
+  <button class="btn readbtn" data-done="s4" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== РАЗВЛЕЧЕНИЯТА ===== -->
+<section class="card" id="s5" data-tm="V – XI в.|Европа|Константинопол, хиподрумът">
+  <div class="dossier-tag">ДОСИЕ №5 · РАЗВЛЕЧЕНИЯ</div>
+  <h2>Как са се забавлявали хората</h2>
+  <div data-story>
+    <p>Благородниците от Запада обичат да се забавляват с рицарски <button class="term" data-t="turnir">турнири</button> и с <b>лов</b>. Жителите на градовете организират пищни <button class="term" data-t="karnaval">карнавали</button>.</p>
+    <p>Византийците предпочитат спортните игри: надбягвания с колесници и борби на <button class="term" data-t="hipodrum">хиподрума</button>. Развличат се и с табла или шах и дори провеждат турнири по тези игри.</p>
+    <p>Гражданите гледат и <b>жонгльори, фокусници и дресьори</b>, забавляват се и с <b>куклени представления</b>. Хората намират време и за развлечения!</p>
+  </div>
+  <div class="task">
+    <h3>🎮 Къде се случва?</h3>
+    <p style="margin:0 0 6px;font-size:.92rem">Реши къде се е случвало всяко забавление: на Запад, във Византия или и на двете места.</p>
+    <div class="cgame" id="gameBox"></div>
+  </div>
+  <div class="task"><h3>🧠 Провери се</h3><div id="s5q"></div></div>
+  <button class="btn readbtn" data-done="s5" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ЛЮБОПИТНО: ЖЕНАТА ВЪВ ВИЗАНТИЯ ===== -->
+<section class="card" id="woman" data-tm="V – XI в.|Европа|Константинопол">
+  <div class="dossier-tag gold">💡 ЛЮБОПИТНО</div>
+  <h2>Жената във Византия</h2>
+  <div data-story>
+    <p>Във Византия момичетата от най-ранна възраст се подготвят за ролята на жени и майки. Подчиненото положение на жената е факт от епохата, а не нещо, което днес бихме приели за правилно. Но животът на жените не е бил еднакъв за всички.</p>
+  </div>
+  <div class="tiles" id="tilesW">
+    <button class="tile" data-tw="0"><b>🏠 Бедна ромейка</b>Докосни…</button>
+    <button class="tile" data-tw="1"><b>🏛 Жена от знатно семейство</b>Докосни…</button>
+    <button class="tile" data-tw="2"><b>👑 Императрици</b>Докосни…</button>
+    <button class="tile" data-tw="3"><b>⭐ Ирина</b>Докосни…</button>
+  </div>
+  <div class="task"><h3>🧠 Провери се</h3><div id="wq"></div></div>
+</section>
+
+<!-- ===== ДЕН ОТ ЖИВОТА ===== -->
+<section class="card" id="role" data-tm="V – XI в.|Европа|един ден от живота">
+  <div class="dossier-tag">🎭 РОЛЯ · ДЕН ОТ ЖИВОТА</div>
+  <h2>Ти си дете през Средновековието</h2>
+  <p class="note">⚠️ Тези герои са <b>измислени типажи</b>. Фактите са от учебника.</p>
+  <p>Избери кой си: селянче, дете на благородник на Запад или дете от византийски град. Минаваш през четири момента от деня и избираш какво е най-вероятно да направиш. Накрая ще разбереш какво е определяло деня ти.</p>
+  <div class="rolepick" id="rolePick">
+    <button class="btn navy" data-r="0">🌾 Селянче</button>
+    <button class="btn purple" data-r="1">🏰 Дете на благородник</button>
+    <button class="btn green" data-r="2">🏛 Дете от византийски град</button>
+  </div>
+  <div id="dayBox" style="margin-top:12px"></div>
+</section>
+
+<!-- ===== ЗАГАДКА ===== -->
+<section class="card" id="puzzle" data-tm="V – XI в.|Европа|едно село в Западна Европа">
+  <div class="dossier-tag gold">🧩 МАЛКА ЗАГАДКА</div>
+  <h2>Грешката в свитъка</h2>
+  <p>Един писар описал деня в селото, но някой е вмъкнал в свитъка <b>три неща, които тогава не са съществували</b>. Докосни изреченията с грешки и провери.</p>
+  <div id="scrollBox"></div>
+</section>
+
+<!-- ===== ДОСИЕТА НА ЛИЧНОСТИТЕ ===== -->
+<section class="card" id="people" data-tm="V – XI в.|Европа|галерията">
+  <div class="dossier-tag gold">🃏 ДОСИЕТА НА ЛИЧНОСТИТЕ</div>
+  <h2>Моята колекция</h2>
+  <p>Две реални личности и три типажа — обобщени герои, не конкретни хора. Картите се отключват, докато минаваш през урока. Докосни отключена карта, за да я обърнеш — така ги ползваш и като флашкарти.</p>
+  <div class="pcards" id="pcards"></div>
+  <p id="pcount" style="font-weight:700;color:var(--red-2);margin-bottom:0"></p>
+</section>
+
+<!-- ===== СНИМКИ ===== -->
+<section class="card" id="photos">
+  <div class="dossier-tag">📷 ВЕЩЕСТВЕНИ ДОКАЗАТЕЛСТВА</div>
+  <h2>Какво щеше да видиш, ако беше там</h2>
+  <div class="gallery">
+    <figure>
+      <img loading="lazy" src="images/lov-febus.jpg" alt="Средновековна миниатюра на лов: ловци с кучета">
+      <figcaption>Лов — любимо забавление на благородниците. Миниатюра от „Книга за лова“ на Гастон Феб (края на XIV в.). Това не е миниатюра №5 от учебника.<small>Автор: Гастон Феб (ръкопис). Лиценз: обществено достояние, <a href="https://commons.wikimedia.org/wiki/File:F%C3%A9bus_89v.jpg" target="_blank" rel="noopener">страницата в Wikimedia Commons</a></small></figcaption>
+    </figure>
+  </div>
+  <div class="task">
+    <h3>🔎 Детективски въпрос: кой работи и кой се забавлява?</h3>
+    <p style="margin:0 0 6px">На миниатюрата „Август“ благородници излизат на ловен излет с птици, а на заден план селяни жънат. Какво показва тя за обществото?</p>
+    <div id="photoQ"></div>
+  </div>
+  <div class="task">
+    <h3>👀 Сравни с учебника</h3>
+    <p style="margin:0">В учебника миниатюра №5 показва лов — „едно от любимите забавления на аристокрацията“. Огледай конете, кучетата и дрехите. После погледни снимките на хиподрума и на византийската гривна. Къде е по-ясно, че хората са имали различно положение в обществото?</p>
+  </div>
+</section>
+
+<!-- ===== ЗНАЕШ ЛИ, ЧЕ ===== -->
+<section class="card" id="dyk" data-tm="V – XI в.|Европа|архивите на детектива">
+  <div class="dossier-tag gold">💡 ЗНАЕШ ЛИ, ЧЕ…</div>
+  <h2>Тайни от архива</h2>
+  <div class="dyk" data-story>
+    <div data-i="🪟">Стъклото било скъпо. В селските къщи прозорците обикновено се затваряли с дървени капаци, а стъклени прозорци имали главно църквите и богатите домове. Затова през нощта и зимата капаците се затваряли и вътре ставало тъмно и студено.</div>
+    <div data-i="🍞">Основната храна на селянина била хляб, гъста чорба от зърно и зеленчуци и каша. Месо ядели рядко — най-вече на празници. Така празникът наистина се усещал и на трапезата.</div>
+    <div data-i="🥔">Картофите пристигат в Европа от Америка чак през XVI в. Затова в селото от нашия урок няма нито една картофена чиния. Само така можеш да разкриеш грешката в свитъка!</div>
+    <div data-i="👑">Ирина не се наричала „императрица“. В официалните документи тя носела титлата <i>василевс</i> — същата като на мъжете императори. Била е и регент на сина си още от 780 г., преди да управлява сама.</div>
+  </div>
+  <button class="btn readbtn" data-done="dyk" data-xp="10">✓ Прочетох · +10 XP</button>
+</section>
+
+<!-- ===== ТВОРЧЕСКА ЗАДАЧА ===== -->
+<section class="card" id="draw">
+  <div class="dossier-tag">🎨 ТВОРЧЕСКА ЗАДАЧА</div>
+  <h2>План на селска къща отвътре</h2>
+  <p>Нарисувай на лист хартия къщата на едно селско семейство, като че ли е без покрив и я гледаш отгоре. Докосвай какво вече си нарисувал — така нищо няма да забравиш.</p>
+  <div class="ticks" id="ticks"></div>
+  <p id="tickOut" style="font-weight:700;color:var(--red-2);margin:8px 0 0"></p>
+  <h3 style="margin-top:18px">✏️ Съвет</h3>
+  <ul>
+    <li>очертай голям правоъгълник — помещението е само едно;</li>
+    <li>рисувай с молив, после обходи с химикал;</li>
+    <li>оцвети огъня в червено и оранжево, а покрива — в златисто.</li>
+  </ul>
+  <button class="btn ghost readbtn" data-done="draw" data-xp="10">✓ Нарисувах · +10 XP</button>
+</section>
+
+<!-- ===== ЕЗИКОВ ЪГЪЛ ===== -->
+<section class="card" id="eng">
+  <div class="dossier-tag navy">🇬🇧 ENGLISH CORNER</div>
+  <h2>Words of the day</h2>
+  <p style="font-size:.95rem">Докосни 🔊, за да чуеш думата и изречението.</p>
+  <div class="vocab" id="vocabEn"></div>
+  <div class="hola" style="margin-top:18px">
+    <h3 style="color:#B0452E">¡Hola! 🇪🇸 Думи за къщата и празника</h3>
+    <p style="font-size:.9rem;margin-top:0">Още пет думи за малкия ти испански речник.</p>
+    <div class="vocab" id="vocabEs"></div>
+  </div>
+  <h3 style="margin-top:18px">🌳 Думи с история</h3>
+  <p style="font-size:.95rem;margin-top:0">Една дума, много езици. Докосни всяка карта, за да видиш „дървото“.</p>
+  <div class="etym" id="etym"></div>
+</section>
+
+<!-- ===== ТЕСТ ===== -->
+<section class="card" id="quiz">
+  <div class="dossier-tag">🎯 ПРОВЕРИ СЕ</div>
+  <h2>Изпитът на детектива</h2>
+  <p>3 нива по 3 въпроса. Всяко ниво отключва следващото. Грешните въпроси се връщат в края на нивото.</p>
+  <div class="pathwrap"><div class="path" id="path2">
+    <button class="node" data-lvl="0">1<span>Селянче</span></button>
+    <button class="node" data-lvl="1" disabled>2<span>Гражданин</span></button>
+    <button class="node" data-lvl="2" disabled>3<span>Василевс</span></button>
+  </div></div>
+  <div id="qArea"></div>
+
+  <h3 style="margin-top:18px">🃏 Флашкарти с понятия</h3>
+  <p style="font-size:.95rem;margin-top:0">Докосни картата, за да я обърнеш.</p>
+  <div class="flash" id="flash"><div class="flash-in"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div></div>
+  <div class="row"><button class="btn ghost small" id="fPrev">← Назад</button><span id="fNum" style="flex:1;text-align:center;color:var(--muted)"></span><button class="btn ghost small" id="fNext">Напред →</button></div>
+</section>
+
+<!-- ===== РАЗКРИВАНЕ ===== -->
+<section class="card reveal" id="reveal" data-tm="V – XI в.|Европа|едно село в Западна Европа">
+  <div class="dossier-tag">🔓 РАЗКРИВАНЕ</div>
+  <h2>„Кой е господарят на времето?“</h2>
+  <p id="revealLock">Събери 4-те улики, за да отключиш разкриването.</p>
+  <div id="revealBody" style="display:none;text-align:left">
+    <p>Погледни уликите. Кой казва на средновековния човек кога да стане, да работи и да празнува?</p>
+    <div class="opts" id="suspects"></div>
+    <div class="fb" id="revealFb"></div>
+  </div>
+  <div class="stamp" id="stamp">СЛУЧАЯТ Е РАЗКРИТ!</div>
+  <h3 style="margin-top:14px">Твоите значки</h3>
+  <div class="badges" id="badges"></div>
+  <p id="finalXp" style="margin-top:12px;font-weight:700;color:var(--red-2)"></p>
+</section>
+
+<!-- ===== ЗАПОМНИ ===== -->
+<section class="card" id="sum" data-tm="2026|XXI в.|обратно в Бургас">
+  <div class="dossier-tag">📌 ЗАПОМНИ</div>
+  <h2>Най-важното от урока</h2>
+  <div class="keydates">
+    <span><b>🔑 V – XI в.</b> · епохата на този урок</span>
+    <span><b>🔑 11 май</b> · празник във Византия: освещаването на Константинопол от Константин Велики (330 г. — извън учебника)</span>
+    <span><b>🔑 797 – 802</b> · Ирина — първата жена василевс</span>
+  </div>
+  <ol class="sum" id="sumList">
+    <li>Всекидневието на християните в Европа следва един и същ ритъм, определен от Църквата и природата. Различават го природните условия и положението на човека в обществото.</li>
+    <li>Огромната част от хората живеят в селата. Селяните имат примитивни оръдия, а реколтата им зависи изцяло от климата. Суша и наводнение водят до глад и масова смърт. Селската къща често е с едно помещение, огнище и дупка в покрива вместо комин. Прозорците са с дървени капаци.</li>
+    <li>След Великото преселение градският живот на Запад запада, а във Византия градовете се развиват като стопански и търговски центрове. В градовете къщите са плътно една до друга, на няколко етажа, защото пространството зад крепостните стени е ограничено.</li>
+    <li>Бракът е съюз, скрепен от Бога. Рядко е по любов, изискванията са строги, Църквата отрича развода и наказва изневярата. Раждат се много деца, но малко доживяват пълнолетие. Глава на семейството е мъжът, а жената отговаря за децата и домакинската работа.</li>
+    <li>Празниците следват календара на Църквата. В неделя всички отиват на литургия. Честват се Коледа, Великден и дните на светци и мъченици. Петдесетница е особено почитана от благородниците на Запад (посвещаване в рицарство). Във Византия държавен празник е 11 май. Шумно се празнуват сватба и кръщене.</li>
+    <li>Благородниците на Запад се забавляват с турнири и лов, градовете правят карнавали. Византийците обичат надбягванията с колесници и борбите на хиподрума, таблата и шаха. Гражданите гледат жонгльори, фокусници, дресьори и куклени представления.</li>
+    <li>Във Византия бедните жени рядко излизат от дома и са неграмотни, а знатните се образоват само с разрешение на баща си. Много императрици са известни с намесата си в управлението, а Ирина (797 – 802) е първата жена василевс.</li>
+  </ol>
+  <details>
+    <summary>📄 Текст за копиране (Google Docs / печат)</summary>
+    <textarea class="plain" id="plain" readonly></textarea>
+    <button class="btn small" id="copyBtn" style="margin-top:8px">📋 Копирай текста</button>
+  </details>
+</section>
+
+<!-- ===== ЗА РОДИТЕЛЯ ===== -->
+<section class="card" id="parent">
+  <details>
+    <summary>👤 За родителя: какво е добавено и източници</summary>
+    <p style="font-size:.92rem">Обхват: учебник „История и цивилизации“ за 6. клас, изд. „Просвета Плюс“ (Е. Михайлова и др.), с. 68 – 69: увод; живот в града и в селото; семейство; празници и развлечения; речник „Петдесетница“; извори: реконструкция „Средновековно селско семейство“, откъс из Библията, Нов завет, миниатюра „Сключване на брак“; „Любопитно: жената във Византия“; въпросите и задачите.</p>
+    <p style="font-size:.92rem"><b>Извън учебника:</b> година на освещаването на Константинопол (11 май 330 г.), титлата „василевс“ на Ирина и регентството ѝ от 780 г., защо стъклото липсва по селските къщи, храната на селянина, картофите като анахронизъм, етимологиите на „карнавал“, „литургия“, „турнир“, снимките и подписите към тях.</p>
+    <p style="font-size:.92rem"><b>Разминавания и уточнения:</b> (1) Учебникът свързва Петдесетница с посвещаването в рицарство. Източниците показват, че рицарското посвещаване често се е правело на големите църковни празници, включително Петдесетница (напр. 1306 г. в Англия), но не е било правило само за този празник. Урокът следва учебника. (2) Етимологията на „карнавал“ е спорна: най-разпространеното обяснение е късното латинско <i>carne levare</i>, но има и други предположения. В урока е отбелязано. (3) Забавленията са разпределени по формулировката в учебника. „Карнавали“ са при градовете на Запад, а „табла или шах“ — при византийците, макар играта да е позната и другаде. (4) Датата 11 май 330 г. е добре потвърдена; продължителността на тържествата не е включена, защото източниците са по-слаби. (5) Подробностите за миниатюра „Сключване на брак“ не са описвани детайлно в урока, защото се опират на изображение от учебника, което не се копира. Детското задание за сравнение е оставено като устно. (6) Изображенията са от Wikimedia Commons и не са тези от учебника. Няма видео и музика. Типажите (селянин, рицар, жителка на византийски град, героите от „Ден от живота“) са измислени и така са отбелязани.</p>
+    <ul class="src">
+      <li><a href="https://en.wikipedia.org/wiki/Irene_of_Athens" target="_blank" rel="noopener">Irene of Athens</a> · <a href="https://www.doaks.org/resources/online-exhibits/gods-regents-on-earth-a-thousand-years-of-byzantine-imperial-seals/rulers-of-byzantium/eirene-7972013802" target="_blank" rel="noopener">Dumbarton Oaks: Eirene (797–802)</a></li>
+      <li><a href="https://www.ebsco.com/research-starters/history/constantinople-founded/" target="_blank" rel="noopener">EBSCO: Constantinople Is Founded</a> · <a href="https://www.johnsanidopoulos.com/2010/05/founding-of-constantinople.html" target="_blank" rel="noopener">The Founding of Constantinople (May 11, 330)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Whitsun" target="_blank" rel="noopener">Whitsun</a> · <a href="https://en.wikipedia.org/wiki/Accolade" target="_blank" rel="noopener">Accolade</a> · <a href="https://www.medieval-life-and-times.info/medieval-knights/knighthood-ceremony.htm" target="_blank" rel="noopener">Knighthood Ceremony</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Peasant_homes_in_medieval_England" target="_blank" rel="noopener">Peasant homes in medieval England</a> · <a href="https://en.wikipedia.org/wiki/Smoke_hole" target="_blank" rel="noopener">Smoke hole</a> · <a href="https://christianhistoryinstitute.org/magazine/article/life-in-a-medieval-village" target="_blank" rel="noopener">Life in a Medieval Village</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Carnival" target="_blank" rel="noopener">Carnival (etymology)</a> · <a href="https://www.etymonline.com/word/liturgy" target="_blank" rel="noopener">liturgy</a> · <a href="https://www.etymonline.com/word/tourney" target="_blank" rel="noopener">tourney</a> · <a href="https://en.wiktionary.org/wiki/tournament" target="_blank" rel="noopener">tournament</a></li>
+    </ul>
+  </details>
+</section>
+
+<p style="text-align:center;margin:10px 0 0"><a href="index.html">← Към всички уроци</a></p>
+
+</main>
+
+<div class="audiobar" id="audiobar">
+  <div class="audiobar-in">
+    <button class="btn small" id="aPause" aria-label="Пауза">⏸</button>
+    <button class="btn ghost small" id="aStop" aria-label="Спри">⏹</button>
+    <span class="t" id="aText">Чета…</span>
+    <select id="aRate" aria-label="Скорост"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><h3 id="sheetT"></h3><p id="sheetD" style="margin:0 0 12px"></p><button class="btn ghost small" id="sheetClose">Разбрах</button></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ================= ЗАПАЗЕН НАПРЕДЪК (localStorage) ================= */
+var SAVE_KEY='ist6-urok19-v1';
+var SAVED=null;
+try{var _raw=localStorage.getItem(SAVE_KEY);if(_raw)SAVED=JSON.parse(_raw)}catch(e){SAVED=null}
+var X=(SAVED&&SAVED.ex)||{};   /* всички допълнителни състояния на блоковете */
+var booted=false;
+function saveNow(){
+  if(!booted)return;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({S:S,ex:X}))}catch(e){}
+}
+function resetLesson(){
+  var ok=false;
+  try{ok=window.confirm('Всичко в този урок ще започне отначало: XP, значките и решените нива. Продължаваме ли?')}catch(e){ok=true}
+  if(!ok)return;
+  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+  location.reload();
+}
+
+/* ================= STATE ================= */
+var S={xp:0,done:{},badges:{},seen:{},pseen:{},clues:{},cards:{},flags:{},quizDone:[false,false,false],quizFirst:0,solved:false};
+if(SAVED&&SAVED.S){for(var _sk in S){if(SAVED.S[_sk]!==undefined)S[_sk]=SAVED.S[_sk]}}
+var GOALS=['s1','s2','s3','s4','s5','dyk'];
+var FLAGS=['jump','tiles1','s1q','scene','sq0','sq1','sq2','cmpA','cmpB','s2q','tiles3','roof','s3q','b1','b2','b3','w1','w2','wheel','s4q','game','s5q','tilesW','wq','day','scroll','photoQ','tick'];
+function progress(){
+  var n=0,tot=GOALS.length+FLAGS.length+4;
+  GOALS.forEach(function(k){if(S.done[k])n++});
+  FLAGS.forEach(function(k){if(S.flags[k])n++});
+  S.quizDone.forEach(function(d){if(d)n++}); if(S.solved)n++;
+  $('#progBar').style.width=Math.min(100,Math.round(n/tot*100))+'%';
+  saveNow();
+}
+function flag(k){if(S.flags[k])return false;S.flags[k]=true;progress();return true}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function addXP(n,msg){S.xp+=n;$('#xp').textContent=S.xp;var b=$('#xpBox');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast('+'+n+' XP'+(msg?' · '+msg:''));progress()}
+
+/* ================= TIME MACHINE ================= */
+function setDial(el,val){if(el.textContent===val)return;el.textContent=val;el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')}
+function setTM(y,c,p){setDial($('#tmY'),y);setDial($('#tmC'),c);setDial($('#tmP'),p)}
+var jumped=X.jumped||false;
+$('#jumpBtn').addEventListener('click',function(){
+  if(jumped)return;jumped=true;X.jumped=true;var b=this;b.disabled=true;
+  var t0=null,dur=1400;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);
+    $('#dY').textContent=Math.round(2026-(2026-500)*e);if(k<1)requestAnimationFrame(step);else{
+      setDial($('#dY'),'V – XI в.');setDial($('#dC'),'Европа');setDial($('#dP'),'едно село в Западна Европа');setTM('V – XI в.','Европа','едно село в Западна Европа');
+      b.textContent='✓ Влезе в епохата V – XI в.';b.classList.add('done');if(flag('jump'))addXP(5,'Влизане в епохата!');
+      setTimeout(function(){$('#case').scrollIntoView({behavior:'smooth',block:'start'})},500);
+    }}
+  requestAnimationFrame(step);
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(en){
+    if(en.isIntersecting&&(jumped||en.target.id!=='machine')){var v=en.target.getAttribute('data-tm').split('|');setTM(v[0],v[1],v[2])}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  $$('[data-tm]').forEach(function(s){io.observe(s)});
+}
+
+/* ================= BADGES ================= */
+var BADGES=[
+  {id:'detective',ic:'🕵️',n:'Детектив',d:'Прочети всички досиета и архива'},
+  {id:'villager',ic:'🏡',n:'Селски детектив',d:'Открий всички точки в селото'},
+  {id:'compare',ic:'🔀',n:'Сравнител',d:'Сравни село с град и Запад с Византия'},
+  {id:'wheel',ic:'🎡',n:'Колелото на годината',d:'Докосни всички празници на колелото'},
+  {id:'games',ic:'🎮',n:'Знам къде се случва',d:'Разпредели всички забавления'},
+  {id:'traveler',ic:'🧭',n:'Три живота',d:'Изживей деня и на трите героя'},
+  {id:'scroll',ic:'📜',n:'Остро око',d:'Намери трите грешки в свитъка'},
+  {id:'source',ic:'🔎',n:'Историк на извори',d:'Разпитай Библията и сватбата'},
+  {id:'collector',ic:'🃏',n:'Колекционер',d:'Отключи всички карти'},
+  {id:'chief',ic:'🎓',n:'Главен детектив',d:'Поне 8 от 9 верни от първи опит'}
+];
+function renderBadges(){
+  $('#badges').innerHTML=BADGES.map(function(b){return '<div class="badge'+(S.badges[b.id]?' on':'')+'"><span class="ic">'+b.ic+'</span><b>'+b.n+'</b>'+b.d+'</div>'}).join('');
+  $('#bCount').textContent=Object.keys(S.badges).length;
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;var b=BADGES.filter(function(x){return x.id===id})[0];renderBadges();setTimeout(function(){toast('🏅 Нова значка: '+b.n)},900);progress()}
+
+/* ================= КАРТИ ================= */
+var CARDS=[
+  {id:'irina',n:'Ирина',y:'797 – 802 · василевс',av:'👑',sp:'⚡ Първата жена василевс',how:'Докосни „Ирина“ в „Жената във Византия“',back:'Първата жена, която управлява Византийската империя като василевс (797 – 802). Много императрици са известни с намесата си в управлението, но Ирина е първата, която носи титлата сама.<br><br>💡 Била е регент на сина си още от 780 г. (извън учебника).'},
+  {id:'konstantin',n:'Константин Велики',y:'императорът на 11 май',av:'🏛',sp:'⚡ Основателят на празника',how:'Докосни 11 май на колелото на годината',back:'На 11 май Константин Велики извършва тържественото освещаване на Константинопол. Затова денят е официален държавен празник във Византия.<br><br>💡 Според проверени източници това е станало през 330 г. (извън учебника).'},
+  {id:'selyanin',n:'Селянинът',y:'ТИПАЖ · не реална личност',av:'🌾',sp:'⚡ Изхранва всички и чака времето',how:'Докосни каруцата в селото',back:'Живее с голямото си семейство под един покрив. Работи под контрола на господаря, чиято земя обработва. Реколтата му зависи изцяло от климата, а при суша или наводнение настъпва глад.<br><br>💡 Типаж, не конкретен човек.'},
+  {id:'ritsar',n:'Рицарят',y:'ТИПАЖ · не реална личност',av:'🛡',sp:'⚡ Празнува на Петдесетница',how:'Докосни Петдесетница на колелото',back:'Благородник от Запада. Развлича се с рицарски турнири и лов. Особено почита Петдесетница, защото на този ден се посвещава в рицарство.<br><br>💡 Типаж, не конкретен човек.'},
+  {id:'romeyka',n:'Жителка на византийски град',y:'ТИПАЖ · не реална личност',av:'🏛',sp:'⚡ Градският живот на Изток',how:'Реши „Жената във Византия“',back:'Живее в голям византийски град — стопански и търговски център. Положението ѝ зависи от семейството: бедната рядко излиза и е неграмотна, знатната излиза със свита и се образова с разрешение на баща си.<br><br>💡 Типаж, не конкретен човек.'}
+];
+function renderCards(){
+  $('#pcards').innerHTML=CARDS.map(function(c){var on=S.cards[c.id];
+    return '<button class="pcard'+(on?'':' locked')+'" data-c="'+c.id+'"><div class="pcard-in"><div class="pface pfront"><div class="av">'+(on?c.av:'❔')+'</div><b>'+(on?c.n:'Заключена карта')+'</b><small>'+(on?c.y:'🔒')+'</small><div class="sp">'+(on?c.sp:'Как се отключва: '+c.how)+'</div></div><div class="pface pback"><b>'+c.n+'</b>'+c.back+'</div></div></button>'}).join('');
+  $$('.pcard').forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('locked')){toast('🔒 '+CARDS.filter(function(c){return c.id===b.getAttribute('data-c')})[0].how);return}b.classList.toggle('flip')})});
+  var n=Object.keys(S.cards).length;$('#pcount').textContent='Отключени: '+n+' от '+CARDS.length;
+}
+function unlockCard(id){if(S.cards[id])return;S.cards[id]=true;renderCards();var el=$('.pcard[data-c="'+id+'"]');if(el)el.classList.add('new');
+  var c=CARDS.filter(function(x){return x.id===id})[0];setTimeout(function(){toast('🃏 Нова карта: '+c.n)},1200);addXP(3);
+  if(Object.keys(S.cards).length===CARDS.length)award('collector');}
+renderCards();
+
+/* ================= УЛИКИ ================= */
+var CLUES={
+  1:'Природата: реколтата зависи изцяло от климата. Суша и наводнение водят до глад, затова работата в селото следва слънцето и годишните времена.',
+  2:'Държавата и Църквата: в по-големите византийски градове живеят служителите им. Градският живот на Запад запада, а във Византия продължава.',
+  3:'Църквата: определя брака като съюз, скрепен от Бога, и отрича развода. Сватбата и кръщенето са семейни празници с църковен смисъл.',
+  4:'Църковният календар: неделя — литургия, Коледа, Великден, светци и мъченици, Петдесетница. Във Византия има и държавен празник — 11 май.'
+};
+var CLUE_FOR={s1:1,s2:2,s3:3,s4:4};
+function giveClue(n){if(S.clues[n])return;S.clues[n]=true;var el=$('.clue[data-clue="'+n+'"]');el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n];toast('🔎 Нова улика!');checkReveal()}
+/* ================= READ BUTTONS ================= */
+$$('[data-done]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-done'); if(S.done[k])return;
+    S.done[k]=true; b.classList.add('done'); b.disabled=true; b.textContent='✓ Готово';
+    addXP(+b.getAttribute('data-xp'));
+    if(CLUE_FOR[k])setTimeout(function(){giveClue(CLUE_FOR[k])},700);
+    if(GOALS.every(function(x){return S.done[x]}))award('detective');
+  });
+});
+
+/* ================= GLOSSARY ================= */
+var G={
+  ognishte:['Огнище','Място в къщата, където гори огън — за топлина и за готвене. В селската къща от този урок е едно, в единственото помещение.'],
+  komin:['Комин','Тръба, през която димът излиза над покрива. В селските къщи често няма комин — вместо него има дупка в покрива.'],
+  liturgiya:['Литургия','Най-важната църковна служба. Изнася я свещеникът, а в неделя всички християни отиват в храма. От гръцки: λειτουργία — „обществена служба“.'],
+  petdesetnitsa:['Петдесетница','Християнски празник, на който се прославя явяването на Светия Дух пред апостолите на петдесетия ден след възкръсването на Христос.'],
+  turnir:['Турнир','Рицарско състезание с оръжие и коне. Благородниците от Запада обичат да участват в рицарски турнири.'],
+  karnaval:['Карнавал','Шумен и пищен градски празник с маски и представления. Жителите на градовете организират пищни карнавали.'],
+  hipodrum:['Хиподрум','Огромна арена за надбягвания с колесници и други зрелища. Хиподрумът на Константинопол е любимо място на византийците.'],
+  vasilevs:['Василевс','Византийското название за император. Ирина е първата жена василевс.'],
+  romeyka:['Ромейка','Жена от Византия. Византийците се наричат „ромеи“, тоест „римляни“, защото империята им е наследница на Рим.']
+};
+var sheet=$('#sheet'),sbg=$('#sheetBg');
+function openSheet(k){$('#sheetT').textContent=G[k][0];$('#sheetD').textContent=G[k][1];sbg.style.display='block';requestAnimationFrame(function(){sheet.classList.add('open')})}
+function closeSheet(){sheet.classList.remove('open');setTimeout(function(){sbg.style.display='none'},250)}
+function bindTerms(root){$$('.term[data-t]',root).forEach(function(t){if(t._b)return;t._b=1;t.addEventListener('click',function(){openSheet(t.getAttribute('data-t'))})})}
+bindTerms(document);
+sbg.addEventListener('click',closeSheet);$('#sheetClose').addEventListener('click',closeSheet);
+
+/* ================= SPEECH ================= */
+var synth=window.speechSynthesis, voices=[], queue=[], qi=0, speaking=false, paused=false, curLang='bg-BG', gen=0;
+function loadVoices(){if(!synth)return;voices=synth.getVoices()||[];
+  $('#voiceWarn').style.display=(voices.length&&!pickVoice('bg'))?'block':'none';}
+function pickVoice(lang){var l=lang.toLowerCase();var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace('_','-').indexOf(l)===0});
+  var g=v.filter(function(x){return /google/i.test(x.name)});return g[0]||v[0]||null}
+if(synth){loadVoices();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=loadVoices;}
+function splitText(t){t=t.replace(/\s+/g,' ').trim();var parts=t.match(/[^.!?…]+[.!?…]*/g)||[t];var out=[];
+  parts.forEach(function(p){p=p.trim();if(!p)return;while(p.length>180){var i=p.lastIndexOf(',',180);if(i<60)i=180;out.push(p.slice(0,i+1));p=p.slice(i+1).trim()}if(p)out.push(p)});return out}
+function speakNext(){
+  if(qi>=queue.length){stopSpeech();return}
+  var my=gen;var u=new SpeechSynthesisUtterance(queue[qi]);var v=pickVoice(curLang.slice(0,2));if(v)u.voice=v;u.lang=curLang;u.rate=+$('#aRate').value;
+  u.onend=u.onerror=function(){if(my!==gen||!speaking||paused)return;qi++;speakNext()};
+  $('#aText').textContent=queue[qi];synth.speak(u);
+}
+function speak(text,lang,showBar){
+  if(!synth){toast('Този браузър не може да чете на глас');return}
+  gen++;synth.cancel();queue=splitText(text);qi=0;speaking=true;paused=false;curLang=lang||'bg-BG';
+  $('#aPause').textContent='⏸';if(showBar!==false)$('#audiobar').classList.add('show');
+  var g0=gen;setTimeout(function(){if(g0===gen)speakNext()},60);
+}
+function stopSpeech(){gen++;speaking=false;paused=false;if(synth)synth.cancel();$('#audiobar').classList.remove('show')}
+$('#aPause').addEventListener('click',function(){
+  if(!speaking)return;
+  if(!paused){paused=true;gen++;synth.cancel();this.textContent='▶'}
+  else{paused=false;gen++;this.textContent='⏸';speakNext()}
+});
+$('#aStop').addEventListener('click',stopSpeech);
+$('#aRate').addEventListener('change',function(){if(speaking&&!paused){gen++;synth.cancel();setTimeout(speakNext,60)}});
+$('#readAll').addEventListener('click',function(){
+  var txt=$$('section[id^="s"] h2, [data-story]').map(function(e){return e.innerText}).join('. ');
+  speak(txt,'bg-BG');
+});
+
+/* ================= помощници ================= */
+function oneQ(box,Q,flagKey,xp){
+  var tried=false;
+  box.innerHTML='<p class="qtext">'+Q.q+'</p><div class="opts">'+shuffle(Q.o.map(function(_,i){return i})).map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="'+flagKey+'fb"></div>';
+  $$('.opt',box).forEach(function(b){b.addEventListener('click',function(){
+    if(tried)return;tried=true;
+    var i=+b.getAttribute('data-i');
+    $$('.opt',box).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    var fb=$('#'+flagKey+'fb');
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+Q.e;if(flag(flagKey))addXP(xp);}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>Не съвсем.</b> '+Q.e;flag(flagKey);addXP(Math.max(1,xp-2))}
+    if(Q.after)Q.after();
+  })});
+}
+function restoreOneQ(box,Q,flagKey){if(S.flags[flagKey]){var b=$('.opt[data-i="'+Q.a+'"]',box);if(b)b.click()}}
+function qSet(boxSel,arr,pre,xp,done){
+  var n=0;
+  $(boxSel).innerHTML=arr.map(function(_,i){return '<div class="qblock stage" id="'+pre+i+'"></div>'}).join('');
+  arr.forEach(function(Q,i){Q.after=function(){n++;if(n===arr.length)done()};oneQ($('#'+pre+i),Q,pre+i,xp);restoreOneQ($('#'+pre+i),Q,pre+i)});
+}
+function tilesInit(attr,TXT,key,flagKey,bonusMsg,after,onEach){
+  X[key]=X[key]||{};var seen=X[key];
+  $$('.tile['+attr+']').forEach(function(t){
+    var i0=t.getAttribute(attr);
+    if(seen[i0]){t.innerHTML=t.querySelector('b').outerHTML+TXT[+i0];t.classList.add('open')}
+    t.addEventListener('click',function(){
+      var i=+t.getAttribute(attr);if(onEach)onEach(i);if(seen[i])return;seen[i]=1;
+      t.innerHTML=t.querySelector('b').outerHTML+TXT[i];t.classList.add('open');addXP(2);
+      if(Object.keys(seen).length===TXT.length&&flag(flagKey)){addXP(3,bonusMsg);if(after)after()}
+      else saveNow();
+    });
+  });
+}
+function assign(key,box,ITEMS,OPTS,doneCb){
+  X.asg=X.asg||{};var st=X.asg[key]=X.asg[key]||{i:0,miss:0,done:false};
+  function render(){
+    var c=OPTS.map(function(){return ''});
+    for(var k=0;k<st.i;k++)c[ITEMS[k][1]]+='<div>• '+ITEMS[k][0]+'</div>';
+    var cols='<div class="ccols'+(OPTS.length===3?' three':'')+'">'+OPTS.map(function(o,j){return '<div class="col c'+j+'"><h4>'+o.h+'</h4>'+c[j]+'</div>'}).join('')+'</div>';
+    if(st.i>=ITEMS.length){
+      box.innerHTML='<p style="margin:0;font-weight:700;color:var(--ok)">✓ Всичко е разпределено!'+(st.miss?' (грешки: '+st.miss+')':' Без нито една грешка!')+'</p>'+cols;
+      if(!st.done){st.done=true;doneCb(st.miss)}
+      return;
+    }
+    box.innerHTML='<div style="font-size:.85rem;color:var(--muted);margin-bottom:6px">'+(st.i+1)+' от '+ITEMS.length+'</div><div class="sortcard">'+ITEMS[st.i][0]+'</div>'+
+      '<div class="cbtns'+(OPTS.length===3?' three':'')+'">'+OPTS.map(function(o,j){return '<button class="btn '+o.cls+'" data-o="'+j+'">'+o.b+'</button>'}).join('')+'</div><div class="fb"></div>'+cols;
+    $$('[data-o]',box).forEach(function(b){b.addEventListener('click',function(){
+      var o=+b.getAttribute('data-o'),fb=$('.fb',box);
+      if(o===ITEMS[st.i][1]){
+        fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+ITEMS[st.i][2]+' <div style="margin-top:8px"><button class="btn small done" data-nx="1">Следващо →</button></div>';
+        $$('[data-o]',box).forEach(function(x){x.disabled=true});addXP(2);
+        $('[data-nx]',box).addEventListener('click',function(){st.i++;saveNow();render()});
+      }else{st.miss++;b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>✗ Не е това.</b> Опитай друго.';saveNow()}
+    })});
+  }
+  render();
+}
+/* избор на няколко верни: ITEMS = [текст, 1 ако трябва да се избере] */
+function pickSet(box,ITEMS,key,xp,okHtml,badHtml,btnText,onDone){
+  X.pick=X.pick||{};var st=X.pick[key]=X.pick[key]||{};
+  box.innerHTML='<div class="opts">'+ITEMS.map(function(it,i){return '<button class="opt" data-p="'+i+'">'+it[0]+'</button>'}).join('')+'</div><div class="row" style="margin-top:10px"><button class="btn gold" data-chk="1">'+(btnText||'Провери')+'</button></div><div class="fb"></div>';
+  var fb=$('.fb',box),chk=$('[data-chk]',box);
+  $$('[data-p]',box).forEach(function(b){b.addEventListener('click',function(){if(!b.disabled)b.classList.toggle('sel')})});
+  function lock(){
+    $$('[data-p]',box).forEach(function(b,i){b.disabled=true;b.classList.remove('sel');if(ITEMS[i][1])b.classList.add('right')});
+    chk.disabled=true;fb.className='fb ok';fb.innerHTML=okHtml;
+  }
+  if(st.solved){lock();return}
+  chk.addEventListener('click',function(){
+    var good=0,all=true;
+    $$('[data-p]',box).forEach(function(b,i){var on=b.classList.contains('sel');if(on===!!ITEMS[i][1])good++;else all=false});
+    if(all){st.solved=1;lock();onDone()}
+    else{fb.className='fb bad';fb.innerHTML='<b>Още не.</b> Верни места: '+good+' от '+ITEMS.length+'. '+badHtml}
+  });
+}
+/* превключвател за сравнение */
+function cmpInit(boxId,DATA,flagKey,xp,onDone){
+  X.cmp=X.cmp||{};var seen=X.cmp[flagKey]=X.cmp[flagKey]||{};
+  var bar=$('#'+boxId),body=$('#'+boxId+'body');
+  function show(i,quiet){
+    $$('button',bar).forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('seen',!!seen[k])});
+    body.innerHTML=DATA[i].map(function(r){return '<div class="cmprow"><b>'+r[0]+'</b>'+r[1]+'</div>'}).join('');
+    if(!quiet&&!seen[i]){seen[i]=1;$$('button',bar).forEach(function(b,k){b.classList.toggle('seen',!!seen[k])});addXP(2);
+      if(Object.keys(seen).length===DATA.length&&flag(flagKey)){addXP(xp,'Сравнението е готово!');onDone()}else saveNow()}
+  }
+  $$('button',bar).forEach(function(b,k){b.addEventListener('click',function(){show(k)})});
+  show(0,true);
+  if(Object.keys(seen).length)$$('button',bar).forEach(function(b,k){b.classList.toggle('seen',!!seen[k])});
+  if(!seen[0]){seen[0]=1;$$('button',bar).forEach(function(b,k){b.classList.toggle('seen',!!seen[k])});saveNow()}
+}
+
+/* ================= ДОСИЕ 1: СЕЛОТО ================= */
+var T1=['В началото на Средновековието по-голямата част от Европа е покрита с гори. Земеделците бавно, макар и упорито, разширяват обработваемите земи.','През V – XI в. селяните разполагат с примитивни оръдия на труда. Трудът е тежък, а добивът — скромен.','Реколтата зависи изцяло от климата. Природни бедствия като суша и наводнение водят до голям глад и масова смърт.','Често се състои само от едно помещение с огнище и дупка в покрива вместо комин. Прозорците са малко и са покрити с дървени капаци, а не със стъкла.'];
+tilesInit('data-t1',T1,'t1','tiles1','Ключовете са събрани!');
+(function(){
+  var Q={q:'От какво зависи реколтата на селяните през V – XI в.?',o:['Изцяло от климата — сушата и наводнението водят до глад','От часовника на селския площад','От това колко пари има кралят'],a:0,e:'Оръдията са примитивни, затова природата решава. Природните бедствия водят до голям глад и масова смърт.'};
+  oneQ($('#s1q'),Q,'s1q',5);restoreOneQ($('#s1q'),Q,'s1q');
+})();
+
+/* ================= СЦЕНАТА НА СЕЛОТО ================= */
+function tree(x,y){return '<polygon points="'+x+','+(y-13)+' '+(x+7)+','+y+' '+(x-7)+','+y+'" fill="#2F6B3A"/><polygon points="'+x+','+(y-19)+' '+(x+6)+','+(y-8)+' '+(x-6)+','+(y-8)+'" fill="#3C8048"/>'}
+(function buildScene(){
+  var s='';
+  s+='<rect width="400" height="280" fill="#DCE9F2"/><rect y="205" width="400" height="75" fill="#C9D9A8"/>';
+  /* далечни хълмове и гора */
+  s+='<path d="M0,205 C50,170 110,190 160,205 Z" fill="#B7C99F"/><path d="M260,205 C310,175 370,190 400,205 Z" fill="#B7C99F"/>';
+  [[18,203],[40,206],[372,203],[390,207],[352,204]].forEach(function(p){s+=tree(p[0],p[1])});
+  /* нива */
+  s+='<rect x="238" y="226" width="156" height="48" rx="3" fill="#E6D27A" stroke="#9FB27A" stroke-width=".8"/>';
+  for(var k=0;k<9;k++)s+='<line x1="'+(248+k*16.5)+'" y1="230" x2="'+(248+k*16.5)+'" y2="270" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/>';
+  /* сграда: стени */
+  s+='<rect x="130" y="118" width="215" height="87" fill="#CBBFA8" stroke="#8A7A62" stroke-width="1.5"/>';
+  /* вътрешност (срез) */
+  s+='<rect x="146" y="126" width="190" height="79" fill="#5A4C3F"/><rect x="146" y="126" width="190" height="79" fill="#FFF4DA" opacity=".12"/>';
+  s+='<line x1="206" y1="126" x2="206" y2="205" stroke="#8B5E34" stroke-width="4"/>';
+  /* кон в обор */
+  s+='<ellipse cx="172" cy="186" rx="23" ry="11" fill="#7A5C4A"/><polygon points="188,182 202,166 207,170 197,190" fill="#7A5C4A"/><ellipse cx="204" cy="168" rx="7" ry="5" fill="#6A4C3A"/><path d="M156,194 v11 M164,196 v9 M180,196 v9 M188,194 v11" stroke="#5A3F30" stroke-width="3"/><path d="M190,166 l5,-6" stroke="#3E2A20" stroke-width="3"/>';
+  /* рафт с глинени съдове */
+  s+='<rect x="228" y="150" width="62" height="4" fill="#8B5E34"/><rect x="233" y="138" width="9" height="12" rx="3" fill="#C06A3E"/><rect x="247" y="141" width="11" height="9" rx="3" fill="#C98A5A"/><rect x="263" y="136" width="8" height="14" rx="3" fill="#C06A3E"/><rect x="276" y="142" width="10" height="8" rx="3" fill="#B5744A"/>';
+  /* жена с бебе */
+  s+='<circle cx="252" cy="168" r="6" fill="#F2D3B3"/><rect x="246" y="174" width="13" height="31" rx="4" fill="#B05A6A"/><circle cx="262" cy="178" r="4" fill="#F2D3B3"/><rect x="258" y="181" width="8" height="9" rx="3" fill="#E8DCC8"/>';
+  /* втора жена при котела */
+  s+='<circle cx="282" cy="176" r="6" fill="#F2D3B3"/><rect x="276" y="182" width="13" height="23" rx="4" fill="#6B7FA8"/>';
+  /* котел и огнище */
+  s+='<ellipse cx="308" cy="203" rx="16" ry="5" fill="#8A8F99"/><path d="M296,192 h24 l-3,11 h-18z" fill="#3A3A40"/><g class="flame"><path d="M303,203 q-5,-10 1,-16 q1,6 5,3 q5,7 -2,13z" fill="#F08A24"/><path d="M306,203 q-2,-6 1,-10 q3,4 1,10z" fill="#FFD35C"/></g>';
+  /* покрив от слама */
+  s+='<polygon points="108,130 232,48 362,130" fill="#C8A55A" stroke="#8C6D2F" stroke-width="2"/>';
+  for(var r=0;r<9;r++){var yy=64+r*7;s+='<line x1="'+(232-(yy-48)*1.5)+'" y1="'+yy+'" x2="'+(232+(yy-48)*1.57)+'" y2="'+yy+'" stroke="#A8852F" stroke-width="1" opacity=".7"/>'}
+  s+='<rect x="224" y="54" width="22" height="9" rx="2" fill="#3A3228"/>';
+  s+='<g class="smoke"><circle cx="234" cy="52" r="6"/><circle cx="234" cy="52" r="6"/><circle cx="234" cy="52" r="6"/></g>';
+  /* прозорец с дървени капаци */
+  s+='<rect x="146" y="140" width="22" height="26" fill="#2B2620" stroke="#8B5E34" stroke-width="2"/><rect x="136" y="139" width="10" height="28" fill="#A0703F" stroke="#6E4A28"/><rect x="168" y="139" width="10" height="28" fill="#A0703F" stroke="#6E4A28"/>';
+  /* плетена ограда на обора */
+  s+='<path d="M146,205 h4 M146,198 h4" stroke="#8B5E34" stroke-width="2"/>';
+  /* каруца със сноп */
+  s+='<rect x="18" y="188" width="62" height="11" fill="#A0703F" stroke="#6E4A28"/><circle cx="34" cy="206" r="12" fill="none" stroke="#6E4A28" stroke-width="3"/><path d="M34,194 v24 M22,206 h24" stroke="#6E4A28" stroke-width="2"/><polygon points="22,188 30,166 72,164 80,188" fill="#D9C070" stroke="#A8852F"/><path d="M38,170 l-3,16 M48,168 l-1,18 M58,168 l1,18" stroke="#A8852F" stroke-width="1.2"/>';
+  /* мъж, който носи сноп */
+  s+='<circle cx="98" cy="170" r="6" fill="#F2D3B3"/><rect x="92" y="176" width="13" height="29" rx="4" fill="#5B6A86"/><polygon points="84,158 108,150 116,174 92,182" fill="#BFA45A" stroke="#8C6D2F"/>';
+  /* дете */
+  s+='<circle cx="112" cy="224" r="5" fill="#F2D3B3"/><rect x="107" y="229" width="10" height="16" rx="3" fill="#C9962B"/>';
+  /* кокошки */
+  [[150,230],[168,236]].forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="6" ry="4.5" fill="#E8D2B0" stroke="#8A7A62" stroke-width=".7"/><circle cx="'+(p[0]+6)+'" cy="'+(p[1]-3)+'" r="2.4" fill="#E8D2B0"/><path d="M'+(p[0]+8)+','+(p[1]-3)+' l3,1" stroke="#D1491F" stroke-width="1.4"/>'});
+  /* куче */
+  s+='<ellipse cx="222" cy="228" rx="9" ry="5.5" fill="#D9A55A"/><circle cx="231" cy="224" r="4" fill="#D9A55A"/>';
+  /* овце */
+  [[44,236],[70,250]].forEach(function(p){s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="9" ry="6" fill="#fff" stroke="#8A93A6" stroke-width=".7"/><circle cx="'+(p[0]+9)+'" cy="'+(p[1]-2)+'" r="3" fill="#4A5160"/>'});
+  $('#sceneSvg').innerHTML=s;
+})();
+var PTS=[
+  {id:'roof',n:'Покрив',x:300,y:96,col:'#9E1B32',dx:9,dy:-8,t:'Сламеният покрив и дупката за дим',d:'Покривът е покрит със слама. Комин няма — вместо него в покрива има дупка, през която излиза димът от огнището. Затова вътре е задимено, а отгоре се вие дим (виж анимацията!).'},
+  {id:'window',n:'Капаци',x:157,y:153,col:'#C9962B',a:'middle',dx:0,dy:-14,t:'Дървените капаци',d:'Къщата има малко прозорци и те са покрити не със стъкла, а с дървени капаци. Затворени, капаците пазят от студ, но вътре става тъмно.'},
+  {id:'hearth',n:'Огнище',x:308,y:196,col:'#D1491F',a:'middle',dx:0,dy:24,t:'Огнището',d:'Огнището е едно, в единственото помещение. Огънят топли и на него се готви. Димът излиза през дупка в покрива, а не през комин.'},
+  {id:'walls',n:'Стени',x:342,y:170,col:'#8A7A62',dx:8,dy:2,t:'Стените и материалите',d:'Жилището е скромно и е построено от самите семейства с наличните материали от околността: дървени колове, плетени клони, глина и слама.'},
+  {id:'animals',n:'Животни',x:172,y:180,col:'#7A5C4A',a:'middle',dx:0,dy:22,t:'Животните на селяните',d:'Селяните отглеждат кон, овце, кучета и кокошки. На реконструкцията конят е под същия покрив като хората, а овцете и кокошките са навън. Животните са помощници и храна.'},
+  {id:'cart',n:'Каруца',x:50,y:190,col:'#2F6FB0',a:'middle',dx:0,dy:36,t:'Мъжете и каруцата',d:'Мъжете вършат тежката работа на двора и на нивата: товарят каруцата, пренасят снопове, обработват земята на господаря. Всички тук са отдадени на селскостопанска дейност.',card:'selyanin'},
+  {id:'women',n:'Жени',x:266,y:176,col:'#B05A6A',a:'middle',dx:0,dy:37,t:'Жените и децата',d:'Жената отговаря за отглеждането на децата и за домакинската работа. На реконструкцията една жена държи бебе, а други работят край огнището и котела.'},
+  {id:'kids',n:'Деца',x:112,y:226,col:'#1E8E4E',a:'middle',dx:0,dy:24,t:'Голямо семейство',d:'Под един покрив живеят брачната двойка, децата им и много роднини: вдовици, осиновени деца, племенници и племеннички, лели и чичовци. Деца се раждат много, но малко доживяват пълнолетие.'},
+  {id:'field',n:'Нива',x:332,y:250,col:'#C9962B',dx:9,dy:0,t:'Нивата на господаря',d:'Семейството обработва земя, която не е негова. Работи под контрола на господаря. Реколтата зависи от климата: суша или наводнение значи глад за всички.'},
+  {id:'room',n:'Помещение',x:222,y:150,col:'#5B3A8C',a:'middle',dx:0,dy:-14,t:'Бедно ли е семейството?',d:'Да. Личи по това, че жилището е скромно и с едно помещение; няма стъкла и комин, а вещите са малко — рафт с глинени съдове. Къщата е построена от самото семейство с материали от околността.'}
+];
+(function(){
+  var g='';PTS.forEach(function(p){
+    g+='<g class="mk" data-id="'+p.id+'" transform="translate('+p.x+','+p.y+')"><circle class="halo" r="6" stroke="'+p.col+'"/><circle class="dot" r="5.5" fill="'+p.col+'"/><text x="'+(p.dx===undefined?8:p.dx)+'" y="'+((p.dy||0)+3)+'" text-anchor="'+(p.a||'start')+'">'+p.n+'</text><circle r="15" fill="transparent"/></g>'});
+  $('#sceneSvg').insertAdjacentHTML('beforeend',g);
+  $('#chips').innerHTML=PTS.map(function(p){return '<button class="chip" data-id="'+p.id+'"><i style="background:'+p.col+'"></i>'+p.n+'</button>'}).join('');
+})();
+function sceneCount(){$('#sceneCount').textContent='Открити точки: '+Object.keys(S.seen).length+' от '+PTS.length}
+function showPt(id){
+  var p=PTS.filter(function(x){return x.id===id})[0];
+  $$('#map .mk, #map .chip').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-id')===id)});
+  $('#info').innerHTML='<h3>📍 '+p.t+'</h3><p>'+p.d+'</p>';
+  if(!S.seen[id]){S.seen[id]=true;$$('#map [data-id="'+id+'"]').forEach(function(e){e.classList.add('seen')});addXP(2);
+    if(PTS.every(function(x){return S.seen[x.id]})&&flag('scene')){addXP(5,'Цялото село е открито!');award('villager')}}
+  sceneCount();
+  if(p.card)unlockCard(p.card);
+}
+$$('#map .mk, #map .chip').forEach(function(e){e.addEventListener('click',function(){showPt(e.getAttribute('data-id'))})});
+sceneCount();
+qSet('#sceneQs',[
+  {q:'Какви стопански дейности са представени на реконструкцията?',o:['Земеделие и животновъдство — обработват земята, товарят каруца, гледат добитък','Морска търговия и корабостроене','Добив на злато в мини'],a:0,e:'Селското семейство е отдадено на селскостопанска дейност под контрола на господаря.'},
+  {q:'Какви животни отглеждат селяните?',o:['Кон, овце, куче и кокошки','Слонове и камили','Само диви лъвове'],a:0,e:'Домашните животни са част от стопанството: помагат в работата и осигуряват храна.'},
+  {q:'По какво личи, че това е бедно семейство?',o:['Жилището е скромно, с едно помещение, без стъкла и комин, построено от самото семейство','Къщата е от мрамор и има три етажа','Във всяка стая има стъклени прозорци'],a:0,e:'Бедните жилища са построени от самите семейства с каквото има наоколо.'}
+],'sq',4,function(){});
+
+/* ================= ДОСИЕ 2: ГРАДЪТ ================= */
+cmpInit('cmpA',[
+  [['Къщи','Често само едно помещение с огнище, дупка в покрива вместо комин и малки прозорци с дървени капаци.'],['Поминък','Земеделие с примитивни оръдия. Реколтата зависи изцяло от климата.'],['Кой живее там','Огромната част от хората в Европа.']],
+  [['Къщи','Строят се плътно една до друга, на няколко етажа и с повече жилищни помещения. Зад крепостните стени мястото е малко.'],['Поминък','Във Византия градовете са стопански и търговски центрове.'],['Кой живее там','В по-големите градове живеят служителите на държавата и на Църквата.']]
+],'cmpA',4,function(){if(S.flags.cmpB)award('compare')});
+cmpInit('cmpB',[
+  [['След Великото преселение','Градският живот запада.'],['Забавления на благородниците и градовете','Рицарски турнири, лов, пищни карнавали.'],['Празник, свързан с благородниците','Петдесетница — на нея се посвещават рицарите.']],
+  [['След Великото преселение','Градовете продължават да се развиват като стопански и търговски центрове.'],['Любими забавления','Надбягвания с колесници и борби на хиподрума, табла и шах.'],['Официален държавен празник','11 май — освещаването на Константинопол от Константин Велики.']]
+],'cmpB',4,function(){if(S.flags.cmpA)award('compare')});
+(function(){
+  var Q={q:'Защо къщите в градовете са на няколко етажа и плътно една до друга?',o:['Защото пространството зад крепостните стени е ограничено','Защото градските жители обичат да са далече от съседите си','Защото в града няма нужда от покриви'],a:0,e:'Градът е ограден със стени, затова къщите растат нагоре, а не встрани.'};
+  oneQ($('#s2q'),Q,'s2q',5);restoreOneQ($('#s2q'),Q,'s2q');
+})();
+
+/* ================= ДОСИЕ 3: СЕМЕЙСТВОТО ================= */
+var T3=['Християнството определя брака като съюз, скрепен от Бога. Рядко се сключва по любов, а изискванията към съпрузите са изключително строги. Църквата като цяло отрича развода и строго наказва изневярата.','В семейството се раждат много деца, но малко от тях доживяват пълнолетие.','Според християнската традиция глава на семейството е мъжът.','Жената отговаря за отглеждането на децата и за домакинската работа.'];
+tilesInit('data-t3',T3,'t3','tiles3','Семейството е разгледано!');
+pickSet($('#roofBox'),[['Брачната двойка и децата им',1],['Вдовици от рода',1],['Осиновени деца',1],['Племенници и племеннички',1],['Лели и чичовци',1],['Господарят, чиято земя обработват',0],['Рицар-гост със своя кон',0]],'roof',6,
+ '<b>Точно!</b> Под един покрив живеят брачната двойка, децата им, вдовици, осиновени деца, племенници и племеннички, лели и чичовци. Господарят само контролира земята си и не живее с тях.',
+ 'Подсказка: питай се кой е част от семейството и кой е външен.',
+ 'Провери семейството',function(){if(flag('roof'))addXP(6,'Семейството е събрано!')});
+(function(){
+  var Q={q:'Според християнската традиция кой е глава на семейството?',o:['Мъжът — а жената отговаря за децата и домакинската работа','Най-големият син на семейството','Жената и мъжът избират всеки ден отново'],a:0,e:'Така е подредено семейството в онази епоха. Днес равенството между мъжете и жените е записано в законите.'};
+  oneQ($('#s3q'),Q,'s3q',5);restoreOneQ($('#s3q'),Q,'s3q');
+})();
+
+/* ================= ИЗВОР Б: БИБЛИЯТА ================= */
+function srcDone(){if(S.flags.b1&&S.flags.b2&&S.flags.b3&&S.flags.w1&&S.flags.w2)award('source')}
+(function(){
+  var Q1={q:'Как е обосновано изискването жената да се подчинява на мъжа?',o:['Мъжът е „глава на жената“ — както Христос е глава на църквата','Защото жените не могат да работят','Защото така е наредил императорът с указ'],a:0,e:'Текстът сравнява мъжа с главата на жената, както Христос е за църквата. Хората в епохата са подреждали живота си по такива текстове.',after:srcDone};
+  var Q2={q:'Кое в този текст се отнася и до мъжете?',o:['Мъжете трябва да обичат жените си — както Христос обикнал църквата и дал себе си за нея','Нищо, текстът е само за жените','Мъжете трябва да се покоряват на жените си'],a:0,e:'Текстът не е само за подчинение: той изисква от мъжа обич и себеотдаване.',after:srcDone};
+  var Q3={q:'Можем ли да вярваме, че всички семейства са живеели точно така?',o:['Текстът показва правилата и идеите на епохата. За реалния живот го сравняваме с други извори','Да, защото е написан в свещена книга и значи всичко е било така','Не, защото всичко в него е измислено'],a:0,e:'Правилата показват как хората са мислили, но истинският живот е бил различен от къща на къща. Историкът сравнява извори.',after:srcDone};
+  oneQ($('#b1'),Q1,'b1',4);restoreOneQ($('#b1'),Q1,'b1');
+  oneQ($('#b2'),Q2,'b2',4);restoreOneQ($('#b2'),Q2,'b2');
+  oneQ($('#b3'),Q3,'b3',5);restoreOneQ($('#b3'),Q3,'b3');
+})();
+/* ИЗВОР В: СВАТБАТА */
+(function(){
+  var Q1={q:'Коя е фигурата в центъра — облечена в бяло — и каква е ролята ѝ?',o:['Свещеникът: сключва и благославя брака пред Бога','Кралят: подписва закон','Сеньорът: взима данък от младоженците'],a:0,e:'Бракът е съюз, скрепен от Бога. Затова в центъра на церемонията е духовното лице, което го сключва.',after:srcDone};
+  var Q2={q:'Защо бракът се сключва пред свещеник?',o:['Защото християнството определя брака като съюз, скрепен от Бога','Защото така е най-евтино','Защото свещениците са най-добрите готвачи'],a:0,e:'Църквата е част от най-личните събития: сватба, кръщене, развод (който тя отрича).',after:srcDone};
+  oneQ($('#w1'),Q1,'w1',4);restoreOneQ($('#w1'),Q1,'w1');
+  oneQ($('#w2'),Q2,'w2',4);restoreOneQ($('#w2'),Q2,'w2');
+})();
+
+/* ================= ДОСИЕ 4: КОЛЕЛОТО НА ГОДИНАТА ================= */
+var WH=[
+  {n:'Коледа',e:'🎄',col:'#9E1B32',t:'Коледа',d:'Един от най-големите християнски празници. Всички християни го честват според календара на Църквата.'},
+  {n:'Великден',e:'🥚',col:'#1B2A41',t:'Великден',d:'Другият най-голям християнски празник. Празниците следват календара на Църквата, а не часовник или телефон.'},
+  {n:'Петдесетница',e:'🕊',col:'#7A1426',t:'Петдесетница',d:'Християнски празник на петдесетия ден след възкръсването на Христос — тогава се прославя явяването на Светия Дух пред апостолите. Особено почитан от благородниците на Запад, защото на този ден се извършва церемонията за посвещаване в рицарство.',card:'ritsar'},
+  {n:'Светци',e:'🕯',col:'#2F6FB0',t:'Дни на светци и мъченици',d:'Християните честват и дните, свързани с почитта към светци и мъченици.'},
+  {n:'11 май',e:'🏛',col:'#5B3A8C',t:'11 май във Византия',d:'Официален държавен празник във Византия. На тази дата Константин Велики извършва тържественото освещаване на Константинопол.',card:'konstantin'},
+  {n:'Сватба',e:'💍',col:'#B05A6A',t:'Сватба',d:'Личен празник на семейството. Шумно се отбелязва. Църквата определя брака като съюз, скрепен от Бога.'},
+  {n:'Кръщене',e:'👶',col:'#1E8E4E',t:'Кръщене',d:'Също личен семейно-църковен празник, който се отбелязва шумно. Раждат се много деца и всяко ново е повод за празник.'}
+];
+var WC={t:'Неделя — центърът на седмицата',d:'Всички християни почитат неделята. Тогава отиват в храма на литургия — най-важната служба, която изнася свещеникът. Колкото и да се менят празниците, неделята се повтаря всяка седмица.'};
+(function buildWheel(){
+  var cx=150,cy=150,R=134,r=50,n=WH.length,s='';
+  function pt(a,rad){var t=(a-90)*Math.PI/180;return [cx+rad*Math.cos(t),cy+rad*Math.sin(t)]}
+  for(var i=0;i<n;i++){
+    var a0=i*360/n,a1=(i+1)*360/n,am=(a0+a1)/2;
+    var p1=pt(a0,R),p2=pt(a1,R),p3=pt(a1,r),p4=pt(a0,r),lp=pt(am,(R+r)/2+4);
+    s+='<g class="wseg" data-w="'+i+'" tabindex="0" role="button" aria-label="'+WH[i].t+'"><path d="M'+p1[0].toFixed(1)+','+p1[1].toFixed(1)+' A'+R+','+R+' 0 0 1 '+p2[0].toFixed(1)+','+p2[1].toFixed(1)+' L'+p3[0].toFixed(1)+','+p3[1].toFixed(1)+' A'+r+','+r+' 0 0 0 '+p4[0].toFixed(1)+','+p4[1].toFixed(1)+' Z" fill="'+WH[i].col+'"/>'+
+     '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]-4).toFixed(1)+'" font-size="22">'+WH[i].e+'</text><text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+12).toFixed(1)+'" font-size="10">'+WH[i].n+'</text><text class="ck" x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+25).toFixed(1)+'" font-size="11"></text></g>';
+  }
+  s+='<g class="wcenter" data-w="c" tabindex="0" role="button" aria-label="Неделя"><circle cx="150" cy="150" r="'+(r-4)+'"/><text x="150" y="146" font-size="20">⛪</text><text x="150" y="164" font-size="11">Неделя</text></g>';
+  $('#wheelSvg').innerHTML=s;
+})();
+X.wh=X.wh||{};
+function wheelMark(){$$('#wheelSvg .wseg').forEach(function(g){var k=g.getAttribute('data-w');g.classList.toggle('seen',!!X.wh[k]);$('.ck',g).textContent=X.wh[k]?'✓':''});
+  $('#wheelCount').textContent='Открити: '+Object.keys(X.wh).length+' от '+(WH.length+1)}
+function wheelShow(k){
+  var D=(k==='c')?WC:WH[+k];
+  $$('#wheelSvg .wseg, #wheelSvg .wcenter').forEach(function(g){g.classList.toggle('active',g.getAttribute('data-w')===String(k))});
+  $('#wheelInfo').innerHTML='<h3>'+D.t+'</h3><p>'+D.d+'</p>';
+  if(!X.wh[k]){X.wh[k]=1;addXP(2);wheelMark();
+    if(Object.keys(X.wh).length===WH.length+1&&flag('wheel')){addXP(5,'Колелото е завъртяно!');award('wheel')}else saveNow()}
+  if(D.card)unlockCard(D.card);
+}
+$$('#wheelSvg .wseg, #wheelSvg .wcenter').forEach(function(g){
+  g.addEventListener('click',function(){wheelShow(g.getAttribute('data-w'))});
+  g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();wheelShow(g.getAttribute('data-w'))}});
+});
+wheelMark();
+(function(){
+  var Q={q:'Кой празник е особено почитан от благородниците на Запад, защото тогава се посвещават в рицарство (по учебника)?',o:['Петдесетница','11 май','Само неделята'],a:0,e:'Петдесетница е на петдесетия ден след възкръсването на Христос. 11 май е държавен празник във Византия.'};
+  oneQ($('#s4q'),Q,'s4q',5);restoreOneQ($('#s4q'),Q,'s4q');
+})();
+
+/* ================= ДОСИЕ 5: КЪДЕ СЕ СЛУЧВА ================= */
+(function(){
+  var ITEMS=[['🛡 Рицарски турнир',0,'Благородниците от Запада обичат рицарските турнири.'],['🏹 Лов',0,'Ловът е любимо забавление на благородниците от Запада.'],['🎭 Пищен карнавал',0,'Жителите на градовете организират пищни карнавали. В учебника са сред западните забавления.'],['🏇 Надбягване с колесници',1,'Византийците предпочитат спортните игри на хиподрума.'],['🤼 Борби на хиподрума',1,'Борбите на хиподрума са византийско зрелище.'],['♟ Турнир по табла или шах',1,'По учебника византийците провеждат турнири по табла или шах.'],['🤹 Жонгльори и фокусници',2,'Гражданите са забавлявани от жонгльори, фокусници и дресьори.'],['🎎 Куклено представление',2,'Куклените представления забавляват гражданите.']];
+  var OPTS=[{h:'🏰 Запад',b:'🏰 Запад',cls:'navy'},{h:'🏛 Византия',b:'🏛 Византия',cls:'purple'},{h:'🌍 И двете',b:'🌍 И двете',cls:'green'}];
+  assign('game',$('#gameBox'),ITEMS,OPTS,function(miss){if(flag('game')){addXP(miss?5:10,'Забавленията са подредени!');award('games')}});
+})();
+(function(){
+  var Q={q:'Къде е любимото място за зрелища на византийците в Константинопол?',o:['Хиподрумът — надбягвания с колесници и борби','Рицарският турнир на полето','Селската нива'],a:0,e:'Византийците предпочитат спортните игри: надбягвания с колесници и борби на хиподрума.'};
+  oneQ($('#s5q'),Q,'s5q',5);restoreOneQ($('#s5q'),Q,'s5q');
+})();
+
+/* ================= ЖЕНАТА ВЪВ ВИЗАНТИЯ ================= */
+var TW=['Бедните ромейки рядко излизат от дома си и са неграмотни. От най-ранна възраст ги подготвят за ролята на жени и майки.','Жените от знатните семейства посещават обществените места, придружени от свита. Могат да се образоват само с разрешение на баща си.','Много императрици са известни с намесата си в управлението на държавата.','Първата жена василевс във Византия — Ирина, която управлява от 797 до 802 г. <i>Василевс</i> е византийското название за император.'];
+tilesInit('data-tw',TW,'tw','tilesW','Положението на жените е разгледано!',null,function(i){if(i===3)unlockCard('irina')});
+(function(){
+  var Q={q:'Коя е първата жена василевс във Византия?',o:['Ирина (797 – 802)','Мария Магдалена','Елена Тръновска'],a:0,e:'Ирина управлява Византия от 797 до 802 г. Много императрици са известни с намесата си в управлението, но тя е първата, която носи титлата василевс сама.',after:function(){unlockCard('romeyka')}};
+  oneQ($('#wq'),Q,'wq',5);restoreOneQ($('#wq'),Q,'wq');
+})();
+
+/* ================= ДЕН ОТ ЖИВОТА ================= */
+var DAY=[
+ {n:'Селянче',steps:[
+  {q:'Тъмно е. Кой те буди сутринта?',o:['Слънцето и петлите — работата следва природата','Будилник на телефона','Градският часовник'],a:0,e:'Няма часовници: денят следва слънцето и годишните времена.'},
+  {q:'Към обяд къде си?',o:['На нивата или при добитъка — селяните работят от сутрин до вечер под контрола на господаря','В училище с учебник','На хиподрума'],a:0,e:'Селското семейство е отдадено на селскостопанска дейност.'},
+  {q:'Идва неделя. Какво правиш?',o:['Отивам с всички на литургия в храма','Продължавам да ора като в делник и не ходя никъде','Тръгвам на рицарски турнир'],a:0,e:'Всички християни почитат неделята и отиват в храма на литургия.'},
+  {q:'Вечерта къде спиш?',o:['В единственото помещение до огнището заедно с цялото семейство','В отделна стая с прозорец със стъкла','В замък в собствена стая'],a:0,e:'Селската къща често е само от едно помещение с огнище и дупка в покрива.'}],
+  end:'Деня ти ръководят природата (сутрин, нива, реколта) и Църквата (неделя и празници).'},
+ {n:'Дете на благородник',steps:[
+  {q:'Кога е най-тържественият момент за посвещаване в рицарство според учебника?',o:['На Петдесетница','На 11 май','Само във вторник'],a:0,e:'Петдесетница е особено почитана от благородниците на Запад — тогава се извършва церемонията за посвещаване в рицарство.'},
+  {q:'Какво ти е любимо забавление?',o:['Рицарски турнир или лов','Борби на хиподрума в Константинопол','Само гледане на кукленото представление'],a:0,e:'Благородниците от Запада обичат турнирите и лова.'},
+  {q:'В неделя отиваш…',o:['На литургия в храма, като всички християни','На нивата вместо всички','Никъде, неделята е за ловуване без служби'],a:0,e:'Неделята е за литургията — най-важната служба.'},
+  {q:'Кой е глава на твоето семейство?',o:['Бащата — така е по християнската традиция','Най-малкото дете','Никой, семейството решава с гласуване'],a:0,e:'Според християнската традиция глава на семейството е мъжът.'}],
+  end:'Деня ти определят Църквата (неделя, Петдесетница) и положението ти като благородник (турнири, лов).'},
+ {n:'Дете от византийски град',steps:[
+  {q:'Какъв е градът, в който живееш?',o:['Стопански и търговски център — във Византия градовете продължават да се развиват','Малко селце без стени','Град в упадък, в който никой не живее'],a:0,e:'За разлика от Запад, във Византия градовете продължават да се развиват.'},
+  {q:'Къде отиваш за зрелища?',o:['На хиподрума — надбягвания с колесници и борби','На рицарски турнир с копия','На нивата'],a:0,e:'Византийците предпочитат спортните игри на хиподрума.'},
+  {q:'Какво чествате на 11 май?',o:['Освещаването на Константинопол от Константин Велики — държавен празник','Края на лова','Деня на сламения покрив'],a:0,e:'11 май е официален държавен празник във Византия.'},
+  {q:'Кое от семейните събития се отбелязва шумно?',o:['Сватба и кръщене','Само погребенията','Нито едно — Църквата забранява празненствата'],a:0,e:'Шумно се отбелязват личните за семейството празници като сватба и кръщене.'}],
+  end:'Деня ти определят Църквата (празници, неделя), държавата (11 май) и градът (хиподрум, търговия).'}
+];
+X.day=X.day||{pos:{},done:{},cur:null};
+function renderDay(r){
+  X.day.cur=r;var D=DAY[r],box=$('#dayBox');
+  $$('#rolePick .btn').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-r')===r)});
+  var pos=X.day.pos[r]||0,n=D.steps.length;
+  var prog='<div class="dayprog">'+D.steps.map(function(_,i){return '<i'+(i<pos?' class="on"':'')+'></i>'}).join('')+'</div>';
+  if(pos>=n){
+    box.innerHTML=prog+'<div class="endcard"><b>🌅 Ден за ролята „'+D.n+'“ е завършен!</b><p style="margin:6px 0 0">'+D.end+' Смени героя и опитай с друг.</p></div>';
+    return;
+  }
+  var Q=D.steps[pos],tried=false;
+  box.innerHTML=prog+'<p class="qhead"><span>Момент '+(pos+1)+' от '+n+'</span></p><p class="qtext">'+Q.q+'</p><div class="opts">'+shuffle(Q.o.map(function(_,i){return i})).map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="dayFb"></div>';
+  $$('#dayBox .opt').forEach(function(b){b.addEventListener('click',function(){
+    if(tried)return;tried=true;var i=+b.getAttribute('data-i'),ok=(i===Q.a);
+    $$('#dayBox .opt').forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    var fb=$('#dayFb');if(!ok)b.classList.add('wrong');
+    fb.className='fb '+(ok?'ok':'bad');fb.innerHTML='<b>'+(ok?'Точно!':'Не съвсем.')+'</b> '+Q.e+'<div style="margin-top:10px"><button class="btn small '+(ok?'done':'')+'" id="dayNext">'+(pos+1>=n?'Край на деня →':'Продължи →')+'</button></div>';
+    addXP(ok?3:1);
+    $('#dayNext').addEventListener('click',function(){
+      X.day.pos[r]=pos+1;
+      if(pos+1>=n){X.day.done[r]=1;
+        if(flag('day'))addXP(6,'Изживя един ден!');
+        if(Object.keys(X.day.done).length===DAY.length)award('traveler');
+      }
+      saveNow();renderDay(r);
+    });
+  })});
+}
+$$('#rolePick .btn').forEach(function(b){b.addEventListener('click',function(){renderDay(+b.getAttribute('data-r'))})});
+
+/* ================= ЗАГАДКА: ГРЕШКАТА В СВИТЪКА ================= */
+pickSet($('#scrollBox'),[
+ ['Слънцето изгряло и петлите пропели. Селянинът станал и нахранил добитъка.',0],
+ ['През малкото стъклено прозорче на къщата влизала светлина.',1],
+ ['Огънят горял в огнището в средата на единственото помещение.',0],
+ ['Димът излизал през красив тухлен комин на покрива.',1],
+ ['На обяд майката опекла на огъня хляб.',0],
+ ['На трапезата имало хляб и печени картофи.',1],
+ ['В неделя цялото село отишло на литургия.',0],
+ ['Ако валяло твърде много или имало суша, реколтата се губела и идвал глад.',0]
+],'scroll',8,
+ '<b>Браво, остро око!</b> Грешките са: <b>стъклен прозорец</b> (селските къщи имат дървени капаци), <b>комин</b> (има дупка в покрива) и <b>картофи</b> (те пристигат в Европа от Америка чак през XVI в.).',
+ 'Подсказка: помисли за прозорците, за пътя на дима и за храната.',
+ 'Намерих грешките',function(){if(flag('scroll')){addXP(8,'Грешките са намерени!');award('scroll')}});
+
+/* ================= СНИМКА ================= */
+(function(){
+  var Q={q:'Какво показва миниатюрата „Август“ за обществото?',o:['Благородниците се забавляват, а селяните жънат — положението им е различно','Всички хора са еднакво богати и се забавляват','Селяните ловуват, а благородниците жънат'],a:0,e:'Ритъмът на живота се отличава според общественото положение на човека.'};
+  oneQ($('#photoQ'),Q,'photoQ',3);restoreOneQ($('#photoQ'),Q,'photoQ');
+})();
+
+/* ================= ТВОРЧЕСКА ЗАДАЧА: ПЛАН ================= */
+var TICKS=['голям правоъгълник — единственото помещение','огнище по средата или в ъгъла','дупка в покрива над огъня (с дим!)','малък прозорец с дървени капаци','рафт с няколко глинени съдове','място за спане на семейството','кон или овце в единия край','вратата и нива пред къщата'];
+X.tk=X.tk||{};
+function tickDraw(){
+  $('#ticks').innerHTML=TICKS.map(function(t,i){return '<button class="opt'+(X.tk[i]?' right':'')+'" data-k="'+i+'">'+t+'</button>'}).join('');
+  $$('#ticks .opt').forEach(function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-k');X.tk[i]=!X.tk[i];if(!X.tk[i])delete X.tk[i];
+    var c=Object.keys(X.tk).length;
+    if(c===TICKS.length&&flag('tick'))addXP(6,'Планът е пълен!');else saveNow();tickDraw()})});
+  $('#tickOut').textContent='Нарисувано: '+Object.keys(X.tk).length+' от '+TICKS.length;
+}
+tickDraw();
+
+/* ================= ЕЗИКОВ ЪГЪЛ ================= */
+var EN=[['village','село','The village is small.'],['house','къща','The house has one room.'],['family','семейство','The family lives together.'],['bread','хляб','We eat bread.'],['church','църква','On Sunday we go to church.'],['feast','пир, празник','The feast is big.'],['hunt','лов; ловувам','The knight likes to hunt.'],['market','пазар','The market is in the city.']];
+var ES=[['la casa','къщата','La casa es pequeña.'],['la familia','семейството','La familia es grande.'],['el pan','хлябът','Me gusta el pan.'],['la fiesta','празникът, купонът','La fiesta es en domingo.'],['la iglesia','църквата','La iglesia es antigua.']];
+$('#vocabEn').innerHTML=EN.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1]+'<br><i>'+w[2]+'</i></span><button data-en="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+$('#vocabEs').innerHTML=ES.map(function(w,i){return '<div class="word"><span class="w">'+w[0]+'</span><span class="ex">'+w[1]+'<br><i>'+w[2]+'</i></span><button data-es="'+i+'" aria-label="Чуй">🔊</button></div>'}).join('');
+X.heard=X.heard||{};
+function heardOne(k){if(X.heard[k])return;X.heard[k]=1;addXP(1)}
+$$('[data-en]').forEach(function(b){b.addEventListener('click',function(){var w=EN[+b.getAttribute('data-en')];speak(w[0]+'. '+w[2],'en-US',false);heardOne('en'+b.getAttribute('data-en'))})});
+$$('[data-es]').forEach(function(b){b.addEventListener('click',function(){var w=ES[+b.getAttribute('data-es')];speak(w[0]+'. '+w[2],'es-ES',false);heardOne('es'+b.getAttribute('data-es'))})});
+var ETY=[
+  {r:'carne levare (късно лат.)',s:'най-често обяснявано като „махам месото“',b:['карнавал (бълг.)','carnival (англ.)','carnaval (фр., исп.)','carnevale (ит.)','Karneval (нем.)'],p:'Най-разпространеното обяснение е, че карнавалът е бил последното пиршество преди поста, когато месото се „махало“ от трапезата. Учените предлагат и други обяснения, затова не е напълно сигурно.'},
+  {r:'λειτουργία (гр.)',s:'„обществена служба“',b:['литургия (бълг.)','liturgy (англ.)','liturgie (фр.)','liturgia (исп., ит.)','Liturgie (нем.)'],p:'В Древна Гърция така наричали служба в полза на общността. По-късно думата получава религиозен смисъл — богослужението.'},
+  {r:'torneier (старофр.)',s:'„въртя се, обръщам се“',b:['турнир (бълг.)','tournament (англ.)','tournoi (фр.)','torneo (исп., ит.)','Turnier (нем.)'],p:'Старофренският глагол идва от латинското tornare — „въртя“. Рицарите на коне се въртели един срещу друг, затова състезанието получило това име.'}
+];
+function etyHTML(arr,pre){return arr.map(function(e,i){return '<button class="ety" data-'+pre+'="'+i+'"><div class="root">'+e.r+' <small>'+e.s+'</small></div><div class="tree"><div class="branches">'+e.b.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div><p>'+e.p+'</p></div></button>'}).join('')}
+$('#etym').innerHTML=etyHTML(ETY,'y');
+X.ySeen=X.ySeen||{};
+$$('.ety[data-y]').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('open');var i=b.getAttribute('data-y');if(!X.ySeen[i]){X.ySeen[i]=1;addXP(2)}})});
+
+/* ================= ТЕСТ ================= */
+var LV=[
+ [{q:'Къде живее огромната част от хората в Европа през V – XI в.?',o:['В селата','В замъците на крал','На корабите'],a:0,e:'Огромната част от хората живеят по селата.'},
+  {q:'Какво е типично за селската къща?',o:['Едно помещение с огнище и дупка в покрива вместо комин','Три етажа и стъклени прозорци','Мраморен под и тухлен комин'],a:0,e:'Прозорците са малко, с дървени капаци, а не със стъкла.'},
+  {q:'Какво води до голям глад и масова смърт?',o:['Природни бедствия като суша и наводнение','Твърде много празници','Липса на рицарски турнири'],a:0,e:'Реколтата зависи изцяло от климата.'}],
+ [{q:'Защо къщите в градовете са плътно една до друга и на няколко етажа?',o:['Ограничено е пространството зад крепостните стени','Защото така е по-красиво','Защото в градовете няма селяни'],a:0,e:'Крепостните стени ограничават мястото.'},
+  {q:'Какво се случва с градовете след Великото преселение на народите?',o:['На Запад градският живот запада, а във Византия градовете продължават да се развиват','Навсякъде изчезват','Във Византия всички градове изчезват, а на Запад растат'],a:0,e:'Във Византия градовете остават стопански и търговски центрове.'},
+  {q:'Кой според християнската традиция е глава на семейството?',o:['Мъжът','Най-малкото дете','Свещеникът'],a:0,e:'Жената отговаря за децата и домакинската работа. Така е подредено в онази епоха.'}],
+ [{q:'Коя е най-важната служба в храма в неделя?',o:['Литургията, която изнася свещеникът','Рицарският турнир','Карнавалът'],a:0,e:'Всички християни почитат неделята и отиват в храма на литургия.'},
+  {q:'Какво се чества във Византия на 11 май?',o:['Освещаването на Константинопол от Константин Велики — държавен празник','Рождението на Ирина','Най-големият карнавал на Запад'],a:0,e:'11 май е официален държавен празник във Византия.'},
+  {q:'Коя е първата жена василевс във Византия?',o:['Ирина (797 – 802)','Всички императрици наведнъж','Богородица'],a:0,e:'Много императрици са известни с намесата си в управлението, но Ирина е първата, която управлява като василевс.'}]
+];
+var FB_OK=['Браво!','Точно!','Отлично, детективе!','Вярно!'],FB_BAD=['Почти…','Не съвсем.','Опа!'];
+var qState=null;
+function startLevel(l){qState={l:l,queue:[0,1,2],firstOk:0,missed:{}};$('#qArea').scrollIntoView({behavior:'smooth',block:'start'});renderQ()}
+function renderQ(){
+  var st=qState,area=$('#qArea');
+  if(!st.queue.length){finishLevel();return}
+  var qi=st.queue[0],Q=LV[st.l][qi],order=shuffle([0,1,2]);
+  area.innerHTML='<div class="stage"><div class="qhead"><span>Ниво '+(st.l+1)+'</span><button class="btn ghost small" id="qQuit" aria-label="Затвори">✕</button></div>'+
+   '<div class="qprog"><i style="width:'+Math.round((3-st.queue.length)/3*100)+'%"></i></div>'+
+   '<p class="qtext">'+Q.q+'</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="qfb"></div></div>';
+  $('#qQuit').addEventListener('click',function(){qState=null;area.innerHTML=''});
+  $$('.opt',area).forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-i'),fb=$('#qfb');$$('.opt',area).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>'+FB_OK[Math.floor(Math.random()*FB_OK.length)]+'</b> '+Q.e;
+      if(!st.missed[qi]){st.firstOk++;addXP(10)}else addXP(3);st.queue.shift();}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>'+FB_BAD[Math.floor(Math.random()*FB_BAD.length)]+'</b> '+Q.e+' <i>Въпросът ще се върне по-късно.</i>';
+      st.missed[qi]=true;st.queue.push(st.queue.shift());}
+    fb.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn small '+(i===Q.a?'done':'')+'" id="qNext">Продължи →</button></div>');
+    $('#qNext').addEventListener('click',renderQ);
+  })});
+}
+function finishLevel(){
+  var st=qState,l=st.l,area=$('#qArea');
+  if(!S.quizDone[l]){S.quizDone[l]=true;S.quizFirst+=st.firstOk;}
+  var nodes=$$('.node');nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false;
+  var names=['Селянче','Гражданин','Василевс'];
+  area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.4rem">⭐</div><p class="qtext">Ниво „'+names[l]+'“ е преминато!</p><p>От първи опит: <b>'+st.firstOk+' от 3</b></p>'+
+   (l<2?'<button class="btn gold" id="qNextLvl">Към ниво '+(l+2)+' →</button>':'<p>Всички нива са готови! Сега отиди към <b>Разкриването</b> ↓</p>')+'</div>';
+  if(l<2)$('#qNextLvl').addEventListener('click',function(){startLevel(l+1)});
+  progress();
+  if(S.quizDone.every(Boolean)){if(S.quizFirst>=8)award('chief');checkReveal();}
+  qState=null;
+}
+$$('.node').forEach(function(n){n.addEventListener('click',function(){if(!n.disabled)startLevel(+n.getAttribute('data-lvl'))})});
+
+var FC=[['Литургия','Най-важната църковна служба. Изнася я свещеникът, а в неделя всички християни отиват в храма.'],['Петдесетница','Християнски празник на петдесетия ден след възкръсването на Христос — явяването на Светия Дух пред апостолите. На Запад благородниците се посвещават в рицарство.'],['11 май','Официален държавен празник във Византия: освещаването на Константинопол от Константин Велики.'],['Хиподрум','Арена във Византия за надбягвания с колесници и борби.'],['Карнавал','Пищен градски празник, който организират жителите на градовете.'],['Огнище и дупка в покрива','В селската къща с едно помещение огънят гори в огнището, а димът излиза през дупка в покрива — вместо комин.'],['Василевс','Византийско название за император. Ирина е първата жена василевс.'],['Ирина','Първата жена василевс във Византия: 797 – 802 г.'],['Ромейка','Жена от Византия. Бедните рядко излизат от дома и са неграмотни, а знатните се образоват с разрешение на баща си.']];
+X.fI=X.fI||0;var flash=$('#flash');
+function renderFC(){flash.classList.remove('flip');setTimeout(function(){$('#fFront').textContent=FC[X.fI][0];$('#fBack').textContent=FC[X.fI][1];$('#fNum').textContent=(X.fI+1)+' / '+FC.length},150)}
+flash.addEventListener('click',function(){flash.classList.toggle('flip')});
+$('#fPrev').addEventListener('click',function(){X.fI=(X.fI-1+FC.length)%FC.length;renderFC();saveNow()});
+$('#fNext').addEventListener('click',function(){X.fI=(X.fI+1)%FC.length;renderFC();saveNow()});
+renderFC();
+
+/* ================= РАЗКРИВАНЕ ================= */
+function checkReveal(){
+  var n=Object.keys(S.clues).length;
+  if(n===4){$('#revealLock').textContent=S.quizDone.every(Boolean)?'Уликите са събрани, изпитът е издържан. Време е да разкриеш случая!':'Всички 4 улики са събрани! Можеш да разкриеш случая (а после да минеш и изпита).';$('#revealBody').style.display='block';}
+  else $('#revealLock').textContent='Събрани улики: '+n+' от 4. Прочети досиетата.';
+}
+var SUS=[
+ {t:'Часовникът на селския площад — той удря всеки час, а хората живеят по него',ok:0,e:'Не. Няма часовник, календар или будилник. Улика 1: хората следват природата.'},
+ {t:'Природата и Църквата: слънцето, годишните времена и климатът определят работата, а църковният календар — неделята, празниците и най-важните семейни събития',ok:1,e:'Точно! Улика 1: реколтата зависи от климата. Улика 3 и 4: бракът, неделната литургия, Коледа, Великден, Петдесетница и 11 май във Византия следват църковния и държавния календар. Различава се само според положението на човека.'},
+ {t:'Кралят издава указ всяка сутрин, а хората му се подчиняват',ok:0,e:'Не. Ритъмът на живота е определен от Църквата и природата, а не от указ.'},
+ {t:'Всеки сам си измисля календара — нито Църквата, нито природата имат думата',ok:0,e:'Не. Улика 4: празниците следват календара на Църквата.'}
+];
+$('#suspects').innerHTML=shuffle([0,1,2,3]).map(function(i){return '<button class="opt" data-sus="'+i+'">'+SUS[i].t+'</button>'}).join('');
+$$('[data-sus]').forEach(function(b){b.addEventListener('click',function(){
+  var s=SUS[+b.getAttribute('data-sus')],fb=$('#revealFb');
+  if(s.ok){b.classList.add('right');$$('[data-sus]').forEach(function(x){x.disabled=true});fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+s.e;
+    $('#stamp').classList.add('show');if(!S.solved){S.solved=true;addXP(20,'Случаят е разкрит!');progress()}
+    $('#finalXp').textContent='Общо събра '+S.xp+' XP, '+Object.keys(S.badges).length+' от '+BADGES.length+' значки и '+Object.keys(S.cards).length+' от '+CARDS.length+' карти.';}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> '+s.e;}
+})});
+checkReveal();
+
+/* ================= ТЕКСТ ЗА КОПИРАНЕ ================= */
+var plain='Урок 19. Всекидневният живот в Европа (V – XI в.)\n\nЗАПОМНИ:\n'+
+ $$('#sumList li').map(function(li,i){return (i+1)+'. '+li.innerText}).join('\n')+
+ '\n\nПериод: V – XI в. Ключови дати: 11 май — празник във Византия (освещаването на Константинопол); 797 – 802 — Ирина, първата жена василевс.\n\nПонятия: огнище, комин, литургия, Петдесетница, турнир, карнавал, хиподрум, василевс, ромейка.';
+$('#plain').value=plain;
+$('#copyBtn').addEventListener('click',function(){
+  var ta=$('#plain');
+  function ok(){toast('Текстът е копиран ✓')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(plain).then(ok,function(){ta.select();document.execCommand('copy');ok()})}
+  else{ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')}
+});
+
+/* снимки: клик за цял размер + резервен вариант */
+$$('figure img').forEach(function(img){img.addEventListener('click',function(){window.open(img.getAttribute('src'),'_blank','noopener')});
+  var cap=img.parentNode.querySelector('figcaption small');if(cap)cap.insertAdjacentHTML('beforeend','<span class="zoomhint"><br>🔍 Докосни снимката, за да я видиш в пълен размер.</span>');
+  img.addEventListener('error',function(){var d=document.createElement('div');d.className='noimg';d.textContent='📷 Снимката не успя да се зареди.';img.replaceWith(d)})});
+
+$('#resetLesson').addEventListener('click',resetLesson);
+
+/* ================= ВЪЗСТАНОВЯВАНЕ НА НАПРЕДЪКА (визуално) ================= */
+(function restoreUI(){
+  $('#xp').textContent=S.xp;
+  if(jumped){
+    $('#dY').textContent='V – XI в.';$('#dC').textContent='Европа';$('#dP').textContent='едно село в Западна Европа';
+    setTM('V – XI в.','Европа','едно село в Западна Европа');
+    var jb=$('#jumpBtn');jb.textContent='✓ Влезе в епохата V – XI в.';jb.classList.add('done');jb.disabled=true;
+  }
+  Object.keys(S.done).forEach(function(k){if(!S.done[k])return;var b=$('[data-done="'+k+'"]');if(b){b.classList.add('done');b.disabled=true;b.textContent='✓ Готово'}});
+  Object.keys(S.clues).forEach(function(n){if(!S.clues[n])return;var el=$('.clue[data-clue="'+n+'"]');if(el){el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n]}});
+  checkReveal();
+  if(S.solved){var okIdx=null;SUS.forEach(function(s,i){if(s.ok)okIdx=i});if(okIdx!==null){var sb=$('[data-sus="'+okIdx+'"]');if(sb)sb.click()}}
+  Object.keys(S.seen).forEach(function(id){if(!S.seen[id])return;$$('#map [data-id="'+id+'"]').forEach(function(e){e.classList.add('seen')})});
+  Object.keys(X.ySeen||{}).forEach(function(i){var b=$('.ety[data-y="'+i+'"]');if(b)b.classList.add('open')});
+  var _nodes=$$('.node');
+  S.quizDone.forEach(function(d,i){if(d){_nodes[i].classList.add('done');if(_nodes[i+1])_nodes[i+1].disabled=false}});
+  if(X.day&&X.day.cur!==null&&X.day.cur!==undefined)renderDay(X.day.cur);
+})();
+
+renderBadges();progress();booted=true;
+})();
+</script>
+</body>
+</html>
