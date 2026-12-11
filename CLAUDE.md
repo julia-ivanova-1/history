@@ -49,6 +49,7 @@
 | 12 | `istoriya-6-urok-12-balgariya-prez-purvata-polovina-na-ix-v.html` | 12. България през първата половина на IX в. | 46 – 47 | II. Средновековна Европа (V – XI в.) |
 | 13 | `istoriya-6-urok-13-slavyanskiyat-svyat-kiril-i-metodiy.html` | 13. Славянският свят и делото на светите братя Кирил и Методий | 48 – 49 | II. Средновековна Европа (V – XI в.) |
 | 14 | `istoriya-6-urok-14-vazhodat-na-hristiyanska-balgariya.html` | 14. Възходът на християнска България | 50 – 53 | II. Средновековна Европа (V – XI в.) |
+| 15 | `istoriya-6-urok-15-zlaten-vek.html` | 15. „Златният век“ на старобългарската култура | 56 – 57 | II. Средновековна Европа (V – XI в.) |
 | 17 | `istoriya-6-urok-17-bulgaria-vizantiya.html` | 17. България и Византия (края на X – XII в.) | 62 – 63 | II. Средновековна Европа (V – XI в.) |
 | 18 | `istoriya-6-urok-18-zapadnoevropeyski-darzhavi.html` | 18. Изграждане на западноевропейските държави (IX – XI в.) | 64 – 67 | II. Средновековна Европа (V – XI в.) |
 | 19 | `istoriya-6-urok-19-vsekidneven-zhivot.html` | 19. Всекидневният живот в Европа (V – XI в.) | 68 – 69 | II. Средновековна Европа (V – XI в.) |
