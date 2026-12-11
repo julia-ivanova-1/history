@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#9E1B32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<title>Преговор 02 · Раздел II: Средновековна Европа (V – XI в.)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --red:#9E1B32; --red-2:#7A1426; --red-soft:#FBE9EC;
+  --navy:#1B2A41;
+  --gold:#C9962B; --gold-soft:#FFF4DA; --gold-ink:#7A5A10;
+  --paper:#F6F7F9; --card:#FFFFFF;
+  --ink:#1D1F24; --muted:#5B6270; --line:#E3E5EA;
+  --ok:#1E8E4E; --ok-soft:#E3F5EA;
+  --bad:#D1491F; --bad-soft:#FDEBE3;
+  --soft:#F1F2F5;
+  --sea:#CFE0EE; --land:#E6E8EC; --west:#E3A1AC; --east:#9DB0CF; --unit:#E9CF8E;
+  --r:16px; --shadow:0 2px 0 rgba(27,42,65,.08), 0 6px 18px rgba(29,31,36,.06);
+  --head:"PT Serif", Georgia, "Times New Roman", serif;
+  --body:system-ui, "Roboto", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 .5em;color:var(--red-2)}
+h1{font-size:1.7rem}
+h2{font-size:1.35rem}
+h3{font-size:1.1rem}
+p{margin:.5em 0 .8em}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+/* ---------- Top bar + машината на времето ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;padding:8px 16px 6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.xp{display:flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:1.05rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.xp .gem{color:var(--gold)}
+.xp.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.prog{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .6s}
+.badgecount{font-size:.95rem;white-space:nowrap;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.tm{max-width:760px;margin:6px auto 0;display:flex;gap:6px;align-items:stretch;font-size:.8rem}
+.tm .lbl{display:flex;align-items:center;color:var(--gold);font-size:1rem}
+.tm .cell{background:#0F1A2B;border:1px solid #33455F;border-radius:8px;padding:2px 8px;overflow:hidden;display:flex;align-items:center;min-height:28px}
+.tm .cell b{display:block;font-family:"Courier New",monospace;font-weight:700;color:#FFE6A8;letter-spacing:.04em;white-space:nowrap}
+.tm .cell.place{flex:1;min-width:0}
+.tm .cell.place b{overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-weight:600;letter-spacing:0;color:#fff}
+.tm .cell b.roll{animation:roll .45s ease-out}
+@keyframes roll{0%{transform:translateY(-110%);opacity:0}60%{transform:translateY(12%);opacity:1}100%{transform:translateY(0)}}
+.toast{position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-20px);opacity:0;background:var(--gold);color:#2E2000;font-family:var(--head);font-weight:700;padding:8px 16px;border-radius:999px;z-index:60;transition:.3s;pointer-events:none;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{font-family:var(--body);font-weight:700;color:var(--gold-ink);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.board{background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.board h2{color:#fff;margin-bottom:6px}
+.board p{color:#D6DCE6;margin:.3em 0 .8em;font-size:.95rem}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}
+.dial{background:#0F1A2B;border:1px solid #33455F;border-radius:12px;padding:8px 10px;overflow:hidden}
+.dial small{display:block;color:#9FB0C8;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.dial b{display:block;font-family:"Courier New",monospace;font-size:1.5rem;color:#FFE6A8;line-height:1.2}
+.dial.wide{grid-column:1/-1}
+.dial.wide b{font-family:var(--body);font-size:1.1rem;color:#fff}
+.dial b.roll{animation:roll .45s ease-out}
+.case{background:var(--card);border:2px dashed var(--red);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.clue{border-radius:12px;padding:10px;font-size:.88rem;line-height:1.4;background:var(--soft);color:var(--muted);min-height:74px}
+.clue b{display:block;font-family:var(--body);color:var(--muted);font-size:.78rem;margin-bottom:2px}
+.clue.on{background:var(--gold-soft);color:var(--ink);animation:pop .4s}
+.clue.on b{color:var(--gold-ink)}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:18px 16px;margin:18px 0;box-shadow:var(--shadow);border:1px solid var(--line)}
+.dossier-tag{display:inline-block;font-family:var(--body);font-weight:700;font-size:.78rem;color:#fff;background:var(--red);padding:3px 10px;border-radius:6px;margin-bottom:8px;letter-spacing:.06em}
+.dossier-tag.navy{background:var(--navy)}
+.dossier-tag.gold{background:var(--gold);color:#2E2000}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-family:var(--body);font-weight:700;font-size:1rem;background:var(--red);color:#fff;box-shadow:0 4px 0 #5E0F1D;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5E0F1D}
+.btn.ghost{background:var(--red-soft);color:var(--red-2);box-shadow:0 4px 0 #EBC6CD}
+.btn.gold{background:var(--gold);color:#2E2000;box-shadow:0 4px 0 #9A7118}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #0B1320}
+.btn.done{background:var(--ok);box-shadow:0 4px 0 #146638}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.small{min-height:44px;padding:8px 12px;font-size:.92rem}
+.readbtn{margin-top:10px}
+.term{background:none;border:0;padding:0 2px;color:var(--red-2);font-weight:700;border-bottom:2px dotted var(--gold);font-size:inherit;line-height:inherit}
+.hl{background:var(--gold-soft);padding:0 4px;border-radius:4px}
+.key{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;border:1px solid #EBD39A;border-radius:6px;padding:0 5px;white-space:nowrap}
+.task{background:var(--soft);border-radius:14px;padding:12px;margin-top:14px}
+.task h3{font-size:1rem;margin-bottom:6px;color:var(--navy);font-family:var(--body)}
+.note{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 10px}
+
+/* ribbons (стъпки, периоди) */
+.ribbon{display:flex;gap:3px;margin:10px 0 6px}
+.ribbon button{border:0;border-radius:8px;min-height:52px;padding:4px 2px;font-size:.72rem;font-weight:700;color:#fff;line-height:1.15;position:relative;min-width:0;overflow:hidden}
+.ribbon button.seen:after{content:"✓";position:absolute;top:1px;right:4px;font-size:.7rem}
+.ribbon button.active{outline:3px solid var(--gold);outline-offset:1px}
+.ribticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.infobox{background:var(--gold-soft);border-radius:12px;padding:12px;min-height:84px;margin-top:6px}
+.infobox h3{margin:0 0 4px;color:var(--gold-ink);font-size:1.05rem}
+.infobox p{margin:0}
+
+/* flip tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tile{border:0;border-radius:14px;min-height:104px;padding:10px;text-align:left;background:var(--navy);color:#fff;font-size:.9rem;line-height:1.35}
+.tile b{display:block;font-family:var(--head);font-size:1.02rem;margin-bottom:4px;color:#FFE6A8}
+.tile.open{background:var(--gold-soft);color:var(--ink);animation:pop .35s}
+.tile.open b{color:var(--gold-ink)}
+
+/* sorter */
+.sorter{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.sortcard{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;min-height:64px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.col{border-radius:12px;padding:8px;font-size:.82rem;line-height:1.35;min-height:60px}
+.col h4{margin:0 0 4px;font-size:.85rem}
+.col.w{background:var(--red-soft)}.col.w h4{color:var(--red-2)}
+.col.e{background:#E6ECF5}.col.e h4{color:var(--navy)}
+.col div{margin-bottom:4px}
+
+/* names chain */
+.chain{display:grid;gap:8px;margin-top:10px}
+.chain button{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:52px;text-align:left;padding:10px 12px;font-size:.95rem;color:var(--ink)}
+.chain button b{font-family:var(--head);color:var(--red-2);font-size:1.1rem}
+.chain button[disabled]{opacity:.45}
+.chain button.open{border-color:var(--gold);background:var(--gold-soft);opacity:1}
+.chain .arrow{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1}
+
+/* map */
+.mapbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;touch-action:manipulation}
+.mapbox svg{display:block;width:100%;height:auto}
+.maplabel{font:700 11px var(--body);fill:#46617E;letter-spacing:.1em;pointer-events:none}
+.regionlabel{font:800 11px var(--body);letter-spacing:.06em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.contlabel{font:700 13px var(--body);fill:#8A909B;letter-spacing:.3em;pointer-events:none}
+.river{fill:none;stroke:#7FA8CB;stroke-width:1.3;pointer-events:none}
+.coast{fill:none;stroke:#8FAAC4;stroke-width:.8;pointer-events:none}
+.mk{cursor:pointer}
+.mk .dot{stroke:#fff;stroke-width:1.8}
+.mk .halo{fill:none;stroke-width:2.5;opacity:0}
+.mk.active .halo{opacity:1;animation:ring 1.2s infinite}
+@keyframes ring{0%{r:6;opacity:1}100%{r:18;opacity:0}}
+.mk.seen .dot{stroke:var(--ink)}
+.mk.fallen .dot{fill:#fff!important;stroke-width:3}
+.mk text{font:700 10px var(--body);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{border:0;border-radius:999px;padding:8px 12px;min-height:44px;font-size:.9rem;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.chip.seen{background:#E6ECF5}
+.chip.active{background:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:4px;font-size:.8rem;font-weight:700;line-height:1.2;color:var(--ink)}
+.steps button.active{border-color:var(--navy);background:var(--navy);color:#fff}
+.steps button.seen:not(.active){border-color:var(--gold)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:6px 0 0}
+.stepcap{font-size:.95rem;margin:6px 0 0;min-height:3em}
+
+/* routes on the map (Великото преселение) */
+.routes path{fill:none;stroke-width:2.6;stroke-linecap:round;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;transition:opacity .3s}
+.routes path.show{opacity:1;stroke-dashoffset:0;animation:draw .9s ease forwards}
+.routes path.huns{stroke:var(--red)}
+.routes path.vest{stroke:var(--navy)}
+.routes path.vand{stroke:var(--gold-ink)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+
+/* timeline sorting */
+.sortl{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;position:relative}
+.sitem{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 4px;min-height:56px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sitem.dragging{z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.18);border-color:var(--gold);transition:none}
+.sitem .handle{flex:none;width:44px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--muted);touch-action:none;cursor:grab;border-radius:10px;background:var(--soft)}
+.sitem .txt{flex:1;font-size:.95rem;line-height:1.3}
+.sitem .yr{display:none;font-weight:800;color:var(--gold-ink);margin-right:4px}
+.sitem .mv{flex:none;display:flex;flex-direction:column;gap:2px}
+.sitem .mv button{border:0;background:var(--soft);border-radius:8px;width:44px;height:24px;font-size:.8rem;color:var(--ink);padding:0}
+.sitem.ok{border-color:var(--ok);background:var(--ok-soft)}
+.sitem.bad{border-color:var(--bad);background:var(--bad-soft)}
+.sitem .mark{flex:none;font-weight:800;width:18px;text-align:center}
+.sorted .sitem .yr{display:inline}
+
+/* quiz/options */
+.stage{background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;padding:12px 14px;min-height:52px;text-align:left;font-size:1rem;color:var(--ink)}
+.opt:active{transform:translateY(2px)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right:before{content:"✓ ";color:var(--ok);font-weight:800}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong:before{content:"✗ ";color:var(--bad);font-weight:800}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;display:none}
+.fb.ok{display:block;background:var(--ok-soft);border:2px solid var(--ok)}
+.fb.bad{display:block;background:var(--bad-soft);border:2px solid var(--bad)}
+.fb b{font-family:var(--body)}
+.fb.ok b{color:#146638}.fb.bad b{color:#9C3312}
+.fb.ok b:before{content:"✓ "}.fb.bad b:before{content:"✗ "}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.qprog{height:14px;background:#DDE1E7;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.qprog i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.qtext{font-family:var(--head);font-weight:700;font-size:1.12rem;color:var(--ink);margin:.3em 0}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0}
+.node{width:84px;height:84px;border-radius:50%;border:0;font-family:var(--head);font-weight:700;font-size:1.6rem;color:#fff;background:var(--red);box-shadow:0 6px 0 #5E0F1D;position:relative}
+.node:nth-child(2){margin-left:90px}.node:nth-child(3){margin-right:90px}
+.node[disabled]{background:#C3C7CF;box-shadow:0 6px 0 #9A9FA9;cursor:default}
+.node.done{background:var(--gold);box-shadow:0 6px 0 #9A7118;color:#2E2000}
+.node span{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;color:var(--muted);font-weight:700;font-family:var(--body)}
+.pathwrap{padding-bottom:26px}
+
+/* source clue */
+.qblock{margin-top:14px}
+.qblock .qtext{font-size:1.02rem}
+
+/* personality cards */
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:10px}
+.pcard{perspective:900px;height:262px;border:0;padding:0;background:none;text-align:left}
+.pcard-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.pcard.flip .pcard-in{transform:rotateY(180deg)}
+.pface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:10px;overflow:hidden;display:flex;flex-direction:column}
+.pfront{background:linear-gradient(160deg,var(--red) 0%,var(--red-2) 100%);color:#fff;border:3px solid var(--gold)}
+.pfront .av{font-size:2.6rem;line-height:1;margin:4px 0 6px;height:74px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.pfront .av img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pfront b{font-family:var(--head);font-size:1rem;line-height:1.2}
+.pfront small{color:#FFE6A8;font-size:.78rem;display:block;margin-top:2px}
+.pfront .sp{margin-top:auto;font-size:.78rem;background:rgba(0,0,0,.2);border-radius:8px;padding:4px 6px;line-height:1.3}
+.pback{overflow-y:auto;background:var(--gold-soft);color:var(--ink);transform:rotateY(180deg);font-size:.76rem;line-height:1.35;border:3px solid var(--gold)}
+.pback b{font-family:var(--head);color:var(--red-2);font-size:.95rem;margin-bottom:4px}
+.pcard.locked .pfront{background:#D5D9E0;color:var(--muted);border-color:#C3C7CF}
+.pcard.locked .pfront .av{filter:grayscale(1) blur(2px);opacity:.5}
+.pcard.locked .pfront small,.pcard.locked .pfront .sp{color:var(--muted);background:rgba(255,255,255,.5)}
+.pcard.new .pfront{animation:pop .5s}
+
+/* gallery */
+.gallery{display:grid;gap:14px}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#E4E6EA;cursor:zoom-in}
+.zoomhint{font-size:.78rem;color:var(--muted)}
+figure .noimg{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;padding:12px;text-align:center;background:var(--soft)}
+figcaption{padding:10px 12px;font-size:.95rem;line-height:1.45}
+figcaption small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+
+/* did you know */
+.dyk{display:grid;gap:10px}
+.dyk div{background:var(--soft);border-radius:12px;padding:12px 12px 12px 48px;position:relative}
+.dyk div:before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:1.4rem}
+
+/* короната пътува (анимация) */
+.crownbox{background:var(--soft);border-radius:14px;padding:16px;position:relative;height:120px;overflow:hidden;margin-top:10px}
+.crownbox .city{position:absolute;top:8px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.crownbox .city.rome{left:8px}
+.crownbox .city.cpl{right:8px;text-align:right}
+.crownbox .track{position:absolute;left:44px;right:44px;top:56px;height:2px;border-top:2px dashed #B7BFCB}
+.crownicon{position:absolute;top:56px;left:44px;transform:translate(-50%,-50%);font-size:2.1rem}
+.crownicon.go{animation:crowntrip 2.8s ease-in-out forwards}
+@keyframes crowntrip{0%{left:44px}100%{left:calc(100% - 44px)}}
+.crowncap{position:absolute;bottom:6px;left:8px;right:8px;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* links */
+.linkcard{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:12px;padding:12px;margin:8px 0;border:1px solid var(--line)}
+.linkcard b{font-family:var(--body);color:var(--red-2);display:block}
+.linkcard small{color:var(--muted)}
+
+/* interview / role */
+.chat{display:grid;gap:8px;margin-top:10px}
+.bubble{border-radius:14px;padding:10px 12px;font-size:.95rem;line-height:1.45;max-width:92%}
+.bubble.q{background:var(--navy);color:#fff;justify-self:end}
+.bubble.a{background:var(--soft);justify-self:start}
+.bubble.v{background:var(--gold-soft);justify-self:start;border:1px solid #EBD39A}
+.bubble small{display:block;font-size:.72rem;opacity:.75;margin-bottom:2px;font-weight:700}
+.qbtns{display:grid;gap:8px;margin-top:10px}
+
+/* vocab */
+.vocab{display:grid;gap:8px}
+.word{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.word .w{font-family:var(--head);font-weight:700;color:var(--red-2);min-width:96px}
+.word .ex{font-size:.92rem;color:var(--muted);line-height:1.4}
+.word button{margin-left:auto;flex:none;border:0;background:#fff;border-radius:10px;width:44px;height:44px;font-size:1.1rem}
+.hola .word .w{color:#B0452E}
+.etym{display:grid;gap:10px;margin-top:10px}
+.ety{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px;text-align:left;color:var(--ink);font-size:.95rem;width:100%}
+.ety .root{font-family:var(--head);font-weight:700;color:var(--red-2);font-size:1.08rem}
+.ety .root small{font-family:var(--body);color:var(--muted);font-weight:400;font-size:.85rem}
+.ety .tree{display:none;margin-top:8px}
+.ety.open{border-color:var(--gold)}
+.ety.open .tree{display:block}
+.branches{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;padding-left:12px;border-left:3px solid var(--gold)}
+.branches span{background:var(--soft);border-radius:8px;padding:3px 8px;font-size:.88rem}
+.ety p{margin:.3em 0 0;font-size:.88rem;color:var(--muted)}
+
+/* reveal / badges */
+.reveal{text-align:center;overflow:hidden}
+.stamp{display:none;margin:12px auto;width:max-content;max-width:100%;border:4px solid var(--red);color:var(--red);font-family:var(--head);font-weight:700;font-size:1.5rem;padding:6px 18px;border-radius:10px;transform:rotate(-6deg);letter-spacing:.06em}
+.stamp.show{display:block;animation:stamp .5s}
+@keyframes stamp{0%{transform:rotate(-6deg) scale(2.2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.badge{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;font-size:.78rem;color:var(--muted);filter:grayscale(1);opacity:.6}
+.badge .ic{font-size:2rem;display:block}
+.badge.on{filter:none;opacity:1;background:var(--gold-soft);color:var(--ink);animation:pop .4s}
+.badge b{display:block;font-size:.85rem}
+
+/* flashcards */
+.flash{perspective:900px;margin:12px 0}
+.flash-in{position:relative;height:180px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+.front{background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;font-size:1.45rem}
+.back{background:var(--gold-soft);color:var(--ink);transform:rotateY(180deg);font-size:1rem;line-height:1.45}
+
+/* summary */
+.sum li{margin-bottom:6px}
+.keydates{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.keydates span{background:var(--gold-soft);border:1px solid #EBD39A;border-radius:10px;padding:4px 8px;font-size:.9rem}
+.keydates b{color:var(--gold-ink)}
+textarea.plain{width:100%;min-height:200px;font:15px/1.5 var(--body);border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink)}
+
+/* glossary sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(29,31,36,.45);z-index:70;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;max-width:760px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.15)}
+.sheet.open{transform:translateY(0)}
+.sheet h3{margin-bottom:6px}
+
+/* audio panel */
+.audiobar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.audiobar.show{display:block}
+.audiobar-in{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.audiobar .t{flex:1;min-width:0;font-size:.85rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.audiobar select{font:inherit;font-size:.9rem;padding:6px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:44px}
+.voicewarn{display:none;margin-top:8px}
+
+details{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{font-weight:700;color:var(--red-2);cursor:pointer;min-height:32px}
+.src li{font-size:.88rem;margin-bottom:4px;word-break:break-word}
+@media (min-width:600px){ .gallery{grid-template-columns:1fr 1fr} }
+@media (max-width:370px){ .steps button{font-size:.72rem} .tm{font-size:.74rem} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ===== добавки за урок 9 ===== */
+.tlabel{font:800 8px var(--body);fill:#2c3440;text-anchor:middle;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none;letter-spacing:.04em}
+.river{fill:none;stroke:#7FA9D1;stroke-width:1.6;stroke-linecap:round;pointer-events:none}
+.rivlabel{font:italic 700 7px var(--body);fill:#46617E;pointer-events:none}
+.lyr2{opacity:0;transition:opacity .8s ease}
+.lyr2.on{opacity:1}
+.steps.six{grid-template-columns:repeat(3,1fr)}
+.tdl{font:800 8.5px var(--body);fill:#1B2A41;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
+#mapSvg.today .tlabel{display:none!important}
+#todayG{opacity:0;transition:opacity .5s;pointer-events:none}
+#todayG.on{opacity:1}
+.todaylist{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}
+.todaylist.on{display:flex}
+.todaylist span{background:#E6ECF5;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:700;color:var(--navy)}
+.todaylist span.part{background:var(--gold-soft);color:var(--gold-ink)}
+.pulse{animation:pop .7s}
+blockquote{margin:0}
+/* две коронации */
+.crowns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.crown{border-radius:14px;padding:12px 10px;text-align:center;color:#fff;font-size:.9rem;line-height:1.3}
+.crown .big{font-size:2.2rem;line-height:1.1}
+.crown b{display:block;font-family:var(--head);font-size:1.02rem;margin:4px 0}
+.crown.bz{background:#5B3A8C}.crown.fr{background:var(--navy)}
+.cgame .sortcard{font-size:1rem;line-height:1.35}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cbtns .btn{min-height:52px}
+.btn.purple{background:#5B3A8C;border-color:#43296A;color:#fff}
+.ccols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ccols .col{border-radius:12px;padding:8px;font-size:.82rem;min-height:40px}
+.ccols .col h4{margin:0 0 4px;font-size:.9rem}
+.ccols .col.w{background:#ECE6F5}.ccols .col.e{background:#E6ECF5}
+.ccols .col div{margin-top:3px}
+/* схема на управлението */
+.org{display:grid;gap:6px;margin-top:10px}
+.orgrow{display:grid;gap:6px}
+.orgrow.c4{grid-template-columns:repeat(2,1fr)}
+.orgrow.c3{grid-template-columns:repeat(3,1fr)}
+.orgrow.c1{grid-template-columns:1fr}
+.orgb{border:2px solid var(--navy);background:#fff;border-radius:12px;min-height:52px;padding:6px 6px;font-weight:700;font-size:.88rem;color:var(--navy);text-align:center;line-height:1.2;position:relative}
+.orgb.top{background:var(--red);border-color:var(--red-2);color:#fff;font-size:1rem}
+.orgb.mis{background:var(--navy);color:#FFE6A8}
+.orgb.seen{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+.orgb.seen:after{content:"✓";position:absolute;top:1px;right:5px;font-size:.7rem}
+.orgb.active{outline:3px solid var(--gold);outline-offset:1px}
+.orgarrow{text-align:center;color:var(--muted);font-size:.78rem;line-height:1.1}
+/* свързване */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mbtn{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;min-height:56px;padding:8px;font-size:.86rem;text-align:left;color:var(--ink);line-height:1.25}
+.mbtn.sel{border-color:var(--navy);background:#E6ECF5}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-soft)}
+.mbtn.ok:before{content:"✓ ";color:var(--ok);font-weight:800}
+.mbtn.no{border-color:var(--bad);background:var(--bad-soft);animation:shk .35s}
+.mbtn.no:before{content:"✗ ";color:var(--bad);font-weight:800}
+@keyframes shk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* слон */
+.elbox{background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;margin-top:10px}
+.elbox svg{display:block;width:100%;height:auto}
+.elcap{min-height:52px;margin-top:8px;font-size:.95rem}
+/* линия от учебника */
+.tbl{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.tbl .yr{font-family:var(--head);font-weight:700;font-size:1.5rem;color:var(--red-2);line-height:1.1}
+.tbl .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle;color:#fff}
+.tag.eu{background:var(--navy)}.tag.bg{background:var(--red)}
+.tbl p{margin:.3em 0 0}
+.tbdots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.tbdots span{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:.7rem;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+.tbdots span.on{background:var(--gold);border-color:var(--gold);color:#2E2000}
+.tbdots span.cur{outline:3px solid var(--navy);outline-offset:1px}
+.fix{border-left:5px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0;padding:10px 12px;margin:12px 0;font-size:.95rem}
+.fix b{color:var(--gold-ink)}
+.scroll{display:grid;gap:8px;margin-top:10px}
+.scroll .opt{font-size:.95rem}
+/* ===== добавки за урок 10 ===== */
+.ccols.three{grid-template-columns:1fr 1fr 1fr}
+.ccols .col.c0{background:#ECE6F5}.ccols .col.c1{background:#E6ECF5}.ccols .col.c2{background:var(--gold-soft)}
+.cbtns.three{grid-template-columns:repeat(3,1fr)}
+.cbtns.three .btn{font-size:.82rem;padding:8px 2px;min-height:56px;line-height:1.2}
+.btn.purple{background:#5B3A8C;border-color:#43296A;color:#fff}
+.btn.green{background:#2E7D4F;box-shadow:0 4px 0 #1C5A35;color:#fff}
+.orgb.lord{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+.orgb.vas{background:#E6ECF5}
+.orgb.dim{opacity:.4}
+.orgrow.c2{grid-template-columns:repeat(2,1fr)}
+.opt.sel{border-color:var(--navy);background:#E6ECF5}
+.opt.sel:before{content:"● ";color:var(--navy)}
+.pyr{display:grid;gap:4px;justify-items:center;margin-top:10px}
+.pyr button{border:0;min-height:58px;font-weight:800;font-size:.92rem;color:#fff;line-height:1.15;position:relative;transition:transform .15s,filter .15s}
+.pyr button:nth-child(1){width:42%;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--red);padding-top:22px;min-height:70px}
+.pyr button:nth-child(2){width:64%;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);background:#6B7280}
+.pyr button:nth-child(3){width:84%;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);background:#2F6FB0}
+.pyr button:nth-child(4){width:100%;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);background:var(--gold);color:#2E2000}
+.pyr button.active{filter:brightness(1.18) saturate(1.2);transform:scale(1.03)}
+.pyr button.seen:after{content:"✓";position:absolute;right:14%;top:8px;font-size:.9rem}
+.cer{background:#EEF0F5;border-color:var(--line)}
+.cl{opacity:0;transition:opacity .5s}.cl.on{opacity:1}
+.cglow{animation:ring 1.2s infinite}
+.manor{background:#D6E6C4;border-color:#B5CC9C}
+.arr{pointer-events:none}
+.arrlab{font:800 8px var(--body);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
+.shieldbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.shieldbox svg{width:150px;height:auto;flex:none}
+.swl{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);padding:0}
+.sw.on{box-shadow:0 0 0 4px var(--navy)}
+.chg{border:2px solid var(--line);background:#fff;border-radius:12px;min-width:48px;min-height:48px;font-size:1.4rem}
+.chg.on{border-color:var(--navy);background:#E6ECF5}
+.mottoin{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}
+.estbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.estbtns .btn{font-size:.82rem;padding:8px 2px;min-height:56px;line-height:1.2}
+.estbtns .btn.on{outline:3px solid var(--gold);outline-offset:2px}
+.argl{display:grid;gap:8px;margin-top:10px}
+/* ===== добавки за урок 19 ===== */
+.scenebox{background:#DCE9F2;border-radius:14px;overflow:hidden;border:1px solid #B7CCE0;touch-action:manipulation}
+.scenebox svg{display:block;width:100%;height:auto}
+.smoke circle{fill:#B9BEC8;opacity:0;transform-box:fill-box;transform-origin:center;animation:smk 3.4s ease-out infinite}
+.smoke circle:nth-child(2){animation-delay:1.1s}.smoke circle:nth-child(3){animation-delay:2.2s}
+@keyframes smk{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.75}100%{transform:translate(10px,-38px) scale(1.8);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(.82) scaleX(1.05)}to{transform:scaleY(1.18) scaleX(.92)}}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg2 button{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:14px;min-height:52px;font-weight:700;font-size:1rem;color:var(--ink);padding:6px}
+.seg2 button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.seg2 button.seen:not(.on):after{content:" ✓";color:var(--ok)}
+.cmpbody{margin-top:10px;display:grid;gap:8px}
+.cmprow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem;line-height:1.4}
+.cmprow b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-ink);margin-bottom:2px}
+.wheelbox{background:var(--soft);border-radius:14px;padding:8px;margin-top:10px}
+.wheelbox svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.wseg{cursor:pointer}
+.wseg path{stroke:#fff;stroke-width:2.5;transition:filter .15s}
+.wseg.seen path{filter:brightness(1.12) saturate(.85)}
+.wseg.active path{stroke:var(--gold);stroke-width:4}
+.wseg text{pointer-events:none;font-family:var(--body);font-weight:800;fill:#fff;text-anchor:middle}
+.wseg .ck{font-size:11px;fill:#FFE6A8}
+.wcenter{cursor:pointer}
+.wcenter circle{fill:var(--gold);stroke:#fff;stroke-width:3}
+.wcenter.active circle{stroke:var(--navy);stroke-width:4}
+.wcenter text{pointer-events:none;font-family:var(--body);font-weight:800;fill:#2E2000;text-anchor:middle}
+.rolepick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.rolepick .btn{font-size:.82rem;padding:8px 4px;min-height:64px;line-height:1.2}
+.rolepick .btn.on{outline:3px solid var(--gold);outline-offset:2px}
+.dayprog{display:flex;gap:6px;margin:10px 0 4px}
+.dayprog i{flex:1;height:8px;border-radius:999px;background:#DDE1E7}
+.dayprog i.on{background:var(--gold)}
+.endcard{background:var(--gold-soft);border:2px solid var(--gold);border-radius:14px;padding:12px;margin-top:10px}
+.scrollbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;margin-top:10px}
+.scrollbox .opt{border-width:1px;border-bottom-width:3px;font-size:.95rem;margin-bottom:6px;min-height:48px}
+.ticks{display:grid;gap:8px;margin-top:10px}
+.house{background:var(--soft);border-radius:14px;padding:12px;margin-top:10px}
+.house li{margin-bottom:4px}
+.typtag{display:inline-block;font-size:.7rem;font-weight:800;background:rgba(0,0,0,.25);color:#fff;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:middle}
+/* ===== добавки за урок 20 ===== */
+.seg2.three{grid-template-columns:repeat(3,1fr)}
+.seg2.three button{font-size:.82rem;line-height:1.2;padding:6px 3px;min-height:56px}
+.minusbox{background:var(--soft);border-radius:14px;padding:12px;margin-top:6px}
+.minusword{font:700 3rem/1.1 var(--head);text-align:center;color:var(--navy);letter-spacing:.08em;margin-bottom:8px}
+.minusans{display:flex;gap:6px;justify-content:center;min-height:56px}
+.minusans span{width:44px;height:52px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 1.6rem var(--head);background:#fff;color:var(--ok)}
+.minusans span.f{border:2px solid var(--ok);background:var(--ok-soft)}
+.minustiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.minustiles button{min-width:50px;min-height:52px;font:700 1.4rem var(--head);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:#fff;color:var(--ink)}
+.minustiles button.used{opacity:.25}
+.minustiles button.no{animation:shk .35s;border-color:var(--bad);background:var(--bad-soft)}
+.glassbox{background:#E8EAF0;border-radius:14px;padding:8px;touch-action:manipulation}
+.glassbox svg{display:block;width:100%;max-width:300px;margin:0 auto;height:auto}
+.gp{cursor:pointer;stroke:#14171C;stroke-width:3;transition:fill .2s}
+.telebox{background:#1B2A41;border-color:#0F1A2B}
+.tnode text{font:700 8px var(--body);fill:#C9D6E8;text-anchor:middle;pointer-events:none}
+.tnode .flameg{opacity:0;transition:opacity .4s}
+.tnode.lit .flameg{opacity:1}
+.tnode.lit text{fill:#FFD35C}
+.tnode circle.base{fill:#3A4B66;stroke:#8FA3C0;stroke-width:1.5}
+.tnode.lit circle.base{fill:#7A3A10;stroke:#FFB547}
+.tnode.next circle.base{stroke:#FFD35C;stroke-width:2.5;animation:ring 1.2s infinite}
+.dosbody{display:grid;gap:8px;margin-top:10px}
+.myd{display:grid;gap:8px}
+.myd .mottoin{font-size:.95rem}
+.ctag{display:inline-block;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 8px;color:#fff;background:var(--navy);margin-bottom:4px}
+
+/* ===== добавки за преговор 02 ===== */
+.clue:last-child:nth-child(odd){grid-column:1/-1}
+.lesrow{margin:8px 0 0;font-size:.86rem;color:var(--muted)}
+.lesrow a,.back a{color:var(--red-2);font-weight:700}
+.back{display:block;margin-top:6px;font-size:.9rem}
+.pts{margin:8px 0;padding-left:20px}
+.pts li{margin-bottom:6px}
+.tfrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.tfrow p{margin:0 0 8px;font-weight:600}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tfb .btn{box-shadow:none}
+.tfb .btn.right{background:var(--ok);color:#fff}
+.tfb .btn.wrong{background:var(--bad);color:#fff}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mbtn{overflow-wrap:anywhere;hyphens:auto;border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;padding:8px 8px;min-height:56px;text-align:left;font-size:.88rem;line-height:1.3;color:var(--ink)}
+.mbtn.sel{border-color:var(--navy);background:#E6ECF5}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-soft)}
+.mbtn.ok:before{content:"✓ ";color:var(--ok);font-weight:800}
+.mbtn.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tflt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tflt .chip{min-height:44px}
+.tflt .chip.on{background:var(--navy);color:#fff}
+.tcen{position:sticky;top:96px;z-index:3;font-family:var(--head);font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border-radius:8px;padding:2px 10px;margin:12px 0 4px;font-size:.95rem}
+.tev{display:block;width:100%;text-align:left;border:0;background:#fff;border-left:6px solid var(--navy);border-radius:10px;padding:8px 10px;margin:6px 0;box-shadow:0 1px 0 var(--line);font-size:.92rem;line-height:1.35;color:var(--ink);min-height:48px}
+.tev.bg{border-left-color:var(--red);background:var(--red-soft)}
+.tev .y{font-family:var(--head);font-weight:700;color:var(--navy);margin-right:6px}
+.tev.bg .y{color:var(--red-2)}
+.tev .bgm{font-size:.75rem;font-weight:800;color:var(--red-2);margin-left:4px}
+.tev .dd{display:none;margin-top:6px;color:var(--muted)}
+.tev.open .dd{display:block}
+.tev.seen{box-shadow:0 1px 0 var(--ok)}
+.tleg{display:flex;gap:14px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.tleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sorttab{display:none}.sorttab.on{display:block}
+.lvbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lvbar button{border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;min-height:48px;font-weight:700;font-size:.85rem;padding:4px;color:var(--ink)}
+.lvbar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lvbar button.seen:not(.on):after{content:" ✓";color:var(--ok)}
+.yrbar{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+.yrbar button{flex:none;min-width:64px;min-height:48px;border:2px solid var(--line);border-bottom-width:4px;background:#fff;border-radius:12px;font-weight:800;font-size:.95rem;padding:4px 8px;color:var(--ink)}
+.yrbar button small{display:block;font-size:.68rem;font-weight:600;color:var(--muted)}
+.yrbar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.yrbar button.on small{color:#C8D2E3}
+.yrbar button.seen:not(.on){border-color:var(--ok)}
+#mapSvg .terr{animation:fadein .6s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.mk.hid{display:none}
+.mapcap{background:var(--gold-soft);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:10px 12px;margin-top:8px;font-size:.95rem}
+.whohint{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.95rem}
+.whohint b{color:var(--navy)}
+.cgroup{margin-top:10px}
+.cgroup summary{font-weight:700;padding:10px 4px;min-height:44px;cursor:pointer}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.mc{border:2px solid var(--gold);background:linear-gradient(160deg,var(--red),var(--red-2));color:#fff;border-radius:12px;padding:8px 6px;text-align:center;min-height:104px;font-size:.78rem;line-height:1.2}
+.mc .av{font-size:1.7rem;display:block;margin-bottom:2px}
+.mc b{display:block;font-family:var(--head);font-size:.84rem}
+.mc small{display:block;color:#FFE6A8;font-size:.7rem;margin-top:2px}
+.mc.locked{background:#D5D9E0;border-color:#C3C7CF;color:var(--muted)}
+.mc.locked .av{filter:grayscale(1);opacity:.55}
+.mc.locked small{color:var(--muted)}
+.mc.new{animation:pop .5s}
+.cbar{font-weight:700;color:var(--red-2);margin:8px 0 0}
+.rank{display:none;margin:16px auto 0;text-align:center;background:linear-gradient(160deg,var(--navy),#2B3F5E);color:#fff;border:3px solid var(--gold);border-radius:18px;padding:16px}
+.rank.show{display:block;animation:pop .6s}
+.rank .big{font-size:3rem}
+.rank h3{color:#FFE6A8;font-size:1.3rem}
+.keydates span.bgd{background:var(--red-soft);border-color:#E7B3BC}
+.keydates span.bgd b{color:var(--red-2)}
+.node:nth-child(4){margin-left:90px}
+.misslist li{margin-bottom:4px}
+.btn.navy{color:#fff}
+#path4{gap:36px}
+#path4 .node span{font-size:.75rem}
+</style>
+
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="xp" id="xpBox"><span class="gem">◆</span><span id="xp">0</span> XP</div>
+    <div class="prog" aria-label="Напредък"><i id="progBar"></i></div>
+    <div class="badgecount">🏅 <span id="bCount">0</span>/10</div>
+  </div>
+  <div class="tm" aria-live="polite" aria-label="Машината на времето">
+    <span class="lbl">🕰</span>
+    <span class="cell"><b id="tmY">2026</b></span>
+    <span class="cell"><b id="tmC">XXI в.</b></span>
+    <span class="cell place"><b id="tmP">Бургас</b></span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<main class="wrap">
+
+<header class="hero">
+  <div class="kicker">История и цивилизации · 6. клас · Раздел II · Преговор</div>
+  <h1>Голямото пътешествие на машината на времето</h1>
+</header>
+
+<section class="board" id="machine" data-tm="2026|XXI в.|Бургас">
+  <h2>🕰 Финалният изпит на детектива</h2>
+  <p>Детективе, събра много улики в Раздел II. Сега е време за <b>голямото пътешествие</b>: машината ще те прекара през шест станции от 476 до 1054 г. На всяка станция преговаряш и играеш. Нищо ново няма, само това, което вече знаеш. А ако се спънеш, ще ти покажа в кой урок да се върнеш.</p>
+  <div class="dials">
+    <div class="dial"><small>Епоха</small><b id="dY">2026</b></div>
+    <div class="dial"><small>Век</small><b id="dC">XXI в.</b></div>
+    <div class="dial wide"><small>Място</small><b id="dP">Бургас, България</b></div>
+  </div>
+  <button class="btn gold" id="jumpBtn">🚀 Тръгвам към 476 г.</button>
+</section>
+
+<section class="case" id="case">
+  <div class="dossier-tag">🔍 СЛУЧАЯТ НА ДЕНЯ</div>
+  <h2>„Трите свята на Средновековна Европа“</h2>
+  <p>През 476 г. Западната Римска империя пада. Само няколко века по-късно, към 1054 г., Европа и околните земи са съвсем различни: Византия на Изток, нови държави на Запад и великият свят на исляма на юг. <b>Как се оформят тези три свята и какво място заема между тях България?</b></p>
+  <p><b>Твоята задача:</b> мини шестте станции, събери 6 улики и накрая разкрий случая.</p>
+  <div class="clues" id="clues">
+    <div class="clue" data-clue="1"><b>УЛИКА 1</b>🔒 Станция 1</div>
+    <div class="clue" data-clue="2"><b>УЛИКА 2</b>🔒 Станция 2</div>
+    <div class="clue" data-clue="3"><b>УЛИКА 3</b>🔒 Станция 3</div>
+    <div class="clue" data-clue="4"><b>УЛИКА 4</b>🔒 Станция 4</div>
+    <div class="clue" data-clue="5"><b>УЛИКА 5</b>🔒 Станция 5</div>
+    <div class="clue" data-clue="6"><b>УЛИКА 6</b>🔒 Станция 6</div>
+  </div>
+</section>
+
+<div class="card" style="padding:12px 16px">
+  <div class="row">
+    <button class="btn ghost small" id="readAll">🔊 Чуй</button>
+    <button class="btn ghost small" id="resetLesson">↺ Започни преговора отначало</button>
+    <span style="flex:1;min-width:160px;font-size:.9rem">Грешиш ли, виждаш <b>↩ в кой урок да се върнеш</b>. Връзката се отваря в нов раздел.</span>
+  </div>
+  <div class="note voicewarn" id="voiceWarn">
+    Телефонът няма български глас за четене. Можеш да го добавиш от настройките: <i>Език → Преобразуване на текст в говор → Услуги на Google → Инсталиране на гласови данни → Български</i> (пътят може да е малко различен).
+  </div>
+</div>
+
+<!-- ===== СТАНЦИЯ 1 ===== -->
+<section class="card station" id="s1" data-tm="476 г.|V в.|развалините на Западна Рим">
+  <div class="dossier-tag">СТАНЦИЯ №1</div>
+  <h2>Великото преселение и франките</h2>
+  <div data-story>
+    <ul class="pts">
+      <li>През IV – VII в. <b>Великото преселение на народите</b> залива Европа. Хуните (375 г.) тласкат германските племена към империята.</li>
+      <li><b>🔑 476 г.:</b> Одоакър сваля последния западноримски император. Започва Средновековието. Най-силно е Франкското кралство на <b>Хлодвиг</b> (481 – 511 г.).</li>
+      <li><b>Карл Мартел</b> спира арабите при Поатие (732 г.). <b>Карл Велики</b> (768 – 814 г.) създава империя с графства и марки, столица Аахен. През <b>🔑 800 г.</b> папата го коронясва за император.</li>
+      <li><b>🔑 843 г.</b> Вердюнският договор разделя империята. От нея се оформят Франция и Германия. Отон I създава Свещената Римска империя (962 г.), а Уилям Завоевателя печели при Хейстингс (1066 г.).</li>
+      <li>На Запад се оформя <b>феодален ред</b>: сеньор, васал, феод, три съсловия, рицари и серви.</li>
+    </ul>
+    <p class="lesrow" data-ll="3,9,10,18"></p>
+  </div>
+  <div class="task"><h3>🎮 Вярно ли е?</h3><p style="margin:0 0 6px;font-size:.92rem">Докосни „Вярно“ или „Грешно“ за всяко твърдение.</p><div id="tf1"></div></div>
+  <button class="btn readbtn" data-done="s1" data-xp="10">✓ Станцията е готова · +10 XP</button>
+</section>
+
+<!-- ===== СТАНЦИЯ 2 ===== -->
+<section class="card station" id="s2" data-tm="537 г.|VI в.|Константинопол, „Св. София“">
+  <div class="dossier-tag">СТАНЦИЯ №2</div>
+  <h2>Византия</h2>
+  <div data-story>
+    <ul class="pts">
+      <li><b>Юстиниан I Велики</b> (527 – 565) иска да върне единството на империята: Велизарий отвоюва земи на Запад. Остават Юстиниановият кодекс (529 г.) и „Св. София“ (537 г.).</li>
+      <li><b>Ираклий</b> (610 – 641) побеждава персите при Ниневия (627 г.). Византия става гръцка държава, а земите ѝ са разделени на <b>теми</b> със стратези.</li>
+      <li>Императорът (<b>василевс</b>) е Божи наместник, а патриархът е духовният глава. Между тях има „свещен съюз“.</li>
+      <li>При Македонската династия империята има силни пълководци. <b>Василий II</b> разгромява Самуил при Ключ (1014 г.) и през <b>🔑 1018 г.</b> България пада под византийска власт. Българите запазват църквата, културата и паметта си.</li>
+    </ul>
+    <p class="lesrow" data-ll="5,6,17"></p>
+  </div>
+  <div class="task"><h3>🎮 Свържи</h3><p style="margin:0 0 6px;font-size:.92rem">Докосни елемент отляво, после подходящия отдясно.</p><div id="mt2"></div><div class="fb" id="mt2fb"></div></div>
+  <button class="btn readbtn" data-done="s2" data-xp="10">✓ Станцията е готова · +10 XP</button>
+</section>
+
+<!-- ===== СТАНЦИЯ 3 ===== -->
+<section class="card station" id="s3" data-tm="622 г.|VII в.|Мека и Медина">
+  <div class="dossier-tag">СТАНЦИЯ №3</div>
+  <h2>Арабите и ислямът</h2>
+  <div data-story>
+    <ul class="pts">
+      <li>Арабите са бедуини и търговци. Общото им светилище е <b>Кааба</b> в Мека. <b>Мохамед</b> (570 – 632) е пророкът на исляма. През <b>🔑 622 г.</b> се преселва в Ясриб (Медина) — това е <b>Хиджра</b>.</li>
+      <li>Мюсюлманите вярват в един Бог — Аллах. Посланията са в <b>Корана</b>, молят се пет пъти в денонощието, а през рамазан постят.</li>
+      <li>След Мохамед идват първите халифи, а после <b>Омаядите</b> (661 г., Дамаск) и <b>Абасидите</b> (750 г., Багдад). Най-бляскаво е времето на <b>Харун ал Рашид</b> (786 – 809 г.).</li>
+      <li>Арабите са спрени при <b>Константинопол</b> (717 – 718 г., с помощта на хан Тервел) и при <b>Поатие</b> (732 г.).</li>
+    </ul>
+    <p class="lesrow" data-ll="7,8"></p>
+  </div>
+  <div class="task"><h3>🎮 Подреди събитията</h3><p style="margin:0 0 6px;font-size:.92rem">Плъзни ☰ или ползвай ▲▼. Най-старото е най-горе.</p>
+    <ol class="sortl" id="srt3"></ol>
+    <div class="row"><button class="btn gold" id="srt3Chk">✓ Провери</button></div>
+    <div class="fb" id="srt3Fb"></div>
+  </div>
+  <button class="btn readbtn" data-done="s3" data-xp="10">✓ Станцията е готова · +10 XP</button>
+</section>
+
+<!-- ===== СТАНЦИЯ 4 ===== -->
+<section class="card station" id="s4" data-tm="681 г.|VII в.|Плиска">
+  <div class="dossier-tag">СТАНЦИЯ №4</div>
+  <h2>Древните българи и Дунавска България</h2>
+  <div data-story>
+    <ul class="pts">
+      <li>Древните българи са <b>номади</b>, вярват в Тангра, а начело е ханът. През <b>🔑 632 г.</b> хан Кубрат създава Старата Велика България. След смъртта му синовете му основават държави на различни места.</li>
+      <li><b>Аспарух</b> побеждава при Онгъл (680 г.). През <b>🔑 681 г.</b> Византия признава Дунавска България и плаща данък. Столица е Плиска, а славяните са съюзници.</li>
+      <li><b>Тервел</b> получава титлата кесар (705 г.) и помага срещу арабите при Константинопол (717 – 718 г.). Мадарският конник пази спомена за него.</li>
+      <li><b>Крум</b> (803 г.) превзема Сердика, разгромява Никифор I във Върбишкия проход (811 г.) и въвежда единни закони. <b>Омуртаг</b> сключва 30-годишен мир (815 г.) и въвежда комитати.</li>
+    </ul>
+    <p class="lesrow" data-ll="4,11,12"></p>
+  </div>
+  <div class="task"><h3>🎮 Кой хан е?</h3><p style="margin:0 0 6px;font-size:.92rem">Към кой владетел се отнася всяко събитие?</p><div id="asg4"></div></div>
+  <button class="btn readbtn" data-done="s4" data-xp="10">✓ Станцията е готова · +10 XP</button>
+</section>
+
+<!-- ===== СТАНЦИЯ 5 ===== -->
+<section class="card station" id="s5" data-tm="893 г.|IX – X в.|Велики Преслав">
+  <div class="dossier-tag">СТАНЦИЯ №5</div>
+  <h2>Християнска България и Златният век</h2>
+  <div data-story>
+    <ul class="pts">
+      <li><b>Кирил и Методий</b> съставят глаголицата (<b>🔑 855 г.</b>). Рим и Константинопол съперничат за покръстването на славяните.</li>
+      <li><b>Борис I</b> (852 – 889): покръстването през <b>🔑 865 г.</b>, Българска църква с архиепископ (870 г.) и приемане на учениците на двамата братя (<b>🔑 886 г.</b>). Така се появяват книжовните школи и кирилицата.</li>
+      <li><b>Симеон Велики</b> (<b>🔑 893 – 927</b>): Преслав е столица, ромеите признават титлата цар, а при Ахелой (917 г.) побеждава с военна хитрост. Това е Златният век.</li>
+      <li><b>Петър I</b> (927 – 969) сключва мир с Византия. България получава царска титла и патриарх. Появяват се богомилите, а св. Иван Рилски показва нов път.</li>
+    </ul>
+    <p class="lesrow" data-ll="13,14,15,16"></p>
+  </div>
+  <div class="task"><h3>🎮 Какво е дело на цар Симеон?</h3><div id="pk5"></div></div>
+  <button class="btn readbtn" data-done="s5" data-xp="10">✓ Станцията е готова · +10 XP</button>
+</section>
+
+<!-- ===== СТАНЦИЯ 6 ===== -->
+<section class="card station" id="s6" data-tm="1054 г.|XI в.|храмът „Св. София“">
+  <div class="dossier-tag">СТАНЦИЯ №6</div>
+  <h2>Култура, всекидневие и Църква</h2>
+  <div data-story>
+    <ul class="pts">
+      <li>Огромната част от хората живеят в <b>селата</b>. Празниците следват календара на Църквата. Ирина (797 – 802) е първата жена василевс.</li>
+      <li>Византия е културният център. <b>Магнаурската школа</b> е най-прочутата. При Карл Велики се създава школа в Аахен и <b>минускул</b>. Шедьоври са „Св. София“, „Сан Витале“, Дворцовият храм в Аахен и Златната църква в Преслав.</li>
+      <li>Църквата има четири функции: религиозна, културна и образователна, стопанска и обществена. Покръстването тръгва от <b>Рим</b> и <b>Константинопол</b>.</li>
+      <li>Иконоборството свършва през <b>🔑 843 г.</b> А през <b>🔑 1054 г.</b> Църквата се разделя на <b>православна</b> и <b>католическа</b>.</li>
+    </ul>
+    <p class="lesrow" data-ll="19,20,21"></p>
+  </div>
+  <div class="task"><h3>🎮 Вярно ли е?</h3><div id="tf6"></div></div>
+  <button class="btn readbtn" data-done="s6" data-xp="10">✓ Станцията е готова · +10 XP</button>
+</section>
+
+<!-- ===== ГОЛЯМАТА ВРЕМЕВА ЛИНИЯ ===== -->
+<section class="card" id="tl" data-tm="476 – 1100|V – XI в.|коридорът на времето">
+  <div class="dossier-tag navy">⏳ ВРЕМЕВА ЛИНИЯ</div>
+  <h2>Голямата времева линия (476 – 1100)</h2>
+  <p>Българските събития са в <b style="color:var(--red-2)">червено</b>, а останалите — в <b style="color:var(--navy)">синьо</b>. Докосни събитие, за да видиш кратко обяснение и в кой урок го има.</p>
+  <div class="tleg"><span><i style="background:var(--red)"></i>България (🇧🇬)</span><span><i style="background:var(--navy)"></i>Другите</span></div>
+  <div class="tflt" id="tflt">
+    <button class="chip on" data-f="all">Всички</button>
+    <button class="chip" data-f="bg">🇧🇬 Само български</button>
+    <button class="chip" data-f="ot">Само другите</button>
+  </div>
+  <p id="tlCount" style="font-weight:700;color:var(--red-2);margin:0 0 4px"></p>
+  <div id="tlist"></div>
+</section>
+
+<section class="card" id="sort" data-tm="476 – 1054|V – XI в.|подреждане на времето">
+  <div class="dossier-tag">🎮 ПОДРЕДИ СЪБИТИЯТА</div>
+  <h2>Четири нива на хронист</h2>
+  <p>Подреди събитията от най-старото към най-новото. Плъзгай с ☰ или ползвай бутоните ▲▼.</p>
+  <div class="lvbar" id="lvbar">
+    <button class="on" data-lv="0">1 · Новобранец</button>
+    <button data-lv="1">2 · Следотърсач</button>
+    <button data-lv="2">3 · Хронист</button>
+    <button data-lv="3">4 · Майстор</button>
+  </div>
+  <div class="sorttab on" id="st0"><ol class="sortl" id="srtA0"></ol><div class="row"><button class="btn gold" id="chkA0">✓ Провери</button></div><div class="fb" id="fbA0"></div></div>
+  <div class="sorttab" id="st1"><ol class="sortl" id="srtA1"></ol><div class="row"><button class="btn gold" id="chkA1">✓ Провери</button></div><div class="fb" id="fbA1"></div></div>
+  <div class="sorttab" id="st2"><ol class="sortl" id="srtA2"></ol><div class="row"><button class="btn gold" id="chkA2">✓ Провери</button></div><div class="fb" id="fbA2"></div></div>
+  <div class="sorttab" id="st3"><ol class="sortl" id="srtA3"></ol><div class="row"><button class="btn gold" id="chkA3">✓ Провери</button></div><div class="fb" id="fbA3"></div></div>
+</section>
+
+<section class="card" id="cent" data-tm="476 – 1054|V – XI в.|кой век е?">
+  <div class="dossier-tag">🔢 КОЙ ВЕК Е?</div>
+  <h2>Година → век</h2>
+  <p>10 бързи въпроса. Избери века с римски цифри. Правило: годините 1 – 100 са I век, 101 – 200 са II век и така нататък.</p>
+  <div id="centArea"></div>
+</section>
+
+<!-- ===== КАРТА ===== -->
+<section class="card" id="map" data-tm="VI – XI в.|Европа и Близкият изток|голямата карта">
+  <div class="dossier-tag navy">🗺 ГОЛЯМАТА КАРТА</div>
+  <h2>Как се променя светът (VI – XI в.)</h2>
+  <p>Докосни година, за да видиш как се променят държавите. Докосни и точките — те показват столици и важни места. Картата е опростена.</p>
+  <div class="yrbar" id="yrbar"></div>
+  <div class="mapbox"><svg id="mapSvg" viewBox="0 0 455 258" role="img" aria-label="Карта на Европа, Византия и халифата: България, Византия, Франкската империя и наследниците ѝ, Арабският халифат от VI до XI век."></svg></div>
+  <div class="legend" id="mapLegend"></div>
+  <div class="mapcap" id="mapCap"></div>
+  <div class="infobox" id="info"><h3>Избери точка</h3><p>Докосни столица или друго място на картата.</p></div>
+  <div class="chips" id="chips"></div>
+  <p id="mapCount" style="font-weight:700;color:var(--red-2);margin:0"></p>
+</section>
+
+<!-- ===== КОЙ СЪМ АЗ ===== -->
+<section class="card" id="who" data-tm="VI – XI в.|Европа и Азия|кой съм аз?">
+  <div class="dossier-tag">🎭 КОЙ СЪМ АЗ?</div>
+  <h2>Три подсказки — една личност</h2>
+  <p>Колкото по-малко подсказки ползваш, толкова повече XP печелиш. (Мохамед е само с текст, без изображение.)</p>
+  <div id="whoArea"></div>
+</section>
+
+<!-- ===== ТРИ СВЯТА ===== -->
+<section class="card" id="three" data-tm="V – XI в.|три свята|Константинопол, Аахен, Багдад">
+  <div class="dossier-tag">⚖️ ТРИ СВЯТА</div>
+  <h2>Византия, Запад или Ислям?</h2>
+  <p>Към кой свят принадлежи всяко понятие?</p>
+  <div id="asg3"></div>
+</section>
+
+<!-- ===== БЪЛГАРИЯ И СЪСЕДИТЕ ===== -->
+<section class="card" id="bgn" data-tm="680 – 986|VII – X в.|България и нейните съседи">
+  <div class="dossier-tag">🤝 БЪЛГАРИЯ И СЪСЕДИТЕ</div>
+  <h2>Кой с кого?</h2>
+  <p>Свържи българския владетел със събитието или със събеседника му. Докосни елемент отляво, после подходящия отдясно.</p>
+  <div id="mt7"></div><div class="fb" id="mt7fb"></div>
+</section>
+
+<!-- ===== КОЛЕКЦИЯ ===== -->
+<section class="card" id="coll" data-tm="V – XI в.|Европа|галерия „Моята колекция“">
+  <div class="dossier-tag">🃏 МОЯТА КОЛЕКЦИЯ</div>
+  <h2>Всички личности от Раздел II</h2>
+  <p>Картите, които си отключил в уроците, са вече светли. Заключена карта се отключва тук: докосни я и познай коя е личността по подсказката. Отключена карта се обръща с докосване (флашкарта).</p>
+  <p class="cbar" id="cbar"></p>
+  <div id="cgroups"></div>
+</section>
+
+<!-- ===== ТЕСТ ===== -->
+<section class="card" id="quiz">
+  <div class="dossier-tag">🎯 ГОЛЕМИЯТ ТЕСТ</div>
+  <h2>Изпитът на майстор-детектива</h2>
+  <p>4 нива по 8 въпроса. Всяко ниво отключва следващото. Грешните въпроси се връщат в края на нивото, а при грешка ти показвам в кой урок да се върнеш.</p>
+  <div class="pathwrap"><div class="path" id="path4">
+    <button class="node" data-lvl="0">1<span>Следотърсач</span></button>
+    <button class="node" data-lvl="1" disabled>2<span>Ловец на улики</span></button>
+    <button class="node" data-lvl="2" disabled>3<span>Хронист</span></button>
+    <button class="node" data-lvl="3" disabled>4<span>Майстор</span></button>
+  </div></div>
+  <div id="qArea"></div>
+</section>
+
+<!-- ===== РАЗКРИВАНЕ ===== -->
+<section class="card reveal" id="reveal" data-tm="1054 г.|XI в.|храмът „Св. София“">
+  <div class="dossier-tag">🔓 РАЗКРИВАНЕ</div>
+  <h2>„Трите свята на Средновековна Европа“</h2>
+  <p id="revealLock">Събери 6-те улики, за да отключиш разкриването.</p>
+  <div id="revealBody" style="display:none;text-align:left">
+    <p>Погледни уликите. Как най-точно се разрешава случаят?</p>
+    <div class="opts" id="suspects"></div>
+    <div class="fb" id="revealFb"></div>
+  </div>
+  <div class="stamp" id="stamp">СЛУЧАЯТ Е РАЗКРИТ!</div>
+  <div class="rank" id="rank"><div class="big">🎖</div><p style="margin:0;color:#C8D2E3">Присъжда ти се званието</p><h3>Майстор-детектив на Раздел II</h3><p style="margin:0;color:#fff">Случаят е разкрит и целият изпит е минат. Браво!</p></div>
+  <h3 style="margin-top:14px">Твоите значки</h3>
+  <div class="badges" id="badges"></div>
+  <p id="finalXp" style="margin-top:12px;font-weight:700;color:var(--red-2)"></p>
+</section>
+
+<!-- ===== ЗАПОМНИ ===== -->
+<section class="card" id="sum" data-tm="2026|XXI в.|обратно в Бургас">
+  <div class="dossier-tag">📌 ЗАПОМНИ</div>
+  <h2>Най-важното от Раздел II</h2>
+  <div class="keydates">
+    <span><b>🔑 476 г.</b> · край на Западната Римска империя</span>
+    <span><b>🔑 527 – 565</b> · Юстиниан I Велики</span>
+    <span><b>🔑 622 г.</b> · Хиджра, начало на мюсюлманското летоброене</span>
+    <span class="bgd"><b>🔑 681 г.</b> · създаване на Дунавска България</span>
+    <span class="bgd"><b>🔑 717 – 718</b> · арабите са разбити край Константинопол с помощта на хан Тервел</span>
+    <span><b>🔑 800 г.</b> · Карл Велики е коронясан за император</span>
+    <span><b>🔑 843 г.</b> · Вердюнски договор; възстановено е почитането на иконите</span>
+    <span class="bgd"><b>🔑 855 г.</b> · св. св. Кирил и Методий създават славянската писменост</span>
+    <span class="bgd"><b>🔑 865 г.</b> · покръстване на българите</span>
+    <span class="bgd"><b>🔑 893 – 927</b> · цар Симеон Велики, „Златният век“</span>
+    <span class="bgd"><b>🔑 1018 г.</b> · България пада под византийска власт</span>
+    <span><b>🔑 1054 г.</b> · Християнската църква се разделя на православна и католическа</span>
+  </div>
+  <ol class="sum" id="sumList">
+    <li>Падането на Западната Римска империя (476 г.) и Великото преселение на народите водят до нови държави. Най-силна е Франкската, която при Карл Велики става империя (800 г.), а през 843 г. се разделя.</li>
+    <li>На Запад се оформя феодален ред: сеньорът дава феод на васала, обществото е на три съсловия, а рицарят е символ на аристокрацията.</li>
+    <li>Византия е наследница на Рим на Изток: императорът е Божи наместник, Юстиниан създава кодекс и „Св. София“, а при Ираклий империята става гръцка и се дели на теми.</li>
+    <li>Ислямът възниква при Мохамед (Хиджра, 622 г.). Халифатът при Омаядите (Дамаск) и Абасидите (Багдад) стига до Испания, но е спрян при Константинопол и Поатие.</li>
+    <li>Дунавска България се създава през 681 г. при Аспарух. Тервел, Крум и Омуртаг я утвърждават като сила наред с Византия и Франкската империя.</li>
+    <li>Борис I покръства българите (865 г.), създава се самостоятелна Църква, а учениците на Кирил и Методий дават кирилицата и книжовните школи.</li>
+    <li>При цар Симеон България преживява „Златния век“ (Преслав, Ахелой 917 г.), а при цар Петър I получава патриарх и признание на царската титла.</li>
+    <li>Византия под Василий II покорява България (1018 г.), но българите запазват църквата, културата и паметта си.</li>
+    <li>Византия е културният център на Средновековието (Магнаурската школа), а при Карл Велики се събужда знанието на Запад (Аахен, минускул).</li>
+    <li>Църквата е най-важната институция. След спора за иконите (до 843 г.) тя се разделя през 1054 г. на православна и католическа.</li>
+  </ol>
+  <details>
+    <summary>📄 Текст за копиране (Google Docs / печат)</summary>
+    <textarea class="plain" id="plain" readonly></textarea>
+    <button class="btn small" id="copyBtn" style="margin-top:8px">📋 Копирай текста</button>
+  </details>
+</section>
+
+<!-- ===== ЗА РОДИТЕЛЯ ===== -->
+<section class="card" id="parent">
+  <details>
+    <summary>👤 За родителя: какво е в преговора и къде е затруднението</summary>
+    <p style="font-size:.92rem"><b>Обхват:</b> уроци 03 – 21 от Раздел II. Преговорът не въвежда нов материал, а всичките му въпроси са взети или преработени от тестовете и резюметата на уроците. Рамката е „Голямото пътешествие“ с шест станции, времева линия 476 – 1100 г., „Подреди събитията“ (4 нива), „Кой век е?“, карта по години, „Кой съм аз?“, разпределяне „Византия / Запад / Ислям“, „България и съседите“, колекция с 90 личности и тест 4×8.</p>
+    <p style="font-size:.92rem"><b>Къде се затруднява ученикът?</b> По-долу са уроците, към които са отнесени грешните отговори в този браузър (най-много грешки най-отгоре). Данните се пазят само на това устройство.</p>
+    <ol class="misslist" id="missList"><li>Още няма грешки.</li></ol>
+    <p style="font-size:.88rem;color:var(--muted)">Картата е схематична: границите са опростени и показват само основното разпределение във времето. Задачите от страниците „Обобщение“ на учебника не са включени (снимки не са прикачени).</p>
+  </details>
+</section>
+
+<p style="text-align:center;margin:10px 0 0"><a href="index.html">← Към всички уроци</a></p>
+
+</main>
+
+<div class="audiobar" id="audiobar">
+  <div class="audiobar-in">
+    <button class="btn small" id="aPause" aria-label="Пауза">⏸</button>
+    <button class="btn ghost small" id="aStop" aria-label="Спри">⏹</button>
+    <span class="t" id="aText">Чета…</span>
+    <select id="aRate" aria-label="Скорост"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option></select>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"><h3 id="sheetT"></h3><div id="sheetD" style="margin:0 0 12px"></div><button class="btn ghost small" id="sheetClose">Затвори</button></div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ================= ЗАПАЗЕН НАПРЕДЪК (localStorage) ================= */
+var SAVE_KEY='ist6-pregovor-02-v1';
+var SAVED=null;
+try{var _raw=localStorage.getItem(SAVE_KEY);if(_raw)SAVED=JSON.parse(_raw)}catch(e){SAVED=null}
+var X=(SAVED&&SAVED.ex)||{};
+var booted=false;
+function saveNow(){
+  if(!booted)return;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({S:S,ex:X}))}catch(e){}
+}
+function resetLesson(){
+  var ok=false;
+  try{ok=window.confirm('Целият преговор ще започне отначало: XP, значките, решените игри и колекцията. Продължаваме ли?')}catch(e){ok=true}
+  if(!ok)return;
+  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+  location.reload();
+}
+
+var LES={"3": ["istoriya-6-urok-03-velikoto-preselenie-na-narodite.html", "Великото преселение на народите"], "4": ["istoriya-6-urok-04-drevnite-balgari-i-slavyani.html", "Древните българи и славяни"], "5": ["istoriya-6-urok-05-mogushtestvoto-na-vizantiyskata-imperiya.html", "Могъществото на Византийската империя"], "6": ["istoriya-6-urok-06-vladetel-i-obshtestvo-vav-vizantiya.html", "Владетел и общество във Византия"], "7": ["istoriya-6-urok-07-vaznikvane-i-razprostranenie-na-islyama.html", "Възникване и разпространение на исляма"], "8": ["istoriya-6-urok-08-arabskiyat-halifat.html", "Арабският халифат (VII – XI в.)"], "9": ["istoriya-6-urok-09-imperiyata-na-karl-veliki.html", "Империята на Карл Велики (768 – 814)"], "10": ["istoriya-6-urok-10-obshtestvoto-v-srednovekovniya-zapad.html", "Обществото в средновековния Запад (VI – X в.)"], "11": ["istoriya-6-urok-11-dunavska-balgariya.html", "Дунавска България"], "12": ["istoriya-6-urok-12-balgariya-prez-purvata-polovina-na-ix-v.html", "България през първата половина на IX в."], "13": ["istoriya-6-urok-13-slavyanskiyat-svyat-kiril-i-metodiy.html", "Славянският свят и делото на Кирил и Методий"], "14": ["istoriya-6-urok-14-vazhodat-na-hristiyanska-balgariya.html", "Възходът на християнска България"], "15": ["istoriya-6-urok-15-zlaten-vek.html", "„Златният век“ на старобългарската култура"], "16": ["istoriya-6-urok-16-tsar-petar.html", "България при цар Петър I (927 – 969)"], "17": ["istoriya-6-urok-17-bulgaria-vizantiya.html", "България и Византия (края на X – XII в.)"], "18": ["istoriya-6-urok-18-zapadnoevropeyski-darzhavi.html", "Изграждане на западноевропейските държави (IX – XI в.)"], "19": ["istoriya-6-urok-19-vsekidneven-zhivot.html", "Всекидневният живот в Европа (V – XI в.)"], "20": ["istoriya-6-urok-20-kultura-evropa.html", "Култура на християнска Европа (V – XI в.)"], "21": ["istoriya-6-urok-21-hristiyanskata-tsarkva.html", "Християнската църква (VII – XI в.)"]};
+var CARDS=[{"l": 3, "id": "atila", "n": "Атила", "y": "управлява 434 – 453", "av": "🏹", "sp": "„Бич Божи“", "b": "Вожд на хуните, създал огромен племенен съюз. Прекръстват го „Бич Божи“, защото християните го възприемат като Божие наказание. 💡 Умира скоро след поражението си при Каталунските полета (451 г.), а съюзът му бързо се разпада."}, {"l": 3, "id": "geiserih", "n": "Гейзерих", "y": "управлява 428 – 477", "av": "⚓", "sp": "Крал на вандалите", "b": "Крал на вандалите. Отвежда народа си от Испания в Северна Африка и създава там кралство със столица Картаген. Ограбва Рим през 455 г. 💡 Неговото име (и делата му) остават свързани с думата „вандализъм“."}, {"l": 3, "id": "hlodvig", "n": "Хлодвиг", "y": "управлява 481 – 511", "av": "⚔️", "sp": "Обединител на франките", "b": "Крал на франките. Обединява франкските племена, записва Салическия законник и приема християнство — основава най-силното варварско кралство на Запад. 💡 Смята се за родоначалник на кралство Франция."}, {"l": 3, "id": "odoakar", "n": "Одоакър", "y": "управлява 476 – 493", "av": "👑", "sp": "Краят на една империя", "b": "Варварски военачалник на служба в римската армия. През 476 г. сваля последния западноримски император и управлява Италия като неин крал. 💡 С неговото управление учените бележат края на Западната Римска империя."}, {"l": 3, "id": "aetsiy", "n": "Аеций", "y": "ок. 391 – 454", "av": "🛡️", "sp": "Победителят над Атила", "b": "Последният велик римски пълководец. През 451 г. побеждава Атила при Каталунските полета — в съюз с вестготите. 💡 Наричан е „последният римлянин“."}, {"l": 3, "id": "romul", "n": "Ромул Августул", "y": "р. ок. 460 – 465", "av": "🧒", "sp": "Последният император", "b": "Последен император на Западната Римска империя — качен на трона като момче, свален от Одоакър през 476 г. Името му е ирония на съдбата: Ромул (основателят на Рим) и Август (първият император). 💡 След свалянето му получава имение и пенсия — не е убит."}, {"l": 4, "id": "kubrat", "n": "Кубрат", "y": "ок. 605 – ок. 665", "av": "👑", "sp": "Създател на Велика България", "b": "Хан от рода Дуло. През 632 г. създава Старата Велика България, на север от Черно и Азовско море, и поддържа мир с Византия. 💡 Печатът с неговото име е сред находките от съкровището при Малая Перещепина."}, {"l": 4, "id": "kotrag", "n": "Котраг", "y": "VII в.", "av": "🌊", "sp": "Посока Волга", "b": "Син на Кубрат. След смъртта на баща си повежда част от народа по река Волга. 💡 Там по-късно възниква Волжка България, която просъществува до XIII в."}, {"l": 4, "id": "alcek", "n": "Алцек", "y": "VII в.", "av": "⛰️", "sp": "Към Южна Италия", "b": "Син на Кубрат. Водените от него българи се заселват в Южна Италия. 💡 Така българи се озовават на хиляди километри от степите на Азов."}, {"l": 4, "id": "kuber", "n": "Кубер", "y": "VII в.", "av": "🏞️", "sp": "Югозападните Балкани", "b": "Син на Кубрат. Предвожданите от него българи заемат югозападната част на Балканския полуостров. 💡 Още едно място, където българската държавност оцелява по различен път."}, {"l": 4, "id": "asparuh", "n": "Аспарух", "y": "VII в.", "av": "⭐", "sp": "Началото на днешна България", "b": "Син на Кубрат. Неговите българи заемат североизточната част на Балканите — там се слага началото на днешна България. 💡 Това е най-важният от петте пътя за нашата история."}, {"l": 5, "id": "justinian", "n": "Юстиниан I Велики", "y": "ок. 482 – 565", "av": "👑", "sp": "Мечтател за единна империя", "b": "Император на Византия (527 – 565). Роден в селско семейство, образован, чичо му Юстин го довежда в Константинопол. Иска да върне единството на Римската империя чрез отвоюване на Запада. 💡 Не е войник по призвание, но оставя Юстиниановия кодекс и „Св. София“."}, {"l": 5, "id": "theodora", "n": "Теодора", "y": "ок. 500 – 548", "av": "👸", "sp": "Решителност в най-тежкия час", "b": "Съпруга на Юстиниан, бедна танцьорка, която става императрица. При бунта в Константинопол му вдъхва сили да запази властта си. Приема посланици, пише на владетели, прокарва закони и строи храмове. 💡 След смъртта ѝ Юстиниан до края на управлението си не издава нов закон."}, {"l": 5, "id": "belisarius", "n": "Велизарий", "y": "ок. 505 – 565", "av": "🛡️", "sp": "Пълководец на Юстиниан", "b": "Един от най-великите византийски пълководци — опитен стратег и смел военачалник. Ръководи походите срещу варварските кралства. Според учебника през 540 г. отвоюват Рим. 💡 Началото на походите: 533 г., Картаген."}, {"l": 5, "id": "heraclius", "n": "Ираклий", "y": "610 – 641 (владее)", "av": "⚔️", "sp": "Победител в „свещената война“", "b": "Император, при когото Византия е на ръба: персите вземат Сирия, Палестина, Египет и Йерусалим. С подкрепата на патриарха започва „свещена война“, побеждава при Ниневия (627 г.) и връща Светия кръст. Преобразява държавата. 💡 При него започва гръцкият период на Византия."}, {"l": 5, "id": "khosrow", "n": "Хосрой II", "y": "590 – 628 (владее)", "av": "🦁", "sp": "„Цар на царете“ на Персия", "b": "Цар на Персия от династията на Сасанидите. При него персите превземат Йерусалим (614 г.) и вземат Светия кръст. Според Ал-Динавари го е заключил, за да подчини християните. 💡 След поражението при Ниневия е свален от власт, а през 628 г. е убит."}, {"l": 6, "id": "constantine7", "n": "Константин VII Багренородни", "y": "905 – 959", "av": "🟣", "sp": "Император, роден в пурпура", "b": "Византийски император (913 – 959). Роден е в „багреницата“, украсената в пурпур стая в двореца, затова го наричат Багренородни. Властта му дълго е споделена със съуправители. Известен е със съчинения за дворцовия церемониал и за управлението на империята. 💡 На резба от слонова кост Христос го коронясва."}, {"l": 6, "id": "liutprand", "n": "Лиутпранд Кремонски", "y": "ок. 920 – ок. 972", "av": "✉️", "sp": "Пратеникът с очите на чужденец", "b": "Италианец от ломбардски род, по-късно епископ на Кремона. През 949 г. идва в Константинопол като пратеник при Константин VII и описва приема в тронната зала. През 968 г. се връща като пратеник на Ото I. 💡 Втората му мисия, за византийска принцеса, не успява."}, {"l": 6, "id": "patriarch", "n": "Константинополският патриарх", "y": "духовният глава на Църквата", "av": "⛪", "sp": "Коронясва императора", "b": "Духовният глава на Християнската църква във Византия. Решаващата дума при избора му има императорът. Патриархът коронясва и благославя владетеля в името на Христос и ръководи духовния живот на поданиците. 💡 Това е роля, а не конкретен човек: патриарси е имало много."}, {"l": 6, "id": "maximian", "n": "Епископ Максимиан", "y": "епископ на Равена, 546 – 556", "av": "✝️", "sp": "Единственият с име в мозайката", "b": "Епископ на Равена по времето, когато са довършвани мозайките в „Сан Витале“. В мозайката с Юстиниан над него е изписано името му — MAXIMIANVS. Стои до императора като представител на духовенството. 💡 Само той е сигурно назован на цялата картина. За другите фигури историците само предполагат кои са."}, {"l": 7, "id": "muhammad", "n": "Мохамед", "y": "570 – 632", "av": "🕋", "sp": "Пророкът на исляма", "b": "Създател и пророк на исляма. Според Корана е от най-известния род в Мека, но от малък остава сирак. Не се научава да чете и да пише, става керванджия. Мюсюлманите вярват, че в пещера чува гласа на ангел Гавраил, който му говори от името на Аллах. През 622 г. се преселва в Ясриб, наречен после Медина."}, {"l": 7, "id": "tervel", "n": "Хан Тервел", "y": "началото на VIII в.", "av": "🛡️", "sp": "Съюзникът на Византия", "b": "Български владетел в началото на VIII в. По учебника през 718 г. с помощта на Тервел арабите са разбити край Константинопол. Византийският летописец Теофан разказва, че българите нападат арабската войска и избиват голяма част от нея. 💡 Историците спорят за точните подробности, но участието на българите е сигурно."}, {"l": 8, "id": "muawiya", "n": "Моавия", "y": "халиф 661 – 680", "av": "🏛️", "sp": "Първият омаядски халиф", "b": "Управител на Сирия около две десетилетия при халифите Умар и Осман. През 661 г. се обявява за халиф, слага край на междуособиците и основава династията на Омаядите. Столица става Дамаск. 💡 В учебника пише „управител на Египет“, но по източниците е управител на Сирия."}, {"l": 8, "id": "harun", "n": "Харун ал Рашид", "y": "халиф 786 – 809", "av": "🌙", "sp": "Най-бляскавото време на халифата", "b": "Абасидски халиф. По учебника халифатът преживява най-бляскавото си време при неговото управление. Столицата му е Багдад. 💡 Той е герой на много истории от „Хиляда и една нощ“ — приказки, събрани по-късно и измислени."}, {"l": 9, "id": "martel", "n": "Карл Мартел", "y": "майордом 714 – 741", "av": "🔨", "sp": "Победителят при Поатие", "b": "Майордом на франките. През 732 г. разбива арабите при Поатие и спира мюсюлманското нашествие в Западна Европа. Създава тежковъоръжената конница — рицарите, които получават земи заедно с жителите на селата. 💡 Бащата на Пипин Къси и дядо на Карл Велики."}, {"l": 9, "id": "pepin", "n": "Пипин III Къси", "y": "741 – 768", "av": "⛪", "sp": "Основателят на Папската държава", "b": "Син на Карл Мартел. Според учебника папата го коронясва за крал през 751 г. Подарява на папата земи около Рим и Равена — така възниква Папската държава. 💡 Историците допълват, че папата го помазва през 754 г."}, {"l": 9, "id": "karl", "n": "Карл Велики", "y": "крал 768, император 800 – 814", "av": "👑", "sp": "Императорът на франките", "b": "Крал на франките от 768 г. Воюва почти всяка година: лангобарди, сакси, авари, Барселона. През 800 г. римският папа го коронясва за император на римляните. Столица му е Аахен. 💡 Учебникът пише „император 768 – 814“, но титлата има чак от 800 г."}, {"l": 9, "id": "einhard", "n": "Айнхард", "y": "ок. 770 – 840", "av": "📜", "sp": "Биографът на Карл", "b": "Живее в двора на Карл. Пише „Животът на Карл Велики“ (IX в.) — главният източник за външността и навиците му. Като придворен е склонен да го хвали. 💡 Пише, че ръстът на Карл бил седем пъти дължината на неговото ходило."}, {"l": 9, "id": "krum", "n": "Хан Крум", "y": "хан 803 – 814", "av": "🛡️", "sp": "Съседът на франките", "b": "Български хан (803 – 814). През 805 г. разгромява останалата част от аварите. Така България и държавата на Карл стават съседи. 💡 През 811 г. разбива византийския император Никифор I във Върбишкия проход."}, {"l": 10, "id": "senyor", "n": "Сеньорът", "y": "земевладелец", "av": "🏰", "sp": "Господарят на земята", "b": "Благородник с много земя. Нуждае се от опитни воини, затова дава част от земята на васали — феод. Покровителства васала си и поема грижата за семейството му, ако той загине. 💡 Думата идва от латинското senior — „по-старият“."}, {"l": 10, "id": "knight", "n": "Средновековният рицар", "y": "тип · по „Лицата на историята“", "av": "🛡", "sp": "Христов воин и покровител на слабите", "b": "Синовете на благородниците учат при сеньор да воюват, да яздят, да ловуват и да се отнасят добре с дамите. Слуга → оръженосец → рицар при пълнолетие. Тренира на турнири, има герб с девиз. 💡 Рицарите без феод търсят приключения или сеньор, пред когото да положат клетва."}, {"l": 10, "id": "serf", "n": "Серв", "y": "тип · зависим селянин", "av": "🌾", "sp": "Изхранва всички, но не може да си тръгне", "b": "Селянин в лична зависимост от феодал или духовник. Няма право да напуска земята, на която е роден. Работи от сутрин до вечер, за да изпълни задълженията си към господаря. 💡 Свободните селяни, които имат своя земя, могат да я напуснат или продадат."}, {"l": 10, "id": "galbert", "n": "Галберт от Брюж", "y": "XII в. · хронист", "av": "📜", "sp": "Очевидецът от Брюж", "b": "Духовник и служител в канцеларията на фландърските графове в Брюж. Описва ден след ден убийството на граф Карл Добрия (2 март 1127 г.) и последвалите събития. Разказът му за клетвата пред граф Гийом се цитира като образец за феодален обичай. 💡 Пише със своя гледна точка, затова изворът се чете внимателно."}, {"l": 10, "id": "clito", "n": "Граф Гийом (Уилям Клитон)", "y": "граф на Фландрия 1127 – 1128", "av": "👑", "sp": "Графът, пред когото се кълнат", "b": "Гийом е френската форма на името Уилям. Внук на Уилям Завоевателя. След убийството на граф Карл Добрия през 1127 г. френският крал Луи VI го поставя за граф на Фландрия. Управлява около година и умира през юли 1128 г. 💡 Според учебника васалите му се заклеват във вярност именно на него."}, {"l": 11, "id": "constantine", "n": "Константин IV", "y": "668 – 685", "av": "⚓", "sp": "Император „Погонат“ (Брадатия)", "b": "Византийски император. Организира голям поход по суша и море срещу българите, но е разбит при Онгъл. През 681 г. признава новата държава и се задължава да плаща данък."}, {"l": 11, "id": "tervel", "n": "Тервел", "y": "701 – 721", "av": "🛡️", "sp": "Ловкият дипломат", "b": "Хан, син на Аспарух. Помага на Юстиниан II (705 г.), получава титлата кесар и Загоре. През 717 – 718 г. разбива арабите при Константинопол. 💡 Смята се, че него изобразява Мадарският конник."}, {"l": 11, "id": "justinian", "n": "Юстиниан II", "y": "685 – 695 и 705 – 711", "av": "👃", "sp": "Императорът с отрязания нос", "b": "Византийски император, свален през 695 г. През 705 г. си връща трона с помощта на хан Тервел и му дава титлата кесар и областта Загоре. 💡 Известен е като „Ринотмет“ — „с отрязан нос“."}, {"l": 12, "id": "nikifor", "n": "Никифор I", "y": "император 802 – 811", "av": "👑", "sp": "Императорът, който искал да покори България", "b": "Византийски император, наричан Геник. Решава да покори България окончателно, през 811 г. превзема Плиска, но загива при засадата във Върбишкия проход — нечуван разгром за ромеите."}, {"l": 12, "id": "omurtag", "n": "Хан Омуртаг", "y": "хан 814 – 831", "av": "🏛️", "sp": "Строителят и реформаторът", "b": "Син на Крум. Сключва 30-годишен мир с Византия (815 г.), воюва с франките, за да запази славяните в държавата, въвежда комитати и комити и изгражда отново Плиска. 💡 Негов е златният медальон от с. 47."}, {"l": 12, "id": "malamir", "n": "Хан Маламир", "y": "хан 831 – 836", "av": "🗡️", "sp": "Ханът, който стига до Пловдив", "b": "Наследник на Омуртаг. Заедно с Пресиян превзема Филипопол (днешен Пловдив, 836 г.) и други селища в Тракия, в Родопската област и в Македония."}, {"l": 12, "id": "presian", "n": "Хан Пресиян", "y": "хан 836 – 852", "av": "🌄", "sp": "Присъединителят на Македония", "b": "По учебника — внук на Крум. През неговото управление (837 – 839 г.) към България са присъединени славянски земи в Македония и Родопската област."}, {"l": 13, "id": "kiril", "n": "Св. Кирил (Константин Философ)", "y": "ок. 827 – 869", "av": "📚", "sp": "Философът с азбуката", "b": "Роден в Солун. На 13 г. постъпва в Магнаурската школа в Константинопол, затова го наричат Философ. Заедно с брат си съставя славянската азбука. Монашеското му име е Кирил. Умира в Рим."}, {"l": 13, "id": "metodiy", "n": "Св. Методий", "y": "ок. 815 – 885", "av": "⛪", "sp": "Продължителят на делото", "b": "По-големият брат. Управител на област, после монах. След смъртта на Кирил продължава мисията във Великоморавия. След неговата смърт немското духовенство възстановява влиянието си и учениците са прогонени."}, {"l": 13, "id": "rostislav", "n": "Княз Ростислав", "y": "846 – 870", "av": "🏰", "sp": "Князът, който повика учителите", "b": "Княз на Великоморавия. За да спре немското духовенство, което проповядва на латински, през 862 г. се обръща към Византия и иска духовници на славянски език."}, {"l": 13, "id": "meshko", "n": "Княз Мешко I", "y": "960 – 992", "av": "🛡️", "sp": "Покръстителят на Полша", "b": "Княз на поляците. През 966 г. приема християнството. През 1000 г. Полша получава архиепископия, независима от немското духовенство, а синът му Болеслав I Храбри получава титлата крал."}, {"l": 13, "id": "oleg", "n": "Княз Олег", "y": "879 – 912", "av": "⚓", "sp": "Създателят на Киевска Рус", "b": "Княз на Новгород. През 882 г. завладява Киев и създава нова славянска държава — Киевска Рус, която бързо увеличава територията си."}, {"l": 13, "id": "vladimir", "n": "Княз Владимир", "y": "980 – 1015", "av": "✝️", "sp": "Покръстителят на русите", "b": "Княз на Киевска Рус. През 988 г. приема християнството от Константинопол."}, {"l": 14, "id": "boris", "n": "Княз Борис I Михаил", "y": "852 – 889 (ум. 907)", "av": "⛪", "sp": "Покръстителят", "b": "Хан от Крумовата династия. През 865 г. приема християнството от Константинопол заедно със семейството си, вместо хан се нарича княз, взема името Михаил. Потушава бунт, извоюва самостоятелна Българска църква и приема учениците на Кирил и Методий. После става монах и умира през 907 г. Църквата го провъзгласява за светец."}, {"l": 14, "id": "fotiy", "n": "Патриарх Фотий", "y": "IX в.", "av": "📿", "sp": "Патриархът, който не отстъпва", "b": "Константинополски патриарх. Не желае да допусне духовна самостоятелност на българите. Затова през 866 г. Борис се обръща към папата."}, {"l": 14, "id": "nikolay", "n": "Папа Николай I", "y": "858 – 867", "av": "✉️", "sp": "Папата, до когото пише Борис", "b": "През 866 г. княз Борис се обръща към него. Римски духовници пристигат в България и започват наново да покръстват народа — на латински. Това смущава Константинопол."}, {"l": 14, "id": "kliment", "n": "Св. Климент Охридски", "y": "IX – X в.", "av": "📖", "sp": "Първият епископ на български език", "b": "По житията — най-младият ученик на светите братя. Следва ги във Великоморавия и Рим, после идва в България. Охридската школа обучава (по житието) 3500 ученици за седем години. Провъзгласен за „пръв епископ на български език“. Погребан в Охрид."}, {"l": 14, "id": "naum", "n": "Св. Наум Преславски", "y": "IX – X в.", "av": "🖋", "sp": "Учителят на Симеон", "b": "Българин с благороден произход. В Плиска ръководи книжовна школа, където твори и младият Симеон. След Климент поема учителската му дейност в Охридската област. Погребан в Охрид, в манастира, който е създал."}, {"l": 14, "id": "rasate", "n": "Владимир-Расате", "y": "наследник на Борис", "av": "🛡️", "sp": "Опитът за връщане към езичеството", "b": "Първородният син на Борис. По негово време е направен опит България да се върне към езичеството. Борис за пореден път защитава делото си и го сваля от престола."}, {"l": 14, "id": "simeon", "n": "Цар Симеон Велики", "y": "893 – 927", "av": "👑", "sp": "Царят на три морета", "b": "Борисов син, учил в Магнаурската школа. Образован владетел, дипломат и пълководец. Столица е Преслав. През 913 г. стига до Константинопол, на 20 август 917 г. разбива ромеите при Ахелой. Времето му е „Златен век“."}, {"l": 15, "id": "ioan", "n": "Йоан Екзарх", "y": "края на IX – X в.", "av": "📜", "sp": "Авторът на „Шестоднев“", "b": "Книжовник от кръга на Симеон. В „Шестоднев“ преразказва библейския разказ за сътворението на света и описва самия цар Симеон и неговия дворец. Работи в Преславската школа."}, {"l": 15, "id": "hrabar", "n": "Черноризец Храбър", "y": "края на IX – X в.", "av": "🔤", "sp": "Защитникът на буквите", "b": "Негово съчинение е „За буквите“ — защита на делото на Кирил и Методий и на славянската азбука. За самия автор се знае малко, затова е запазен само с този прякор."}, {"l": 15, "id": "konst", "n": "Константин Преславски", "y": "края на IX – началото на X в.", "av": "🖋", "sp": "Поетът и проповедникът", "b": "Ученик на св. Методий, по-късно епископ. Създава „Азбучна молитва“ (в рими), „Учително евангелие“ (първия сборник с проповеди в славянския свят) и „Историкии“ (по учебника — кратка световна история; първият познат по име историк в средновековна България). По негов превод от 906 г. е книгата от приписката."}, {"l": 15, "id": "tudor", "n": "Тудор Доксов", "y": "ок. 907 г.", "av": "🕯", "sp": "Преписвачът от Тича", "b": "Черноризец (монах-книжовник) в Преслав. През 907 г. преписва превода на епископ Константин и оставя бележка с година и място. Учени предполагат, че може да е роднина на владетелите, но това не е сигурно."}, {"l": 15, "id": "teodor", "n": "Св. Теодор Стратилат", "y": "образът от иконата, кр. IX – X в.", "av": "🛡", "sp": "Мъченикът с добродетели", "b": "Римски офицер, управител на град в Източната Римска империя. Славел с добродетели, мъдрост, красота и храброст. Умрял като мъченик, без да се отрече от християнската вяра. Керамичната му икона от Преслав е символ на старобългарското изкуство."}, {"l": 16, "id": "petar", "n": "Цар Петър I", "y": "цар 927 – 969", "av": "👑", "sp": "Царят на мира", "b": "Втори син на цар Симеон, определен за наследник. Поема държавата в трудни времена, сключва мир с Византия през 927 г., получава признание за царската титла и запазва България могъща над 40 години. Малко преди смъртта си живее като монах и е обявен за светец."}, {"l": 16, "id": "maria", "n": "Мария – Ирина", "y": "ок. 927 г.", "av": "💍", "sp": "Бракът, който скрепва мира", "b": "Внучка на византийския император Роман I Лакапин. През 927 г. се омъжва за цар Петър и в България приема името Ирина. Бракът скрепява 30-годишния мир между двете държави."}, {"l": 16, "id": "ivan", "n": "Св. Иван Рилски", "y": "ок. 876 – 946", "av": "🌲", "sp": "Отшелникът от Рила", "b": "Монах, който заживява в горите на Рила в пост и молитва и се отрича от богатствата. Основава Рилския манастир и пише „Завет“ към учениците си. След смъртта му Църквата го обявява за светец — покровител на българския народ."}, {"l": 16, "id": "kozma", "n": "Презвитер Козма", "y": "X в.", "av": "📜", "sp": "Авторът на „Беседа“", "b": "Български свещеник (презвитер), автор на „Беседа срещу новопоявилата се богомилска ерес“. Той е противник на богомилите, затова разказът му е от гледна точка на техен враг. Читателят трябва да го сверява с други извори."}, {"l": 16, "id": "teofilakt", "n": "Патриарх Теофилакт", "y": "патриарх 933 – 956", "av": "✉️", "sp": "Писмото до цар Петър", "b": "Константинополски патриарх, най-малкият син на император Роман I Лакапин. Пише на цар Петър писмо („Мисията на цар Петър“): очаква от българския владетел да закриля православната вяра и да се бори със заблудата."}, {"l": 16, "id": "bogomil", "n": "Поп Богомил", "y": "X в.", "av": "🕯", "sp": "Създателят на учението (без портрет)", "b": "За него знаем малко и почти само от текстове на противниците му. Според учебника е създател на богомилската ерес. Учи, че видимият свят и човекът са творение на Дявола, а само душата е от Бога. Няма достоверно негово изображение."}, {"l": 17, "id": "svyatoslav", "n": "Княз Светослав", "y": "ок. 942 – 972", "av": "🛡️", "sp": "Киевският княз, нает с византийско злато", "b": "Киевски княз. Византийската дипломация с много злато го подтиква да нападне България (968 г.). Завладява североизточните български земи, но скоро русите стават заплаха и за ромеите. Името му е славянско — първото в рода на киевските князе. Загива през 972 г., на връщане към Киев."}, {"l": 17, "id": "cimiskhi", "n": "Император Йоан Цимисхи", "y": "969 – 976", "av": "⚔️", "sp": "Превзема Преслав", "b": "Византийски император от Македонската династия, отличен пълководец. През 971 г. организира поход срещу България и княз Светослав, превзема столицата Преслав и пленява българския цар. Източна България е поставена под властта на ромеите."}, {"l": 17, "id": "vasiliy", "n": "Василий II „Българоубиец“", "y": "976 – 1025", "av": "👑", "sp": "Най-дълго управлявалият византийски император", "b": "Император от Македонската династия, могъщ противник на Самуил. Победен е при Траянови врата (986), но решава двубоя при Ключ (1014). Към пленените войници проявява нечувана жестокост. Прозвището „Българоубиец“ е късно — появява се в по-късни извори. Не се е женил и не оставя деца."}, {"l": 17, "id": "samuil", "n": "Цар Самуил", "y": "997 – 1014", "av": "🏰", "sp": "Воюва близо 40 години срещу Византия", "b": "Син на комит Никола. Войнствен, непобедим по сила и ненадминат по храброст. Победител при Траянови врата (986), цар от 997 г. със столица Охрид. Ловък дипломат: бракове на дъщерите му Теодора Косара и Мирослава и съюз с унгарския крал. Битката при Ключ (1014) е краят на царството."}, {"l": 17, "id": "delyan", "n": "Петър Делян", "y": "въстание 1040 – 1041", "av": "🔱", "sp": "Внукът на Самуил", "b": "Водач на въстанието от 1040 г. Провъзгласен за цар, приема името на светия цар Петър I. По учебника е внук на цар Самуил. Въстанието е разгромено, но показва стремежа на българите да възвърнат свободата си."}, {"l": 17, "id": "bodin", "n": "Георги Войтех и Константин Бодин", "y": "въстание 1072", "av": "📜", "sp": "Водачът и царят на въстанието", "b": "Георги Войтех е водачът на въстанието от 1072 г. Константин Бодин е провъзгласен за цар — той приема името Петър, на светия цар Петър I. Въстанието е разгромено, но остава в паметта като стремеж към свобода."}, {"l": 18, "id": "egbert", "n": "Егберт", "y": "802 – 839", "av": "🏴", "sp": "Обединява англосаксонските държави", "b": "Владетел на англосаксонско кралство, който обединява държавите на англи, сакси и юти и поставя началото на кралство Англия (по учебника). Помага му външната опасност — норманите. Той е дядо на Алфред Велики."}, {"l": 18, "id": "alfred", "n": "Алфред Велики", "y": "871 – 899", "av": "📚", "sp": "Нова войска и първи закони", "b": "Крал, който организира най-успешната съпротива срещу норманите, създава нова войска и нанася няколко поражения. Слави се като образован владетел — по негова заповед е съставен първият общоанглийски сборник със закони. Единственият английски владетел с прозвище „Велики“."}, {"l": 18, "id": "heinrich", "n": "Хайнрих I Птицелов", "y": "919 – 936", "av": "🏇", "sp": "Крепости срещу нашествията", "b": "Основател на нова династия в Източнофранкското кралство. Подчинява херцозите, създава силна рицарска конница и започва мащабно строителство на крепости и замъци. Прозвището „Птицелов“ идва от предание, че са му съобщили избора за крал, докато залавял птици."}, {"l": 18, "id": "otto", "n": "Отон I Велики", "y": "коронясан 962", "av": "👑", "sp": "Император и победител над маджарите", "b": "Синът на Хайнрих I. През 955 г. разбива маджарите при река Лех. Създава „държавна Църква“, за да обедини Германия, и през 962 г. е коронясан в Рим за император (2 февруари 962 г.). Държавата му е Свещената Римска империя."}, {"l": 18, "id": "hugo", "n": "Хуго Капет", "y": "987 – 996", "av": "⚜️", "sp": "Първият крал на Франция", "b": "Граф от областта Ил дьо Франс, избран за крал през 987 г. Основава династията на Капетингите — тя управлява Франция почти до края на Средновековието. Прякото му потекло управлява до 1328 г."}, {"l": 18, "id": "william", "n": "Уилям Завоевателя", "y": "1066 – 1087", "av": "🏰", "sp": "Херцог на Нормандия и крал на Англия", "b": "Гийом, херцог на Нормандия, печели битката при Хейстингс (14 октомври 1066 г.) и е коронясан за крал на Англия. Остава и херцог на Нормандия — част от Френското кралство. Строи замъци (началото на Тауър, ок. 1078 г.) и заповядва да се опишат владенията в Книгата на Страшния съд."}, {"l": 19, "id": "irina", "n": "Ирина", "y": "797 – 802 · василевс", "av": "👑", "sp": "Първата жена василевс", "b": "Първата жена, която управлява Византийската империя като василевс (797 – 802). Много императрици са известни с намесата си в управлението, но Ирина е първата, която носи титлата сама. 💡 Била е регент на сина си още от 780 г. (извън учебника)."}, {"l": 19, "id": "konstantin", "n": "Константин Велики", "y": "императорът на 11 май", "av": "🏛", "sp": "Основателят на празника", "b": "На 11 май Константин Велики извършва тържественото освещаване на Константинопол. Затова денят е официален държавен празник във Византия. 💡 Според проверени източници това е станало през 330 г. (извън учебника)."}, {"l": 19, "id": "selyanin", "n": "Селянинът", "y": "ТИПАЖ · не реална личност", "av": "🌾", "sp": "Изхранва всички и чака времето", "b": "Живее с голямото си семейство под един покрив. Работи под контрола на господаря, чиято земя обработва. Реколтата му зависи изцяло от климата, а при суша или наводнение настъпва глад. 💡 Типаж, не конкретен човек."}, {"l": 19, "id": "ritsar", "n": "Рицарят", "y": "ТИПАЖ · не реална личност", "av": "🛡", "sp": "Празнува на Петдесетница", "b": "Благородник от Запада. Развлича се с рицарски турнири и лов. Особено почита Петдесетница, защото на този ден се посвещава в рицарство. 💡 Типаж, не конкретен човек."}, {"l": 19, "id": "romeyka", "n": "Жителка на византийски град", "y": "ТИПАЖ · не реална личност", "av": "🏛", "sp": "Градският живот на Изток", "b": "Живее в голям византийски град — стопански и търговски център. Положението ѝ зависи от семейството: бедната рядко излиза и е неграмотна, знатната излиза със свита и се образова с разрешение на баща си. 💡 Типаж, не конкретен човек."}, {"l": 20, "id": "leo", "n": "Лъв Математик", "y": "ок. 790 – ок. 869 · учен", "av": "📐", "sp": "Учителят на Кирил", "b": "Византийски учен и висш духовник. Преподава в Магнаурската школа в Константинопол и е един от учителите на Константин Философ. Според преданието е измислил светлинния телеграф, а негова идея е и тронът със златното дърво и ревящите лъвове. 💡 Датите му са приблизителни."}, {"l": 20, "id": "photius", "n": "Фотий", "y": "ок. 810 – ок. 893 · патриарх", "av": "📚", "sp": "Патриархът-учен", "b": "Патриарх на Константинопол и един от най-образованите хора на своето време. Преподава в Магнаурската школа заедно с Лъв Математик. Към края на живота му Византия е в разцвета на Македонската династия. 💡 Годините му се дават приблизително: източниците се разминават."}, {"l": 20, "id": "alcuin", "n": "Алкуин", "y": "ок. 735 – 804 · учен", "av": "🪶", "sp": "Учителят на империята", "b": "Учен от Англия, поканен в Аахен от Карл Велики. Преподава в дворцовата школа, а по-късно ръководи манастира „Сен-Мартен“ в Тур. Скрипториумът там помага минускулът да се разпространи. 💡 Годините са приблизителни (извън учебника)."}, {"l": 20, "id": "paul", "n": "Павел Дякон", "y": "ок. 720 – ок. 799 · историк", "av": "📜", "sp": "Историкът на лангобардите", "b": "Лангобард от Северна Италия. За известно време живее в двора на Карл Велики и преподава в Аахен. Най-известно е съчинението му „История на лангобардите“. 💡 Годините са приблизителни (извън учебника)."}, {"l": 20, "id": "leodeacon", "n": "Лъв Дякон", "y": "X в. · историк", "av": "🖋", "sp": "Очевидецът на войните", "b": "Византийски историк от X в. Описва събитията от втората половина на века — походите на императорите Никифор Фока и Йоан Цимисхий и войната срещу Светослав. 💡 Учебникът го споменава сред известните историци."}, {"l": 21, "id": "patrick", "n": "Св. Патрик", "y": "V в. · мисионер", "av": "☘️", "sp": "Апостолът на Ирландия", "b": "Роден в Британия. През V в. проповядва християнството в Ирландия. Годините на живота му са неясни — историците спорят. Според преданията прогонил змиите и обяснявал Светата Троица с трилистна детелина. Денят му е 17 март — официален празник на Ирландия. 💡 Преданията са легенди, а не установени факти."}, {"l": 21, "id": "boniface", "n": "Св. Бонифаций", "y": "ок. 675 – 754 · мисионер", "av": "📖", "sp": "Апостолът на германците", "b": "Англичанин, роден в Уесекс. През VIII в. проповядва сред германските племена на изток от р. Рейн. Основава манастира във Фулда (744 г.). Загива в мисия през 754 г. (някои източници дават 755 г.). 💡 Годините са приблизителни (извън учебника)."}, {"l": 21, "id": "basil", "n": "Св. Василий Велики", "y": "ок. 330 – 379 · епископ", "av": "✉️", "sp": "Писмата за истинския християнин", "b": "Епископ на Кесария Кападокийска (днес в Турция), един от великите църковни писатели на IV в. В своите „Писма“ описва какъв трябва да бъде истинският християнин: скромен, без жажда за почести и богатства, с грижа за другите. 💡 Годините са приблизителни (извън учебника)."}];
+var LV=[[{"q": "Коя година бележи края на Западната Римска империя?", "o": ["476 г.", "325 г.", "511 г."], "a": 0, "e": "През 476 г. Одоакър сваля последния западноримски император.", "l": [3]}, {"q": "През коя година се създава Старата Велика България?", "o": ["632 г.", "375 г.", "476 г."], "a": 0, "e": "През 632 г. хан Кубрат създава Старата Велика България.", "l": [4]}, {"q": "Кой пълководец води византийските походи на Запад?", "o": ["Велизарий", "Ираклий", "Теодора"], "a": 0, "e": "Велизарий е един от най-великите византийски пълководци.", "l": [5]}, {"q": "Какво дава началото на мюсюлманското летоброене?", "o": ["Хиджра — преселването на Мохамед в Ясриб (Медина) през 622 г.", "Смъртта на Мохамед през 632 г.", "Битката при Поатие"], "a": 0, "e": "Денят на пристигането на Мохамед в Ясриб (Медина) през 622 г. е началото на мюсюлманското летоброене.", "l": [7]}, {"q": "Какво се случва през 800 г.?", "o": ["Папата коронясва Карл за император на римляните", "Карл става майордом", "Карл се отказва от трона"], "a": 0, "e": "Символично е възстановена Западната Римска империя.", "l": [9]}, {"q": "През коя година е битката при Онгъл?", "o": ["680 г.", "632 г.", "800 г."], "a": 0, "e": "През 680 г. Аспарух нанася тежък удар на ромеите.", "l": [11]}, {"q": "Коя азбука съставят св. св. Кирил и Методий?", "o": ["Глаголицата", "Латинската азбука", "Руните"], "a": 0, "e": "Глаголицата е най-старата славянска азбука.", "l": [13]}, {"q": "Кой български владетел покръства българите?", "o": ["Княз Борис I", "Хан Крум", "Цар Симеон"], "a": 0, "e": "Борис I (852 – 889) покръства българите през 865 г.", "l": [14]}], [{"q": "Кой има решаващата дума при избора на Константинополския патриарх?", "o": ["Императорът (василевсът)", "Селяните", "Чужд владетел"], "a": 0, "e": "Патриархът също зависи от императора, който има решаващата дума при избора му.", "l": [6]}, {"q": "Какъв е спорът между сунити и шиити?", "o": ["Сунитите искат халифът да се избира от цялата общност, а шиитите — да е от семейството на пророка", "Те спорят къде да бъде построена столицата", "Те спорят кой език да е общ"], "a": 0, "e": "Спорът е за избора на халиф и прераства във война.", "l": [8]}, {"q": "Какво е феод?", "o": ["Земя, която сеньорът дава на васала заедно с живеещите на нея селяни", "Титла на краля", "Вид клетва"], "a": 0, "e": "Феодът изхранва и въоръжава васала.", "l": [10]}, {"q": "Кой император загива във Върбишкия проход през 811 г.?", "o": ["Никифор I", "Константин IV", "Юстиниан II"], "a": 0, "e": "Никифор I е убит в засадата на 26 юли 811 г.", "l": [12]}, {"q": "Кои са двамата ученици на Кирил и Методий, създали школи в Охрид и Плиска?", "o": ["Климент и Наум", "Фотий и Николай", "Симеон и Расате"], "a": 0, "e": "Климент работи в Охрид, а Наум — в Плиска.", "l": [14]}, {"q": "Кой е авторът на „Шестоднев“?", "o": ["Йоан Екзарх", "Черноризец Храбър", "Константин Преславски"], "a": 0, "e": "Йоан Екзарх преразказва сътворението на света и описва цар Симеон и двореца му.", "l": [15]}, {"q": "Какво признава Византия на българския владетел с договора от 927 г.?", "o": ["Царската титла", "Властта над Константинопол", "Правото да събира данъци от гърците"], "a": 0, "e": "Византия отново признава царската титла на българския владетел.", "l": [16]}, {"q": "Какво става през 843 г. във Вердюн?", "o": ["Франкската империя е разделена между внуците на Карл Велики", "Битка при Хейстингс", "Отон I е коронясан за император"], "a": 0, "e": "Вердюнският договор от 843 г. разделя Франкската империя. От западната ѝ част възниква Франция, а от Източнофранкското — Германия.", "l": [18]}], [{"q": "Кой побеждава в прохода Траянови врата на 17 август 986 г.?", "o": ["Цар Самуил", "Император Василий II", "Княз Светослав"], "a": 0, "e": "Самуил побеждава Василий II и възстановява целостта на царството.", "l": [17]}, {"q": "Какво се случва на 14 октомври 1066 г.?", "o": ["Херцогът на Нормандия печели битката при Хейстингс и става крал на Англия", "Алфред побеждава викингите", "Хуго Капет е избран за крал"], "a": 0, "e": "Гийом, херцог на Нормандия, печели при Хейстингс и е коронясан за крал на Англия като Уилям Завоевателя.", "l": [18]}, {"q": "Коя е първата жена василевс във Византия?", "o": ["Ирина (797 – 802)", "Всички императрици наведнъж", "Богородица"], "a": 0, "e": "Много императрици са известни с намесата си в управлението, но Ирина е първата, която управлява като василевс.", "l": [19]}, {"q": "Коя е най-прочутата висша школа във Византия?", "o": ["Магнаурската школа в Константинопол", "Школата в Аахен", "Школата в Рим"], "a": 0, "e": "В нея преподават патриарх Фотий и Лъв Математик. Школата в Аахен е на Карл Велики.", "l": [20]}, {"q": "Кога Християнската църква се разделя на две?", "o": ["През 1054 г.", "През 843 г.", "През 1204 г."], "a": 0, "e": "Основният проблем е стремежът към първенство в християнския свят.", "l": [21]}, {"q": "Какъв е пътят на рицаря?", "o": ["Момче при сеньор → слуга → оръженосец → посвещаване при пълнолетие", "Селянин → търговец → крал", "Монах → епископ → рицар"], "a": 0, "e": "Обучението е дълго и започва от малък.", "l": [10]}, {"q": "Кое е вярно за Харун ал Рашид?", "o": ["Управлява 786 – 809 г., когато халифатът преживява най-бляскавото си време", "Той е първият омаядски халиф", "Той основава Багдад през 762 г."], "a": 0, "e": "Харун ал Рашид е абасидски халиф; при него халифатът е най-бляскав.", "l": [8]}, {"q": "Кой приема християнството през 966 г. и от кого?", "o": ["Полският княз Мешко — от Рим", "Княз Владимир — от Константинопол", "Хърватите — от немските херцози"], "a": 0, "e": "Мешко приема християнството през 966 г. По-късно Полша извоюва архиепископия, независима от немското духовенство.", "l": [13]}], [{"q": "Какво получава хан Тервел през 705 г. за помощта си?", "o": ["Титлата кесар и областта Загоре", "Византийската корона", "Данък от арабите"], "a": 0, "e": "Титлата кесар и Загоре — първото разширение на юг от Стара планина.", "l": [11]}, {"q": "Какво са комитати?", "o": ["Военноадминистративни области, управлявани от комити", "Крепости по Дунав", "Съвет на боилите"], "a": 0, "e": "Комитатите са областите, на които Омуртаг разделя територията на ханството.", "l": [12]}, {"q": "Какво се случва при с. Ключ през 1014 г.?", "o": ["Самуиловата армия е обкръжена и разгромена", "Самуил побеждава Василий II", "Подписан е мирен договор"], "a": 0, "e": "Решителната битка е при Ключ през 1014 г. — армията на Самуил е разгромена.", "l": [17]}, {"q": "Откъде княз Владимир приема християнството през 988 г.?", "o": ["От Константинопол", "От Рим", "От Аахен"], "a": 0, "e": "Така Киевска Рус се приобщава към християнска Европа от византийската страна.", "l": [13]}, {"q": "Кой ред на събитията е верният?", "o": ["Онгъл (680 г.) → Върбишкия проход (811 г.) → Ахелой (917 г.)", "Ахелой (917 г.) → Онгъл (680 г.) → Върбишкия проход (811 г.)", "Върбишкия проход (811 г.) → Ахелой (917 г.) → Онгъл (680 г.)"], "a": 0, "e": "Първо се създава държавата, после Крум разгромява Никифор I, а при Симеон идва победата при Ахелой.", "l": [11, 12, 14]}, {"q": "Коя година е общата за разделянето на Франкската империя във Вердюн и за възстановяването на почитането на иконите?", "o": ["843 г.", "800 г.", "1054 г."], "a": 0, "e": "През 843 г. внуците на Карл Велики си поделят империята, а във Византия иконите са възстановени.", "l": [18, 21]}, {"q": "Кой български владетел е съвременник на Карл Велики и разгромява остатъка от аварите?", "o": ["Хан Крум", "Хан Аспарух", "Цар Самуил"], "a": 0, "e": "Крум управлява 803 – 814 г. и през 805 г. разгромява остатъка от аварите.", "l": [9, 12]}, {"q": "Кои две големи събития спират арабите на изток и на запад?", "o": ["Константинопол (717 – 718 г.) и Поатие (732 г.)", "Онгъл (680 г.) и Хейстингс (1066 г.)", "Ахелой (917 г.) и Ключ (1014 г.)"], "a": 0, "e": "При Константинопол арабите са разбити с помощта на хан Тервел, а при Поатие — от франките на Карл Мартел.", "l": [7, 8, 9]}]];
+
+/* ================= ВРЪЗКИ КЪМ УРОЦИТЕ ================= */
+function ll(nums){return '📖 Ако искаш да погледнеш пак: '+nums.map(function(n){return '<a href="'+LES[n][0]+'" target="_blank" rel="noopener">урок '+n+'</a>'}).join(' · ')}
+function LL(nums){return '<span class="back">↩ Върни се към '+nums.map(function(n){return '<a href="'+LES[n][0]+'" target="_blank" rel="noopener">урок '+n+' · '+LES[n][1]+'</a>'}).join(' или ')+'</span>'}
+$$('[data-ll]').forEach(function(p){p.innerHTML=ll(p.getAttribute('data-ll').split(',').map(Number))});
+function miss(nums){X.miss=X.miss||{};nums.forEach(function(n){X.miss[n]=(X.miss[n]||0)+1});renderMiss();saveNow()}
+function renderMiss(){
+  var m=X.miss||{},ks=Object.keys(m).sort(function(a,b){return m[b]-m[a]||a-b});
+  $('#missList').innerHTML=ks.length?ks.map(function(n){return '<li><a href="'+LES[n][0]+'" target="_blank" rel="noopener">Урок '+n+' · '+LES[n][1]+'</a> — '+m[n]+' '+(m[n]===1?'грешка':'грешки')+'</li>'}).join(''):'<li>Още няма грешки.</li>';
+}
+
+/* ================= STATE ================= */
+var S={xp:0,done:{},badges:{},clues:{},flags:{},quizDone:[false,false,false,false],quizFirst:0,solved:false};
+if(SAVED&&SAVED.S){for(var _sk in S){if(SAVED.S[_sk]!==undefined)S[_sk]=SAVED.S[_sk]}}
+var GOALS=['s1','s2','s3','s4','s5','s6'];
+var FLAGS=['jump','g1','g2','g3','g4','g5','g6','tlv','sortA0','sortA1','sortA2','sortA3','cent','mapAll','who','three','bgn','coll'];
+function progress(){
+  var n=0,tot=GOALS.length+FLAGS.length+S.quizDone.length+1;
+  GOALS.forEach(function(k){if(S.done[k])n++});
+  FLAGS.forEach(function(k){if(S.flags[k])n++});
+  S.quizDone.forEach(function(d){if(d)n++}); if(S.solved)n++;
+  $('#progBar').style.width=Math.min(100,Math.round(n/tot*100))+'%';
+  saveNow();
+}
+function flag(k){if(S.flags[k])return false;S.flags[k]=true;progress();return true}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function addXP(n,msg){S.xp+=n;$('#xp').textContent=S.xp;var b=$('#xpBox');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast('+'+n+' XP'+(msg?' · '+msg:''));progress()}
+
+/* ================= TIME MACHINE ================= */
+function setDial(el,val){if(el.textContent===val)return;el.textContent=val;el.classList.remove('roll');void el.offsetWidth;el.classList.add('roll')}
+function setTM(y,c,p){setDial($('#tmY'),y);setDial($('#tmC'),c);setDial($('#tmP'),p)}
+var jumped=X.jumped||false;
+$('#jumpBtn').addEventListener('click',function(){
+  if(jumped)return;jumped=true;X.jumped=true;var b=this;b.disabled=true;
+  var t0=null,dur=1500;
+  function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,3);
+    $('#dY').textContent=Math.round(2026-(2026-476)*e);if(k<1)requestAnimationFrame(step);else{
+      setDial($('#dY'),'476 г.');setDial($('#dC'),'V в.');setDial($('#dP'),'развалините на Западната Римска империя');setTM('476 г.','V в.','развалините на Западна Рим');
+      b.textContent='✓ Пристигнахме през 476 г.';b.classList.add('done');if(flag('jump'))addXP(5,'Тръгваме!');
+      setTimeout(function(){$('#case').scrollIntoView({behavior:'smooth',block:'start'})},500);
+    }}
+  requestAnimationFrame(step);
+});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(en){
+    if(en.isIntersecting&&(jumped||en.target.id!=='machine')){var v=en.target.getAttribute('data-tm').split('|');setTM(v[0],v[1],v[2])}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  $$('[data-tm]').forEach(function(s){io.observe(s)});
+}
+
+/* ================= BADGES ================= */
+var BADGES=[
+  {id:'detective',ic:'🕵️',n:'Детектив',d:'Мини всички 6 станции'},
+  {id:'tl',ic:'⏳',n:'Хронист',d:'Подреди всичките 4 нива на времевата линия'},
+  {id:'century',ic:'🔢',n:'Майстор на вековете',d:'Поне 8 от 10 в „Кой век е?“'},
+  {id:'map',ic:'🗺',n:'Картограф',d:'Разгледай картата във всички 7 години'},
+  {id:'who',ic:'🎭',n:'Разпознавач',d:'Познай всички личности в „Кой съм аз?“'},
+  {id:'three',ic:'⚖️',n:'Три свята',d:'Разпредели всички понятия'},
+  {id:'bgn',ic:'🤝',n:'Съседите на България',d:'Свържи всички владетели'},
+  {id:'collector',ic:'🃏',n:'Колекционер',d:'Отключи поне 45 карти'},
+  {id:'chief',ic:'🎓',n:'Главен детектив',d:'Поне 26 от 32 верни от първи опит'},
+  {id:'master',ic:'🎖',n:'Майстор-детектив',d:'Разкрий случая и мини целия тест'}
+];
+function renderBadges(){
+  $('#badges').innerHTML=BADGES.map(function(b){return '<div class="badge'+(S.badges[b.id]?' on':'')+'"><span class="ic">'+b.ic+'</span><b>'+b.n+'</b>'+b.d+'</div>'}).join('');
+  $('#bCount').textContent=Object.keys(S.badges).length;
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;var b=BADGES.filter(function(x){return x.id===id})[0];renderBadges();setTimeout(function(){toast('🏅 Нова значка: '+b.n)},900);progress()}
+
+/* ================= УЛИКИ ================= */
+var CLUES={
+  1:'Западът: след 476 г. франките строят нова държава (Карл Велики, 800 г.), а феодалният ред изгражда средновековното общество.',
+  2:'Византия: наследницата на Рим на Изток — василевс, кодекс, „Св. София“, теми. Тя е най-силната християнска държава.',
+  3:'Ислямът: от Хиджра (622 г.) до халифата на Омаядите и Абасидите — трети свят, спрян при Константинопол и Поатие.',
+  4:'България: през 681 г. се създава Дунавска България — нова държава между Византия и Запада, която се налага при Тервел и Крум.',
+  5:'Християнска България: покръстването (865 г.), кирилицата и Златният век на Симеон правят България център на славянската култура.',
+  6:'Църквата и културата: две столици на християнството — Рим и Константинопол. През 1054 г. Църквата се разделя на две.'
+};
+var CLUE_FOR={s1:1,s2:2,s3:3,s4:4,s5:5,s6:6};
+function giveClue(n){if(S.clues[n])return;S.clues[n]=true;var el=$('.clue[data-clue="'+n+'"]');el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n];toast('🔎 Нова улика!');checkReveal()}
+
+/* ================= READ BUTTONS ================= */
+$$('[data-done]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-done'); if(S.done[k])return;
+    S.done[k]=true; b.classList.add('done'); b.disabled=true; b.textContent='✓ Готово';
+    addXP(+b.getAttribute('data-xp'));
+    if(CLUE_FOR[k])setTimeout(function(){giveClue(CLUE_FOR[k])},700);
+    if(GOALS.every(function(x){return S.done[x]}))award('detective');
+  });
+});
+
+/* ================= BOTTOM SHEET ================= */
+var sheet=$('#sheet'),sbg=$('#sheetBg');
+function openSheetNode(title,node){$('#sheetT').textContent=title;var d=$('#sheetD');d.innerHTML='';d.appendChild(node);sbg.style.display='block';requestAnimationFrame(function(){sheet.classList.add('open')})}
+function closeSheet(){sheet.classList.remove('open');setTimeout(function(){sbg.style.display='none'},250)}
+sbg.addEventListener('click',closeSheet);$('#sheetClose').addEventListener('click',closeSheet);
+
+/* ================= SPEECH ================= */
+var synth=window.speechSynthesis, voices=[], queue=[], qi=0, speaking=false, paused=false, curLang='bg-BG', gen=0;
+function loadVoices(){if(!synth)return;voices=synth.getVoices()||[];
+  $('#voiceWarn').style.display=(voices.length&&!pickVoice('bg'))?'block':'none';}
+function pickVoice(lang){var l=lang.toLowerCase();var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace('_','-').indexOf(l)===0});
+  var g=v.filter(function(x){return /google/i.test(x.name)});return g[0]||v[0]||null}
+if(synth){loadVoices();if(typeof synth.onvoiceschanged!=='undefined')synth.onvoiceschanged=loadVoices;}
+function splitText(t){t=t.replace(/\s+/g,' ').trim();var parts=t.match(/[^.!?…]+[.!?…]*/g)||[t];var out=[];
+  parts.forEach(function(p){p=p.trim();if(!p)return;while(p.length>180){var i=p.lastIndexOf(',',180);if(i<60)i=180;out.push(p.slice(0,i+1));p=p.slice(i+1).trim()}if(p)out.push(p)});return out}
+function speakNext(){
+  if(qi>=queue.length){stopSpeech();return}
+  var my=gen;var u=new SpeechSynthesisUtterance(queue[qi]);var v=pickVoice(curLang.slice(0,2));if(v)u.voice=v;u.lang=curLang;u.rate=+$('#aRate').value;
+  u.onend=u.onerror=function(){if(my!==gen||!speaking||paused)return;qi++;speakNext()};
+  $('#aText').textContent=queue[qi];synth.speak(u);
+}
+function speak(text,lang,showBar){
+  if(!synth){toast('Този браузър не може да чете на глас');return}
+  gen++;synth.cancel();queue=splitText(text);qi=0;speaking=true;paused=false;curLang=lang||'bg-BG';
+  $('#aPause').textContent='⏸';if(showBar!==false)$('#audiobar').classList.add('show');
+  var g0=gen;setTimeout(function(){if(g0===gen)speakNext()},60);
+}
+function stopSpeech(){gen++;speaking=false;paused=false;if(synth)synth.cancel();$('#audiobar').classList.remove('show')}
+$('#aPause').addEventListener('click',function(){
+  if(!speaking)return;
+  if(!paused){paused=true;gen++;synth.cancel();this.textContent='▶'}
+  else{paused=false;gen++;this.textContent='⏸';speakNext()}
+});
+$('#aStop').addEventListener('click',stopSpeech);
+$('#aRate').addEventListener('change',function(){if(speaking&&!paused){gen++;synth.cancel();setTimeout(speakNext,60)}});
+$('#readAll').addEventListener('click',function(){
+  var txt=$$('section[id^="s"] h2, [data-story]').map(function(e){return e.innerText}).join('. ');
+  speak(txt,'bg-BG');
+});
+
+
+/* ================= ИГРА: ВЯРНО / ГРЕШНО ================= */
+function tfGame(box,items,key,flagKey,doneMsg){
+  X.tf=X.tf||{};var st=X.tf[key]=X.tf[key]||{};
+  box.innerHTML=items.map(function(it,i){return '<div class="tfrow" data-i="'+i+'"><p>'+it[0]+'</p><div class="tfb"><button class="btn small ghost" data-v="1">✓ Вярно</button><button class="btn small ghost" data-v="0">✗ Грешно</button></div><div class="fb"></div></div>'}).join('');
+  function mark(i,v,quiet){
+    var row=$('.tfrow[data-i="'+i+'"]',box),it=items[i],ok=(!!v===it[1]),fb=$('.fb',row);
+    $$('[data-v]',row).forEach(function(b){b.disabled=true;if(+b.getAttribute('data-v')===v)b.classList.add(ok?'right':'wrong')});
+    if(ok){fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+it[2]}
+    else{fb.className='fb bad';fb.innerHTML='<b>Не е така.</b> '+it[2]+' '+LL(it[3])}
+    if(!quiet){st[i]=v;if(ok)addXP(2);else{miss(it[3]);addXP(1)}}
+    if(Object.keys(st).length===items.length&&flag(flagKey)){addXP(5,doneMsg)}
+  }
+  Object.keys(st).forEach(function(i){mark(+i,st[i],true)});
+  $$('.tfrow',box).forEach(function(row){$$('[data-v]',row).forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;mark(+row.getAttribute('data-i'),+b.getAttribute('data-v'))})})});
+}
+
+/* ================= ИГРА: СВЪРЖИ ================= */
+function matchGame(box,fb,pairs,key,flagKey,doneMsg,onAll){
+  X.mt=X.mt||{};var st=X.mt[key]=X.mt[key]||{};
+  var ids=pairs.map(function(_,i){return i}),R=shuffle(ids),sel=null;
+  box.innerHTML='<div class="mgrid"><div class="mcol">'+ids.map(function(i){return '<button class="mbtn" data-l="'+i+'">'+pairs[i][0]+'</button>'}).join('')+'</div><div class="mcol">'+R.map(function(i){return '<button class="mbtn" data-r="'+i+'">'+pairs[i][1]+'</button>'}).join('')+'</div></div>';
+  function lock(i){$$('[data-l="'+i+'"],[data-r="'+i+'"]',box).forEach(function(b){b.classList.add('ok');b.classList.remove('sel');b.disabled=true})}
+  function done(){fb.className='fb ok';fb.innerHTML='<b>Всичко е свързано!</b> Браво.';if(flag(flagKey)){addXP(5,doneMsg);if(onAll)onAll()}}
+  Object.keys(st).forEach(lock);
+  if(Object.keys(st).length===pairs.length)done();
+  $$('[data-l]',box).forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;$$('[data-l]',box).forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');sel=+b.getAttribute('data-l');fb.className='fb'})});
+  $$('[data-r]',box).forEach(function(b){b.addEventListener('click',function(){
+    if(b.disabled)return;
+    if(sel===null){fb.className='fb bad';fb.innerHTML='<b>Първо избери елемент отляво.</b>';return}
+    var i=+b.getAttribute('data-r');
+    if(i===sel){st[i]=1;lock(i);sel=null;addXP(2);fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+pairs[i][3];saveNow();if(Object.keys(st).length===pairs.length)done()}
+    else{b.classList.add('shake');setTimeout(function(){b.classList.remove('shake')},400);miss(pairs[sel][2]);fb.className='fb bad';fb.innerHTML='<b>Не си подхожда.</b> Опитай друго. '+LL(pairs[sel][2])}
+  })});
+}
+
+/* ================= ИГРА: РАЗПРЕДЕЛИ ================= */
+function assign2(box,ITEMS,OPTS,key,doneCb){
+  X.asg=X.asg||{};var st=X.asg[key]=X.asg[key]||{i:0,miss:0,done:false};
+  function render(){
+    var c=OPTS.map(function(){return ''});
+    for(var k=0;k<st.i;k++)c[ITEMS[k][1]]+='<div>• '+ITEMS[k][0]+'</div>';
+    var cols='<div class="ccols three">'+OPTS.map(function(o,j){return '<div class="col c'+j+'"><h4>'+o.h+'</h4>'+c[j]+'</div>'}).join('')+'</div>';
+    if(st.i>=ITEMS.length){
+      box.innerHTML='<p style="margin:0;font-weight:700;color:var(--ok)">✓ Всичко е разпределено!'+(st.miss?' (грешки: '+st.miss+')':' Без нито една грешка!')+'</p>'+cols;
+      if(!st.done){st.done=true;saveNow();doneCb(st.miss)}
+      return;
+    }
+    box.innerHTML='<div style="font-size:.85rem;color:var(--muted);margin-bottom:6px">'+(st.i+1)+' от '+ITEMS.length+'</div><div class="sortcard">'+ITEMS[st.i][0]+'</div>'+
+      '<div class="cbtns three">'+OPTS.map(function(o,j){return '<button class="btn '+o.cls+'" data-o="'+j+'">'+o.b+'</button>'}).join('')+'</div><div class="fb"></div>'+cols;
+    $$('[data-o]',box).forEach(function(b){b.addEventListener('click',function(){
+      var o=+b.getAttribute('data-o'),fb=$('.fb',box),it=ITEMS[st.i];
+      if(o===it[1]){
+        fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+it[2]+' <div style="margin-top:8px"><button class="btn small done" data-nx="1">Следващо →</button></div>';
+        $$('[data-o]',box).forEach(function(x){x.disabled=true});addXP(2);
+        $('[data-nx]',box).addEventListener('click',function(){st.i++;saveNow();render()});
+      }else{st.miss++;miss(it[3]);b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> Опитай друго. '+LL(it[3]);saveNow()}
+    })});
+  }
+  render();
+}
+
+/* ================= ИГРА: ИЗБЕРИ ВСИЧКИ ВЕРНИ ================= */
+function pickSet2(box,ITEMS,key,okHtml,lessons,onDone){
+  X.pick=X.pick||{};var st=X.pick[key]=X.pick[key]||{};
+  box.innerHTML='<div class="opts">'+ITEMS.map(function(it,i){return '<button class="opt" data-p="'+i+'">'+it[0]+'</button>'}).join('')+'</div><div class="row" style="margin-top:10px"><button class="btn gold" data-chk="1">✓ Провери</button></div><div class="fb"></div>';
+  var fb=$('.fb',box),chk=$('[data-chk]',box);
+  $$('[data-p]',box).forEach(function(b){b.addEventListener('click',function(){if(!b.disabled)b.classList.toggle('sel')})});
+  function lock(){
+    $$('[data-p]',box).forEach(function(b,i){b.disabled=true;b.classList.remove('sel');if(ITEMS[i][1])b.classList.add('right')});
+    chk.disabled=true;fb.className='fb ok';fb.innerHTML=okHtml;
+  }
+  if(st.solved){lock();return}
+  chk.addEventListener('click',function(){
+    var good=0,all=true;
+    $$('[data-p]',box).forEach(function(b,i){var on=b.classList.contains('sel');if(on===!!ITEMS[i][1])good++;else all=false});
+    if(all){st.solved=1;saveNow();lock();onDone()}
+    else{miss(lessons);fb.className='fb bad';fb.innerHTML='<b>Още не.</b> Верни избори: '+good+' от '+ITEMS.length+'. Махни и добави и провери пак. '+LL(lessons)}
+  });
+}
+
+/* ================= общ подреждач (плъзгане + стрелки) ================= */
+function makeSorter(o){
+  var list=$(o.list),items=o.items,IDX=items.map(function(_,i){return i}),K=o.key;
+  function save(){X[K+'Order']=$$('.sitem',list).map(function(li){return +li.getAttribute('data-i')});saveNow()}
+  function render(order){
+    list.innerHTML=order.map(function(i){var it=items[i];return '<li class="sitem" data-i="'+i+'"><span class="handle" aria-label="Плъзни">☰</span><span class="txt">'+(it[0]?'<span class="yr">'+it[0]+' ·</span>':'')+it[1]+'</span><span class="mark"></span><span class="mv"><button data-mv="-1" aria-label="Нагоре">▲</button><button data-mv="1" aria-label="Надолу">▼</button></span></li>'}).join('');
+    $$('.sitem',list).forEach(bind);
+  }
+  var order0=(X[K+'Order']&&X[K+'Order'].length===items.length)?X[K+'Order']:(function(){var r;do{r=shuffle(IDX)}while(r.join()===IDX.join());return r})();
+  var chk=$(o.check),fb=$(o.fb);
+  function lockOk(){list.classList.add('sorted');$$('.sitem',list).forEach(function(li){li.classList.add('ok');$('.mark',li).textContent='✓'});chk.disabled=true;fb.className='fb ok';fb.innerHTML=o.okHtml}
+  function clearMarks(){if(list.classList.contains('sorted'))return;$$('.sitem',list).forEach(function(li){li.classList.remove('ok','bad');$('.mark',li).textContent=''});fb.className='fb';save()}
+  function bind(li){
+    $$('[data-mv]',li).forEach(function(b){b.addEventListener('click',function(){
+      if(list.classList.contains('sorted'))return;
+      var d=+b.getAttribute('data-mv');
+      if(d<0&&li.previousElementSibling)list.insertBefore(li,li.previousElementSibling);
+      else if(d>0&&li.nextElementSibling)list.insertBefore(li.nextElementSibling,li);
+      clearMarks();
+    })});
+    var h=$('.handle',li),startY=0,dragging=false,pid=null;
+    h.addEventListener('pointerdown',function(ev){
+      if(list.classList.contains('sorted'))return;
+      dragging=true;pid=ev.pointerId;startY=ev.clientY;li.classList.add('dragging');
+      try{h.setPointerCapture(pid)}catch(e){}
+      ev.preventDefault();
+    });
+    h.addEventListener('pointermove',function(ev){
+      if(!dragging||ev.pointerId!==pid)return;
+      var dy=ev.clientY-startY;li.style.transform='translateY('+dy+'px)';
+      var prev=li.previousElementSibling,next=li.nextElementSibling;
+      if(next&&dy>next.offsetHeight/2+4){var nh=next.offsetHeight+8;list.insertBefore(next,li);startY+=nh;dy-=nh;li.style.transform='translateY('+dy+'px)'}
+      else if(prev&&dy<-(prev.offsetHeight/2+4)){var ph=prev.offsetHeight+8;list.insertBefore(li,prev);startY-=ph;dy+=ph;li.style.transform='translateY('+dy+'px)'}
+    });
+    function end(ev){if(!dragging||(ev&&ev.pointerId!==pid))return;dragging=false;li.classList.remove('dragging');li.style.transform='';clearMarks()}
+    h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+  }
+  render(order0);
+  if(X[K+'Solved'])lockOk();
+  var tries=X[K+'Tries']||0;
+  chk.addEventListener('click',function(){
+    if(list.classList.contains('sorted'))return;
+    tries++;X[K+'Tries']=tries;saveNow();var els=$$('.sitem',list),ok=0;
+    els.forEach(function(li,pos){var good=+li.getAttribute('data-i')===pos;li.classList.toggle('ok',good);li.classList.toggle('bad',!good);$('.mark',li).textContent=good?'✓':'✗';if(good)ok++});
+    if(ok===els.length){X[K+'Solved']=true;lockOk();o.onSolved(tries)}
+    else{fb.className='fb bad';fb.innerHTML='<b>✗ Верни места: '+ok+' от '+els.length+'.</b> Премести редовете с ✗ и провери пак. '+o.hint}
+  });
+}
+
+
+/* ================= СТАНЦИЯ 1: ВЯРНО / ГРЕШНО ================= */
+tfGame($('#tf1'),[
+ ['През 476 г. варваринът Одоакър сваля последния западноримски император.',true,'Така Западната Римска империя престава да съществува.',[3]],
+ ['Карл Велики е коронясан за император през 800 г. от византийския император.',false,'Коронясва го римският папа. Византия реагира остро, защото според нея империята е една.',[9]],
+ ['Васалът получава от сеньора феод — земя заедно със селяните, които живеят на нея.',true,'Феодът изхранва и въоръжава васала.',[10]],
+ ['Вердюнският договор (843 г.) обединява Франкската империя в едно кралство.',false,'Тъкмо обратното: империята е разделена между внуците на Карл Велики.',[18]],
+ ['През 1066 г. Уилям Завоевателя печели битката при Хейстингс.',true,'След нея е коронясан за крал на Англия.',[18]]
+],'t1','g1','Станцията е премината!');
+
+/* ================= СТАНЦИЯ 2: СВЪРЖИ ================= */
+matchGame($('#mt2'),$('#mt2fb'),[
+ ['Юстиниан I Велики','Кодекс (529 г.) и „Св. София“ (537 г.)',[5],'Той строи „Св. София“ и събира римските закони в кодекс.'],
+ ['Ираклий','Победа над персите при Ниневия (627 г.)',[5],'След него Византия става гръцка държава.'],
+ ['Василевс','Император — Божи наместник на земята',[6],'Властта му е неограничена.'],
+ ['Константинополският патриарх','Духовен глава, избран с решаващата дума на императора',[6],'Императорът и патриархът са в „свещен съюз“.'],
+ ['Тема','Област със стратег — военна и гражданска власт',[5],'Така е устроена Византия след Ираклий.'],
+ ['Василий II','„Българоубиец“, победител при Ключ (1014 г.)',[17],'През 1018 г. България пада под византийска власт.']
+],'m2','g2','Станцията е премината!');
+
+/* ================= СТАНЦИЯ 3: ПОДРЕДИ ================= */
+makeSorter({list:'#srt3',check:'#srt3Chk',fb:'#srt3Fb',key:'srt3',
+  items:[['622','Хиджра — Мохамед се преселва в Медина'],['661','Започват Омаядите; столица Дамаск'],['717 – 718','Арабите са разбити край Константинопол'],['732','Битката при Поатие'],['750','Започват Абасидите; столица Багдад'],['786 – 809','Харун ал Рашид е халиф']],
+  okHtml:'<b>Точно!</b> От Хиджра до най-бляскавото време на халифата.',hint:'Помисли: първо Хиджра, после Омаядите. '+LL([7,8]),
+  onSolved:function(t){if(flag('g3')){addXP(t===1?8:5,'Станцията е преминала!')}}});
+
+/* ================= СТАНЦИЯ 4: КОЙ ХАН ================= */
+assign2($('#asg4'),[
+ ['Побеждава император Константин IV при Онгъл (680 г.)',0,'Аспарух. След победата се създава Дунавска България.',[11]],
+ ['Получава титлата кесар и областта Загоре (705 г.)',1,'Тервел помага на Юстиниан II да си върне трона.',[11]],
+ ['Засада във Върбишкия проход — загива император Никифор I (811 г.)',2,'Така Крум нанася нечуван разгром на ромеите.',[12]],
+ ['Заедно с ромеите разгромява арабите при Константинопол (717 – 718 г.)',1,'Тервел утвърждава България като независима европейска държава.',[11]],
+ ['Въвежда единни закони за всички поданици и превзема Сердика (809 г.)',2,'Крум централизира държавата.',[12]],
+ ['През 681 г. Византия признава държавата му и плаща данък',0,'Аспарух е основателят на Дунавска България.',[11]]
+],[{h:'Аспарух',b:'Аспарух',cls:'navy'},{h:'Тервел',b:'Тервел',cls:''},{h:'Крум',b:'Крум',cls:'gold'}],'a4',function(m){if(flag('g4'))addXP(m?4:8,'Станцията е преминала!')});
+
+/* ================= СТАНЦИЯ 5: ДЕЛО НА СИМЕОН ================= */
+pickSet2($('#pk5'),[
+ ['Преслав става столица и център на книжнината',1],
+ ['Покръстването на българите (865 г.)',0],
+ ['Победата при Ахелой (917 г.)',1],
+ ['Ромеите признават титлата цар (913 г.)',1],
+ ['Българската църква става патриаршия (927 г.)',0],
+ ['Кръглата (Златна) църква и Симеоновият дворец във Велики Преслав',1],
+ ['Появата на богомилството',0]
+],'p5','<b>Точно!</b> Покръстването е дело на Борис I, а патриаршията и богомилите са от времето на цар Петър I.',[14,15,16],function(){if(flag('g5'))addXP(8,'Станцията е преминала!')});
+
+/* ================= СТАНЦИЯ 6: ВЯРНО / ГРЕШНО ================= */
+tfGame($('#tf6'),[
+ ['Огромната част от хората през V – XI в. живеят в селата.',true,'Селяните живеят от земеделие, а реколтата зависи от климата.',[19]],
+ ['Магнаурската школа е във Франкската столица Аахен.',false,'Тя е в Константинопол. В Аахен има школата на Карл Велики.',[20]],
+ ['Минускулът е нов начин за изписване на латинските букви, въведен при Карл Велики.',true,'Книжниците около него преписват и латински ръкописи.',[20]],
+ ['Ирина (797 – 802) е първата жена василевс във Византия.',true,'Много императрици са известни с намесата си в управлението.',[19]],
+ ['Християнската църква се разделя на православна и католическа през 843 г.',false,'Разделянето е през 1054 г. През 843 г. е възстановено почитането на иконите.',[21]],
+ ['На Запад проповедите са само на латински, а Константинополската патриаршия допуска и народните езици.',true,'Затова мисията на Кирил и Методий е най-успешна.',[21]]
+],'t6','g6','Станцията е преминала!');
+
+/* ================= ГОЛЯМАТА ВРЕМЕВА ЛИНИЯ ================= */
+var EV=[
+ [476,'476 г.','Край на Западната Римска империя','Одоакър сваля последния западноримски император. Започва Средновековието.',0,[3]],
+ [481,'481 – 511','Хлодвиг, крал на франките','Обединява франките, записва Салическия законник и приема християнство.',0,[3]],
+ [527,'527 – 565','Юстиниан I Велики','Византия отвоюва земи на Запад; Велизарий води войските.',0,[5]],
+ [529,'529 г.','Юстиниановият кодекс','Сборник от близо 5000 римски закона.',0,[5]],
+ [537,'537 г.','Освещаване на „Св. София“','Символ на единния християнски свят.',0,[5,20]],
+ [610,'610 – 641','Император Ираклий','Побеждава персите при Ниневия (627 г.); Византия става гръцка държава.',0,[5]],
+ [622,'622 г.','Хиджра','Мохамед се преселва в Ясриб (Медина) — начало на мюсюлманското летоброене.',0,[7]],
+ [632,'632 г.','Старата Велика България','Хан Кубрат от рода Дуло създава държавата на север от Черно и Азовско море.',1,[4]],
+ [661,'661 – 750','Омаядите','Първата династия на халифата, столица Дамаск.',0,[8]],
+ [680,'680 – 681','Онгъл и Дунавска България','Аспарух побеждава Константин IV; Византия признава България и плаща данък.',1,[11]],
+ [705,'705 г.','Тервел — кесар и Загоре','Тервел помага на Юстиниан II да си върне трона.',1,[11]],
+ [717,'717 – 718','Обсада на Константинопол','Арабите са разбити — по суша от хан Тервел, по море от ромеите.',1,[7,8,11]],
+ [726,'VIII в. (726/730)','Началото на иконоборството','Императорите забраняват почитането на икони.',0,[21]],
+ [732,'732 г.','Битката при Поатие','Карл Мартел спира арабите в Западна Европа.',0,[7,9]],
+ [750,'750 г.','Абасидите — столица Багдад','Халифатът до средата на XI в.',0,[8]],
+ [768,'768 – 814','Карл Велики','Крал от 768 г., унищожава кралството на лангобардите (774 г.).',0,[9]],
+ [800,'800 г.','Карл Велики е император','Коронясан е от римския папа.',0,[9]],
+ [803,'803 г.','Хан Крум на престола','Нова династия; през 809 г. превзема Сердика.',1,[12]],
+ [811,'26 юли 811','Върбишкия проход','Засада — загива император Никифор I.',1,[12]],
+ [815,'815 г.','30-годишен мир','Хан Омуртаг сключва мир с Византия.',1,[12]],
+ [843,'843 г.','Вердюнски договор','Франкската империя се разделя на три кралства.',0,[18]],
+ [843.5,'843 г.','Възстановено е почитането на иконите','Край на иконоборството във Византия.',0,[21]],
+ [852,'852 – 889','Княз Борис I','Управлява и покръства българите.',1,[14]],
+ [855,'855 г.','Славянската писменост','Св. св. Кирил и Методий съставят глаголицата.',1,[13]],
+ [865,'865 г.','Покръстване на българите','Борис I е покръстен в Плиска.',1,[14]],
+ [870,'870 г.','Българска църква','Събор в Константинопол — църква с архиепископ.',1,[14]],
+ [886,'886 г.','Учениците на Кирил и Методий','Борис I ги приема в България; Климент и Наум; кирилицата.',1,[14]],
+ [893,'893 – 927','Цар Симеон Велики','„Златният век“; столица Преслав.',1,[14,15]],
+ [917,'20 август 917','Битката при Ахелой','Симеон съкрушава ромеите с военна хитрост.',1,[14]],
+ [927,'927 г.','Мир с Византия при цар Петър I','Царска титла и патриарх.',1,[16]],
+ [962,'962 г.','Свещената Римска империя','Отон I е коронясан за император.',0,[18]],
+ [971,'971 г.','Йоан Цимисхи превзема Преслав','Източна България е под византийска власт.',1,[17]],
+ [986,'17 август 986','Траянови врата','Самуил побеждава Василий II.',1,[17]],
+ [987,'987 г.','Хуго Капет','Начало на кралство Франция.',0,[18]],
+ [1014,'1014 г.','Битката при с. Ключ','Армията на Самуил е разгромена.',1,[17]],
+ [1018,'1018 г.','България пада под византийска власт','Българоубиецът Василий II завладява царството.',1,[17]],
+ [1054,'1054 г.','Велика схизма','Църквата се разделя на православна и католическа.',0,[21]],
+ [1066,'14 октомври 1066','Битката при Хейстингс','Уилям Завоевателя става крал на Англия.',0,[18]]
+];
+function cenOf(y){return Math.floor((Math.floor(y)-1)/100)+1}
+function rom(n){var m=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s='';m.forEach(function(p){while(n>=p[0]){s+=p[1];n-=p[0]}});return s}
+(function(){
+  var seen=X.tlSeen=X.tlSeen||{},filter='all';
+  function render(){
+    var h='',last=0;
+    EV.forEach(function(e,i){
+      if(filter==='bg'&&!e[4])return;if(filter==='ot'&&e[4])return;
+      var c=cenOf(e[0]);if(c!==last){last=c;h+='<div class="tcen">'+rom(c)+' век</div>'}
+      h+='<button class="tev'+(e[4]?' bg':'')+(seen[i]?' seen':'')+'" data-i="'+i+'"><span class="y">'+e[1]+'</span>'+e[2]+(e[4]?'<span class="bgm">🇧🇬</span>':'')+'<div class="dd">'+e[3]+'<br>'+LL(e[5])+'</div></button>';
+    });
+    $('#tlist').innerHTML=h;
+    $$('.tev').forEach(function(b){b.addEventListener('click',function(ev){
+      if(ev.target.tagName==='A')return;
+      var i=+b.getAttribute('data-i');b.classList.toggle('open');
+      if(!seen[i]){seen[i]=1;b.classList.add('seen');addXP(1);cnt();
+        if(Object.keys(seen).length>=15&&flag('tlv'))addXP(5,'Разгледа 15 събития!')}
+    })});
+  }
+  function cnt(){$('#tlCount').textContent='Разгледани събития: '+Object.keys(seen).length+' от '+EV.length}
+  $$('#tflt .chip').forEach(function(c){c.addEventListener('click',function(){$$('#tflt .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');filter=c.getAttribute('data-f');render()})});
+  render();cnt();
+})();
+
+/* ================= ПОДРЕДИ СЪБИТИЯТА (4 нива) ================= */
+var SORTS=[
+ [['476','Край на Западната Римска империя'],['537','Освещаване на „Св. София“'],['622','Хиджра'],['681','Създаване на Дунавска България'],['800','Карл Велики е коронясан за император'],['1054','Разделяне на Християнската църква']],
+ [['527 – 565','Юстиниан I Велики'],['610 – 641','Император Ираклий'],['632','Старата Велика България (Кубрат)'],['681','Дунавска България'],['732','Битката при Поатие'],['843','Вердюнски договор'],['865','Покръстване на българите']],
+ [['717 – 718','Арабите са разбити край Константинопол'],['768 – 814','Карл Велики'],['803','Хан Крум на престола'],['811','Засада във Върбишкия проход'],['855','Глаголицата на Кирил и Методий'],['886','Учениците на Кирил и Методий в България'],['917','Битката при Ахелой'],['927','Мир с Византия, царска титла и патриарх']],
+ [['927','Цар Петър I: мир, царска титла и патриарх'],['962','Свещената Римска империя'],['971','Йоан Цимисхи превзема Преслав'],['986','Траянови врата'],['1014','Битката при Ключ'],['1018','България пада под византийска власт'],['1054','Велика схизма'],['1066','Битката при Хейстингс']]
+];
+var SLESS=[[3,5,7,11,9,21],[5,4,11,7,18,14],[11,9,12,13,14],[16,18,17,21]];
+SORTS.forEach(function(items,k){
+  makeSorter({list:'#srtA'+k,check:'#chkA'+k,fb:'#fbA'+k,key:'srtA'+k,items:items,
+    okHtml:'<b>Точно!</b> Редът е верен — годините вече се виждат.',hint:'Търси най-старото най-горе. '+LL(SLESS[k]),
+    onSolved:function(t){
+      if(flag('sortA'+k)){addXP(t===1?10:6,'Ниво '+(k+1)+' е готово!');
+        if([0,1,2,3].every(function(i){return S.flags['sortA'+i]})){award('tl')}}
+    }});
+});
+$$('#lvbar button').forEach(function(b){b.addEventListener('click',function(){
+  var k=+b.getAttribute('data-lv');$$('#lvbar button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  $$('.sorttab').forEach(function(t,i){t.classList.toggle('on',i===k)});
+})});
+function markLv(){$$('#lvbar button').forEach(function(b,k){b.classList.toggle('seen',!!S.flags['sortA'+k])})}
+
+/* ================= КОЙ ВЕК Е? ================= */
+(function(){
+  var Q=[[476,[3]],[527,[5]],[622,[7]],[681,[11]],[732,[7,9]],[800,[9]],[865,[14]],[917,[14]],[1018,[17]],[1054,[21]]];
+  X.cent=X.cent||{i:0,score:0,done:false};var st=X.cent,area=$('#centArea');
+  function render(){
+    if(st.i>=Q.length){
+      area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.2rem">'+(st.score>=8?'⭐':'📚')+'</div><p class="qtext">Верни отговори: '+st.score+' от '+Q.length+'</p><p>'+(st.score>=8?'Майстор на вековете!':'Още малко. Правилото помага: годината без последните две цифри +1.')+'</p><button class="btn ghost small" id="centAgain">↺ Опитай пак (без XP)</button></div>';
+      if(!st.done){st.done=true;saveNow();if(flag('cent'))addXP(5,'Всичките 10 са минати!');if(st.score>=8)award('century')}
+      $('#centAgain').addEventListener('click',function(){st.i=0;st.score=0;st.again=true;render()});
+      return;
+    }
+    var y=Q[st.i][0],c=cenOf(y),opts=[c-2,c-1,c+1,c+2].filter(function(v){return v>=1});
+    opts=shuffle(opts).slice(0,3);opts.push(c);opts=shuffle(opts);
+    area.innerHTML='<div class="stage"><div class="qhead"><span>Въпрос '+(st.i+1)+' от '+Q.length+'</span></div><div class="qprog"><i style="width:'+Math.round(st.i/Q.length*100)+'%"></i></div><p class="qtext" style="font-size:1.6rem;text-align:center">'+y+' г.</p><p style="text-align:center;margin:0">В кой век е това?</p><div class="opts" style="grid-template-columns:1fr 1fr">'+opts.map(function(o){return '<button class="opt" data-c="'+o+'" style="text-align:center;font-weight:700">'+rom(o)+' век</button>'}).join('')+'</div><div class="fb" id="centFb"></div></div>';
+    $$('[data-c]',area).forEach(function(b){b.addEventListener('click',function(){
+      var v=+b.getAttribute('data-c'),fb=$('#centFb');
+      $$('[data-c]',area).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-c')===c)x.classList.add('right')});
+      if(v===c){fb.className='fb ok';fb.innerHTML='<b>Точно!</b> '+y+' г. е в '+rom(c)+' век.';st.score++;if(!st.again)addXP(3)}
+      else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> Годината '+y+' е в '+rom(c)+' век: от '+((c-1)*100+1)+' до '+(c*100)+' г. '+LL(Q[st.i][1]);miss(Q[st.i][1])}
+      fb.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn small" id="centNext">Продължи →</button></div>');
+      $('#centNext').addEventListener('click',function(){st.i++;saveNow();render()});
+    })});
+  }
+  render();
+})();
+
+/* ================= ГОЛЯМАТА КАРТА ================= */
+var MKK=10.2,COS=0.766,LAT0=56;
+function P(lon,lat){return [((lon+11)*MKK*COS).toFixed(1),((LAT0-lat)*MKK).toFixed(1)]}
+function poly(pts){return 'M'+pts.map(function(p){return P(p[0],p[1]).join(',')}).join(' L')+' Z'}
+function linePath(pts){return 'M'+pts.map(function(p){return P(p[0],p[1]).join(',')}).join(' L')}
+var SEA={
+ med:[[-5.6,36.0],[-4.4,36.7],[-2.4,36.8],[-1,37.6],[-0.3,39.5],[0.9,40.7],[2.2,41.4],[3.3,42.3],[3.5,43.3],[5.4,43.3],[7.3,43.7],[8.9,44.4],[9.8,44.1],[10.3,43.5],[10.5,42.9],[12.2,41.8],[13.5,41.2],[14.2,40.8],[14.8,40.6],[15.6,40.0],[15.7,39.0],[15.6,38.0],[16.1,37.9],[16.6,38.4],[17.1,39.0],[16.5,39.7],[17.2,40.4],[18.4,39.8],[18.5,40.1],[18,40.6],[16.9,41.1],[16.2,41.9],[14.2,42.5],[13.5,43.6],[12.6,44.1],[12.3,45.4],[13.7,45.6],[13.6,45.1],[13.9,44.8],[14.4,45.3],[15.2,44.1],[16.4,43.5],[18.1,42.6],[19.1,42.0],[19.4,41.3],[19.5,40.4],[20.0,39.6],[20.7,39.0],[21.3,38.3],[21.1,37.8],[21.7,36.8],[22.4,36.4],[22.9,36.5],[23.2,36.4],[22.8,37.6],[23.2,37.9],[23.7,37.9],[24.0,37.65],[24.0,38.4],[23.0,39.0],[22.9,39.3],[22.9,40.6],[23.5,40.0],[24.0,40.2],[24.4,40.9],[25.9,40.85],[26.2,40.3],[26.4,40.1],[26.2,39.9],[26.7,39.3],[27.0,38.4],[27.2,37.9],[27.4,37.0],[28.0,36.7],[29.1,36.6],[30.4,36.3],[30.7,36.9],[31.5,36.7],[32.5,36.1],[34.0,36.3],[34.6,36.8],[36.2,36.6],[35.9,35.9],[35.8,35.5],[35.8,34.4],[35.5,33.9],[35.0,32.8],[34.8,32.1],[34.4,31.5],[33.0,31.1],[32.3,31.3],[31.8,31.5],[30.4,31.5],[29.9,31.2],[28.0,31.1],[25.2,31.6],[24.0,32.1],[22.5,32.8],[20.1,32.1],[19.0,30.3],[17.0,31.1],[15.3,32.3],[13.2,32.9],[11.5,33.2],[10.9,33.7],[10.1,33.9],[10.8,34.7],[11.1,35.2],[10.8,35.8],[11.0,37.1],[10.3,36.9],[9.9,37.3],[8.6,36.9],[7.8,36.9],[6.4,37.1],[3.0,36.8],[1.0,36.5],[-0.6,35.7],[-2.2,35.1],[-3.9,35.2],[-5.3,35.9],[-5.8,35.8]],
+ marm:[[26.6,40.4],[27.5,40.95],[28.6,41.0],[29.0,41.02],[29.3,40.75],[28.9,40.4],[27.8,40.35],[27.0,40.3]],
+ black:[[29.1,41.2],[28.0,41.9],[27.5,42.5],[27.9,43.2],[28.5,43.4],[28.7,44.2],[29.7,45.2],[30.7,46.5],[31.9,46.6],[32.6,46.1],[33.6,46.1],[32.9,45.7],[32.5,45.35],[33.4,45.2],[33.5,44.6],[34.2,44.5],[35.4,45.0],[36.5,45.3],[35.3,45.4],[34.8,46.1],[34.8,46.2],[36.8,46.7],[37.6,47.1],[38.9,47.2],[38.3,46.7],[37.8,46.0],[37.4,45.3],[36.7,45.2],[37.3,44.9],[37.8,44.7],[39.7,43.6],[41.0,43.0],[41.7,42.1],[41.6,41.6],[39.7,41.0],[37.9,41.0],[36.3,41.3],[35.1,42.0],[33.3,42.0],[31.4,41.3],[30.2,41.2],[29.6,41.2]],
+ red:[[32.6,29.95],[33.3,28.6],[34.25,27.75],[34.6,28.4],[34.95,29.5],[34.9,28.2],[35.3,28.0],[36.6,25.8],[38.1,24.0],[39.2,21.5],[39.6,19.5],[40.8,17.5],[42.5,15.5],[43.2,13.3],[43.5,12.4],[43.0,12.4],[42.4,14.0],[41.0,15.4],[39.4,15.6],[38.5,17.5],[37.5,19.5],[37.2,21.0],[36.9,22.0],[35.5,24.0],[34.0,26.3],[33.5,27.3],[32.6,29.6]],
+ gulf:[[48.0,30.0],[49.0,30.2],[50.2,29.4],[51.3,28.0],[52.7,27.0],[54.5,26.6],[56.2,27.1],[56.4,26.2],[55.3,25.5],[54.4,24.4],[52.5,24.2],[51.6,24.5],[51.5,25.9],[50.8,25.0],[50.0,26.0],[49.7,27.0],[48.6,28.4],[48.0,29.4]],
+ asea:[[43.5,12.4],[45.0,12.8],[48.8,14.1],[52.0,15.8],[54.0,17.0],[55.6,17.8],[57.0,18.8],[58.7,20.4],[59.9,22.5],[64,22.5],[64,10],[43.5,10]],
+ atl:[[-12,20],[-12,28.3],[-10.2,29.4],[-9.7,30.5],[-9.8,31.5],[-9.2,32.5],[-8.5,33.3],[-7.6,33.6],[-6.8,34.0],[-6.2,35.2],[-5.9,35.8],[-5.6,36.0],[-6.3,36.5],[-7.4,37.2],[-7.9,37.0],[-8.95,37.0],[-8.8,38.4],[-9.5,38.7],[-9.0,40.0],[-8.7,41.2],[-8.9,42.5],[-9.3,42.9],[-8.4,43.4],[-7.0,43.6],[-5.7,43.6],[-3.8,43.5],[-1.8,43.4],[-1.5,43.5],[-1.2,44.6],[-1.2,46.0],[-2.2,47.2],[-3.0,47.5],[-4.4,47.8],[-4.7,48.4],[-3.0,48.8],[-1.6,48.7],[-1.9,49.7],[-1.3,49.7],[-0.2,49.3],[0.1,49.5],[1.5,50.1],[1.9,51.0],[3.6,51.4],[4.2,52.0],[4.7,52.9],[5.3,53.4],[7.0,53.6],[8.5,53.6],[8.9,54.0],[8.6,55.0],[8.1,55.5],[8.2,56.7],[9.5,57.1],[10.6,57.7],[10.5,57.2],[10.3,56.5],[10.2,56.0],[9.9,55.2],[10.0,54.8],[10.2,54.4],[10.9,54.0],[12.1,54.2],[13.4,54.6],[14.2,53.9],[16.0,54.3],[17.5,54.8],[18.7,54.4],[19.6,54.5],[20.0,54.9],[21.1,55.7],[21.0,56.5],[21.5,57.4],[22.5,57.7],[23.8,57.0],[24.4,57.3],[24.3,59],[16.7,59],[16.7,58.0],[16.6,57.8],[16.4,56.7],[15.9,56.1],[14.3,55.9],[13.9,55.4],[13.0,55.6],[12.7,56.0],[12.6,56.6],[11.9,57.7],[11.3,59],[7.5,59],[7.0,58.0],[6.0,58.3],[5.5,59],[-12,59]]
+};
+var ISL={
+ sic:{p:[[12.4,38.1],[13.4,38.2],[15.6,38.3],[15.1,37.1],[15.1,36.7],[14.3,37.0],[12.6,37.6]]},
+ cre:{p:[[23.5,35.6],[24.6,35.5],[26.3,35.3],[26.1,35.0],[24.6,35.1],[23.6,35.2]]},
+ cyp:{p:[[32.3,35.1],[33.0,35.4],[34.6,35.7],[33.9,35.0],[32.9,34.6],[32.3,34.8]]}
+};
+var BRI=[[-5.7,50.1],[-3.5,50.3],[-1.2,50.7],[0.9,50.8],[1.4,51.3],[0.6,51.4],[1.7,52.6],[0.3,53.0],[-0.1,53.7],[-1.1,54.5],[-1.6,55.6],[-2.1,56.0],[-2.0,57.0],[-1.8,57.6],[-3.4,57.7],[-4.0,57.5],[-3.2,58.6],[-5.0,58.6],[-6.0,57.5],[-5.6,56.0],[-4.8,55.0],[-3.0,54.8],[-3.1,53.5],[-4.6,53.3],[-4.1,52.5],[-5.2,51.9],[-3.0,51.4],[-4.2,51.1]];
+var IRE=[[-6.0,52.2],[-6.3,53.0],[-6.0,53.7],[-5.5,54.5],[-6.2,55.2],[-7.3,55.4],[-8.3,54.9],[-8.5,54.2],[-10.0,54.2],[-9.6,53.2],[-10.2,52.2],[-10.0,51.6],[-8.5,51.6],[-6.3,52.0]];
+var BORDER=[[25,58],[24.5,53],[24,50],[22.5,48.2],[21.2,45.5],[19.3,44.7],[19,43.3],[19.2,41.3]];
+var COL={byz:'#8EA7D3',frk:'#E3A1AC',wf:'#E3A1AC',mf:'#EBCF8D',ef:'#C7A9DA',arab:'#93CBA6',bg:'#9E1B32',pap:'#F2D38A'};
+var Z={
+ B555:[[14,45.7],[16,46.6],[19.5,45.8],[21,44.8],[22.5,44.6],[25,43.9],[28,44.1],[28.9,44.6],[30,43],[33,42.2],[37,41.4],[41,41.5],[43,40.6],[43.5,38.5],[42,37.2],[40,36.5],[38,35],[37,33.5],[36,31.5],[34.5,31],[24,31],[22,35.5],[20,37.5],[19.5,39.6],[19.2,42]],
+ IT555:[[7,43.8],[7.5,46],[10,46.6],[13.6,46.6],[14.5,45.5],[19,40.5],[19,39],[16,37.2],[12,38],[8,41],[9,43]],
+ AFR555:[[-1,35.3],[3,36.9],[8,37.1],[11,37.3],[12,33.3],[20,32.3],[24,32.4],[24,31],[20,31],[11,31],[9,33],[4,34.3],[-1,34.5]],
+ SPA555:[[-6,36.3],[-1.5,37.6],[-1.5,38.5],[-5,37.8]],
+ FR555:[[-4.8,48.5],[-1.9,43.4],[1.5,42.6],[3.1,43.2],[7,43.6],[7.6,46],[8.5,47.6],[11,47.6],[13,48.5],[12.5,50.5],[11.5,52.5],[10,53.8],[8,53.8],[6.3,53.5],[4.2,52],[2.5,51.1],[1.5,50.8],[-1.5,49.7]],
+ BCORE:[[19.6,39.6],[19.5,41],[21,41.3],[23,41.3],[25,41.2],[26.5,42],[28,42.1],[29.5,41.3],[31,41.5],[34,42.2],[37,41.3],[40.5,41],[40.5,39.5],[38.5,38.5],[37,37.3],[34.5,37.2],[32.5,36.6],[32,35.5],[27,35.5],[22,35.6],[20,37.5]],
+ BSIT:[[14.2,41.3],[16,42.2],[18.8,41.2],[19,40],[17.5,38.8],[16,37.8],[15.5,38.8],[15.2,40.2]],
+ B1018:[[19.4,41.4],[19.2,43.8],[20.5,45],[22.5,44.6],[25,43.9],[28,44.1],[29,44.6],[30,43],[28.5,42],[29.5,41.3],[31,41.5],[34,42.2],[37,41.3],[41,41.4],[43.5,40.8],[44.5,38.5],[43,37.2],[40,36.7],[38,35.8],[36.2,34.8],[35,36.2],[33,36.4],[32,35.5],[27,35.5],[22,35.6],[20,37.5],[19.5,39.6]],
+ AR681:[[8,31],[8,35.5],[11,37.3],[11.5,35],[12,33.3],[20,33],[24,32.2],[28,31.5],[32,31.3],[34,31.5],[35.3,33],[36,35.5],[37,36.9],[40,37.2],[43,37.5],[47,37.6],[47,31]],
+ AR800:[[-10,31],[-10,35],[-5.5,35.8],[3,36.8],[8,37.2],[11,37.3],[12,34],[20,33],[24,32.3],[28,31.4],[32,31.3],[34,31.5],[35.3,33],[36,35.5],[36.8,37.0],[40,37.3],[43,37.6],[47,37.8],[47,31]],
+ ARSP:[[-9.5,36.8],[-9.5,39],[-9,41],[-6.5,41.8],[-3.5,41.2],[-1,41.3],[0.8,41],[0.5,40.2],[-0.3,38.8],[-1.2,37.6],[-2,36.7],[-5.6,36]],
+ SPN:[[-9.4,43.8],[-9.4,42],[-7,41.5],[-4.5,41.2],[-1.5,41.3],[0.8,41.6],[1.8,41.5],[3.3,42.2],[3.3,43],[-2,43.6]],
+ FE800:[[-4.8,48.5],[-1.9,43.4],[0.5,42.7],[1.8,41.4],[3.1,42.4],[3.1,43.2],[7,43.6],[8.5,44.4],[10.5,44.1],[12.5,43.8],[12.6,42.2],[14,42],[14.5,45.2],[16.5,46.6],[19,47.6],[17.5,49.5],[15,50.6],[14,51.6],[13,53],[10.5,54],[9.5,54.8],[8.5,54],[6.3,53.5],[4.2,52],[2.5,51.1],[1.5,50.8],[-1.5,49.7]],
+ PAP:[[11.4,42.4],[11.5,43.7],[12.1,44.5],[13.4,43.6],[13.3,42.1],[12.7,41.4],[11.8,41.9]],
+ WF:[[-4.8,48.5],[-1.9,43.4],[3,42.5],[3.2,43.3],[4.7,44],[4.9,46],[4.7,48],[4.8,49.5],[3.8,51],[2.5,51.1],[-1.5,49.7]],
+ MF:[[3.8,51],[4.8,49.5],[4.7,48],[4.9,46],[4.7,44],[5.2,43.5],[7,43.5],[8.5,44.4],[10.5,44],[12.5,43.8],[12.5,42.2],[14.3,42],[13.8,45.7],[12,46.6],[9.5,46.5],[8.2,47.5],[8,49],[7,50.2],[6.4,52],[4.2,52]],
+ EF:[[8.5,47.6],[7.7,48.6],[8.3,50],[7,50.9],[6,51.9],[6.4,53.5],[8.5,53.9],[9,54.8],[10.5,54],[12,54.2],[14,53.9],[14.5,51.5],[15,50.2],[17,49],[19,48.3],[19.3,47.6],[16.5,46.7],[14,46.6],[12,46.7],[10.5,46.8],[9.8,47.2]],
+ HRE:[[5.2,43.5],[4.9,44.5],[5,46.3],[4.8,48],[4.8,49.5],[3.8,51],[4.2,52],[6.3,53.5],[8.5,53.9],[9.2,54.8],[10.5,54.3],[12,54.2],[14,53.9],[14.5,51.8],[15,50.2],[16.5,49.2],[17,48.2],[16.5,46.7],[14.5,46.4],[13.8,45.7],[13.6,45.6],[12.4,45.4],[12.2,44.2],[13.2,43.5],[13.2,42.3],[12.6,42],[12.2,41.7],[10.5,43],[8.5,44.4],[7,43.6]],
+ BG681:[[24.5,43.7],[26.5,44.6],[28.5,45],[30,45.4],[30,43],[27.9,42.8],[26,42.8],[24.5,43.1]],
+ BG800:[[21,44.2],[22.5,46],[25,46.5],[28,47.5],[30,46.5],[30,43],[27.9,42.8],[26,42.8],[24,42.7],[22,42.7]],
+ BG843:[[20.6,41.2],[20.2,43],[21,44.2],[22.5,46],[25,46.5],[28,47.5],[30,46.5],[30,43],[27.9,42.8],[26.2,41.8],[25,41.6],[24.2,41.5],[23.2,41.2],[22.2,41],[21.2,40.9]],
+ BG900:[[19.2,41.4],[19.3,43.5],[19.5,44.8],[21,46],[23,47],[26,47.8],[29,47.5],[30,46.5],[30,43],[28.2,42],[26.8,41.3],[25,41],[23.5,40.9],[21.8,40.4],[20.3,40.5]]
+};
+var ST=[
+ {y:'555',s:'VI в.',sic:'byz',t:[['FR555','frk'],['IT555','byz'],['AFR555','byz'],['SPA555','byz'],['B555','byz']],
+  lg:[['byz','Византия'],['frk','Франки']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ФРАНКИ',3,47.2],['ВИЗАНТИЯ',8,32.6]],
+  cap:'VI в. · Юстиниан I (527 – 565 г.). Византия отвоюва Италия, Северна Африка и част от Испания — Средиземно море е „Византийско езеро“. Франките са най-силни в Галия.',
+  pts:['kon','rim','rav','dam']},
+ {y:'681',s:'VII в.',sic:'byz',t:[['AR681','arab'],['FR555','frk'],['BCORE','byz'],['BSIT','byz'],['BG681','bg']],
+  lg:[['byz','Византия'],['frk','Франки'],['arab','Халифат'],['bg','България']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ФРАНКИ',3,47.2],['ХАЛИФАТ',41,34],['БЪЛГАРИЯ',27,45.9]],
+  cap:'681 г. · Византия е загубила Сирия, Палестина и Египет — там е халифатът. На Дунав се създава България: империята я признава и плаща данък.',
+  pts:['kon','rim','dam','plis']},
+ {y:'800',s:'VIII – IX в.',sic:'byz',t:[['AR800','arab'],['ARSP','arab'],['BCORE','byz'],['BSIT','byz'],['FE800','frk'],['PAP','pap'],['BG800','bg']],
+  lg:[['frk','Франкската империя'],['pap','Папска държава'],['byz','Византия'],['arab','Халифат'],['bg','България']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ФРАНКСКА ИМПЕРИЯ',3.5,48.2],['ХАЛИФАТ',41,34],['БЪЛГАРИЯ',26.5,46.4]],
+  cap:'800 г. · Карл Велики е император, столицата му е Аахен, а в Италия е Папската държава. В Багдад е халифатът на Абасидите. България укрепва (Крум идва на власт през 803 г.).',
+  pts:['kon','rim','aah','dam','bag','cor','plis']},
+ {y:'843',s:'IX в.',sic:'byz',t:[['AR800','arab'],['ARSP','arab'],['BCORE','byz'],['BSIT','byz'],['WF','wf'],['MF','mf'],['EF','ef'],['BG843','bg']],
+  lg:[['wf','Западнофранкско'],['mf','Среднофранкско'],['ef','Източнофранкско'],['byz','Византия'],['arab','Халифат'],['bg','България']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ХАЛИФАТ',41,34],['БЪЛГАРИЯ',26,46.4]],
+  cap:'843 г. · Вердюнският договор разделя Франкската империя на три кралства. България се разширява към Македония (836 – 839 г.).',
+  pts:['kon','rim','par','ver','aah','dam','bag','cor','plis']},
+ {y:'900',s:'IX – X в.',sic:'arab',t:[['AR800','arab'],['ARSP','arab'],['BCORE','byz'],['BSIT','byz'],['WF','wf'],['MF','mf'],['EF','ef'],['BG900','bg']],
+  lg:[['bg','България на Симеон'],['byz','Византия'],['arab','Халифат'],['wf','Франкски наследници']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ХАЛИФАТ',41,34],['БЪЛГАРИЯ',24.5,45.4]],
+  cap:'Към 900 г. · Симеон (893 – 927 г.) е на върха: България стига до три морета — Черно, Егейско и Адриатическо. Франкските земи са разделени на няколко кралства.',
+  pts:['kon','rim','par','aah','dam','bag','cor','pres','plis','ohr']},
+ {y:'1018',s:'XI в.',sic:'arab',t:[['AR800','arab'],['ARSP','arab'],['SPN','frk'],['WF','wf'],['HRE','ef'],['B1018','byz'],['BG900','bgo']],
+  lg:[['byz','Византия'],['wf','Франция'],['ef','Свещена Римска империя'],['arab','Мюсюлмански свят']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ХАЛИФАТ',41,34]],
+  cap:'1018 г. · Василий II завладява българското царство — червената пунктирана линия показва бившите български земи. На Запад са Франция и Свещената Римска империя.',
+  pts:['kon','rim','par','aah','dam','bag','cor','pres','ohr']},
+ {y:'1054',s:'XI в.',sic:'arab',t:[['AR800','arab'],['ARSP','arab'],['SPN','frk'],['WF','frk'],['HRE','frk'],['B1018','byz'],['BG900','bgo']],
+  lg:[['frk','Католически Запад'],['byz','Православен Изток'],['arab','Мюсюлмански свят']],lb:[['ВИЗАНТИЯ',35.5,37.9],['ХАЛИФАТ',41,34]],border:true,
+  cap:'1054 г. · Християнската църква се разделя на католическа (Рим, Западът) и православна (Константинопол, Византия и нейните народи). Пунктираната линия показва разделението.',
+  pts:['kon','rim','par','aah','dam','bag','cor','ohr']}
+];
+var PTS=[
+ {id:'kon',n:'Константинопол',lon:28.98,lat:41.0,col:'#1B2A41',star:1,a:'start',dx:8,dy:11,d:'Столицата на Византия. „Св. София“ е освещавана през 537 г. През 717 – 718 г. градът устоява на арабите, а през 913 г. пред стените му е цар Симеон (уроци 5, 11, 14).'},
+ {id:'rim',n:'Рим',lon:12.5,lat:41.9,col:'#8C1A30',a:'end',dx:-8,dy:3,d:'Градът на папата. През 800 г. папата тук коронясва Карл Велики за император, а Папската държава възниква от земите, подарени от Пипин Къси (урок 9).'},
+ {id:'rav',n:'Равена',lon:12.2,lat:44.4,col:'#1B2A41',a:'start',dx:8,dy:3,d:'Византийски център в Италия по времето на Юстиниан. Храмът „Сан Витале“ е шедьовър от неговото време (уроци 6, 20).'},
+ {id:'aah',n:'Аахен',lon:6.1,lat:50.8,col:'#8C1A30',star:1,a:'start',dx:8,dy:3,d:'Столицата на Карл Велики. Тук са неговата школа и дворцовият храм (уроци 9, 20).'},
+ {id:'par',n:'Париж',lon:2.35,lat:48.85,col:'#8C1A30',a:'end',dx:-8,dy:3,d:'Градът е в Ил дьо Франс — областта на Хуго Капет, който през 987 г. започва династията на Капетингите (урок 18).'},
+ {id:'ver',n:'Вердюн',lon:5.4,lat:49.2,col:'#8C1A30',star:1,a:'start',dx:8,dy:10,d:'Тук през 843 г. внуците на Карл Велики си поделят империята — Вердюнският договор (урок 18).'},
+ {id:'cor',n:'Кордоба',lon:-4.8,lat:37.9,col:'#1E8E4E',a:'start',dx:8,dy:3,d:'Град в мюсюлманска Испания. Арабите стигат до Пиренейския полуостров, но са спрени при Поатие (732 г.) (уроци 8, 9).'},
+ {id:'dam',n:'Дамаск',lon:36.3,lat:33.5,col:'#1E8E4E',a:'end',dx:-8,dy:3,d:'Столицата на Омаядите (661 – 750 г.) (урок 8).'},
+ {id:'bag',n:'Багдад',lon:44.4,lat:33.3,col:'#1E8E4E',a:'end',dx:-8,dy:3,d:'Столицата на Абасидите от 750 г. — един от най-богатите градове. През IX в. в него живеят около 700 000 души (урок 8).'},
+ {id:'plis',n:'Плиска',lon:27.1,lat:43.3,col:'#9E1B32',a:'start',dx:7,dy:-4,d:'Първата столица на Дунавска България. Тук през 865 г. е покръстен Борис I (уроци 11, 14).'},
+ {id:'pres',n:'Преслав',lon:26.8,lat:43.15,col:'#9E1B32',star:1,a:'end',dx:-8,dy:11,d:'Столицата на България от 893 г. при Симеон. Строи се 27 години, а Кръглата (Златна) църква е тук (уроци 14, 15).'},
+ {id:'ohr',n:'Охрид',lon:20.8,lat:41.1,col:'#9E1B32',a:'end',dx:-8,dy:3,d:'Книжовна школа на учениците на Кирил и Методий, по-късно столица на цар Самуил (997 г.) и център на архиепископията (уроци 14, 17).'}
+];
+var mapIdx=X.mapIdx||0;
+(function buildBase(){
+  var s='<rect x="0" y="0" width="455" height="258" style="fill:var(--land)"/><g id="terr"></g>';
+  Object.keys(SEA).forEach(function(k){s+='<path d="'+poly(SEA[k])+'" style="fill:var(--sea)"/>'});
+  s+='<path d="'+poly(ISL.cre.p)+'" style="fill:var(--land)"/><path d="'+poly(ISL.cyp.p)+'" style="fill:var(--land)"/><path id="sic" d="'+poly(ISL.sic.p)+'" style="fill:#8EA7D3"/>';
+  s+='<path d="'+poly(BRI)+'" style="fill:var(--land)"/><path d="'+poly(IRE)+'" style="fill:var(--land)"/>';
+  Object.keys(SEA).forEach(function(k){s+='<path class="coast" d="'+poly(SEA[k])+'"/>'});
+  s+='<path class="coast" d="'+poly(BRI)+'"/><path class="coast" d="'+poly(IRE)+'"/>';
+  s+='<path class="river" d="'+linePath([[8.5,47.6],[7.6,48.5],[8.4,49.5],[7.9,50.4],[6.9,51.2],[6.0,51.8],[4.5,52.0]])+'"/>';
+  s+='<path class="river" d="'+linePath([[10,48.4],[14,48.3],[17,48],[19,47.5],[19.1,46],[21,45],[22.5,44.2],[25,43.7],[27.5,44],[28.7,45]])+'"/>';
+  function T(txt,lon,lat,cls){var p=P(lon,lat);return '<text x="'+p[0]+'" y="'+p[1]+'" class="'+cls+'">'+txt+'</text>'}
+  s+=T('СРЕДИЗЕМНО МОРЕ',6.5,37.2,'maplabel')+T('ЧЕРНО МОРЕ',34.2,44.2,'maplabel');
+  s+='<g id="ovr"></g><g id="pts"></g>';
+  $('#mapSvg').innerHTML=s;
+  var g='';PTS.forEach(function(p){var p0=P(p.lon,p.lat);
+    var shape=p.star?'<path class="dot" d="M0,-8 L2.4,-2.5 L8,-2.5 L3.5,1.2 L5,7 L0,3.6 L-5,7 L-3.5,1.2 L-8,-2.5 L-2.4,-2.5Z" fill="'+p.col+'"/>':'<circle class="dot" r="5.5" fill="'+p.col+'"/>';
+    g+='<g class="mk" data-id="'+p.id+'" transform="translate('+p0[0]+','+p0[1]+')"><circle class="halo" r="6" stroke="'+p.col+'"/>'+shape+'<text x="'+p.dx+'" y="'+(p.dy+3)+'" text-anchor="'+p.a+'">'+p.n+'</text><circle r="15" fill="transparent"/></g>'});
+  $('#pts').innerHTML=g;
+  $$('#pts .mk').forEach(function(e){e.addEventListener('click',function(){showPt(e.getAttribute('data-id'))})});
+  $('#yrbar').innerHTML=ST.map(function(st,i){return '<button data-y="'+i+'">'+st.y+'<small>'+st.s+'</small></button>'}).join('');
+  $$('#yrbar button').forEach(function(b){b.addEventListener('click',function(){drawState(+b.getAttribute('data-y'),true)})});
+})();
+function drawState(i,user){
+  var st=ST[i];mapIdx=i;X.mapIdx=i;
+  var g='<g class="terr">'+st.t.map(function(a){
+        var z=Z[a[0]];
+    if(a[1]==='bgo')return '<path d="'+poly(z)+'" style="fill:#9E1B32;fill-opacity:.12;stroke:#9E1B32;stroke-width:1.6;stroke-dasharray:4 3"/>';
+    return '<path d="'+poly(z)+'" style="fill:'+COL[a[1]]+'"/>'}).join('')+'</g>';
+  $('#terr').innerHTML=g;
+  $('#sic').style.fill=COL[st.sic];
+  var o='';
+  st.lb.forEach(function(l){var p=P(l[1],l[2]);o+='<text class="regionlabel" x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" style="fill:#1D1F24;font-size:9px">'+l[0]+'</text>'});
+  if(st.border){o+='<path d="'+linePath(BORDER)+'" style="fill:none;stroke:#1B2A41;stroke-width:2.4;stroke-dasharray:6 3;pointer-events:none"/>';var w=P(-1,53.6),e=P(34,53.6);
+    o+='<text class="regionlabel" x="'+w[0]+'" y="'+w[1]+'" text-anchor="middle" style="fill:#8C1A30;font-size:9px">ЗАПАД · КАТОЛИЦИ</text><text class="regionlabel" x="'+e[0]+'" y="'+e[1]+'" text-anchor="middle" style="fill:#1B2A41;font-size:9px">ИЗТОК · ПРАВОСЛАВНИ</text>'}
+  $('#ovr').innerHTML=o;
+  $$('#pts .mk').forEach(function(e){e.classList.toggle('hid',st.pts.indexOf(e.getAttribute('data-id'))<0)});
+  $('#mapLegend').innerHTML=st.lg.map(function(l){return '<span><i style="background:'+COL[l[0]]+'"></i>'+l[1]+'</span>'}).join('')+(st.t.some(function(a){return a[1]==='bgo'})?'<span><i style="background:#fff;border:2px dashed #9E1B32;width:10px;height:6px"></i>България до 1018 г.</span>':'');
+  $('#chips').innerHTML=st.pts.map(function(id){var p=PTS.filter(function(x){return x.id===id})[0];return '<button class="chip" data-id="'+id+'"><i style="background:'+p.col+'"></i>'+p.n+'</button>'}).join('');
+  $$('#chips .chip').forEach(function(c){c.addEventListener('click',function(){showPt(c.getAttribute('data-id'))})});
+  $('#mapCap').textContent=st.cap;
+  X.mapSeen=X.mapSeen||{};
+  $$('#yrbar button').forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('seen',!!X.mapSeen[k])});
+  if(user&&!X.mapSeen[i]){X.mapSeen[i]=1;$$('#yrbar button')[i].classList.add('seen');addXP(2);
+    if(Object.keys(X.mapSeen).length===ST.length&&flag('mapAll')){addXP(5,'Картата е разгледана!');award('map')}}
+  X.pSeen=X.pSeen||{};
+  $('#mapCount').textContent='Открити места: '+Object.keys(X.pSeen).length+' от '+PTS.length;
+  saveNow();
+}
+function showPt(id){
+  var p=PTS.filter(function(x){return x.id===id})[0];
+  $$('#pts .mk').forEach(function(e){e.classList.toggle('active',e.getAttribute('data-id')===id)});
+  $('#info').innerHTML='<h3>'+p.n+'</h3><p>'+p.d+'</p>';
+  X.pSeen=X.pSeen||{};
+  if(!X.pSeen[id]){X.pSeen[id]=1;$$('#pts [data-id="'+id+'"]').forEach(function(e){e.classList.add('seen')});addXP(1)}
+  $('#mapCount').textContent='Открити места: '+Object.keys(X.pSeen).length+' от '+PTS.length;
+}
+drawState(mapIdx,false);
+Object.keys(X.pSeen||{}).forEach(function(id){$$('#pts [data-id="'+id+'"]').forEach(function(e){e.classList.add('seen')})});
+
+/* ================= КОЙ СЪМ АЗ ================= */
+var WHO=[
+ {id:'just',n:'Юстиниан I Велики',h:['Император съм във Византия и искам да върна единството на Римската империя чрез отвоюване на Запада.','При мен е съставен кодекс — сборник от близо 5000 закона (529 г.).','Построих храма „Св. София“, освещаван през 537 г.'],L:[5]},
+ {id:'karl',n:'Карл Велики',h:['Крал съм на франките от 768 г. и воювам почти всяка година.','Столицата ми е Аахен, а около мен работят учени като Айнхард и Алкуин.','През 800 г. папата ме коронясва за император на римляните.'],L:[9,20]},
+ {id:'moh',n:'Мохамед',h:['Живея 570 – 632 г. и съм роден в арабските земи.','Мюсюлманите вярват в един Бог — Аллах, а посланията ми са събрани в Корана.','През 622 г. се преселвам в Ясриб (Медина) — това е Хиджра.'],L:[7]},
+ {id:'harun',n:'Харун ал Рашид',h:['Халиф съм от династията на Абасидите.','Столицата ми е Багдад — един от най-богатите градове.','Управлявам 786 – 809 г., когато халифатът е най-бляскав.'],L:[8]},
+ {id:'asp',n:'Аспарух',h:['Син съм на хан Кубрат от рода Дуло.','Заселвам се в Онгъл, при делтата на Дунав.','Побеждавам Константин IV (680 г.) и през 681 г. се създава Дунавска България.'],L:[4,11]},
+ {id:'terv',n:'Тервел',h:['Хан съм от 701 до 721 г.','През 705 г. помагам на Юстиниан II и получавам титлата кесар и областта Загоре.','През 717 – 718 г. ромеите и аз разбиваме арабите край Константинопол.'],L:[11]},
+ {id:'krum',n:'Хан Крум',h:['Идвам на власт през 803 г. и започвам нова династия.','През 809 г. превземам Сердика, а през 811 г. при Върбишкия проход загива император Никифор I.','Въвеждам единни закони за всички поданици.'],L:[12]},
+ {id:'boris',n:'Княз Борис I',h:['Управлявам 852 – 889 г. и приемам титлата княз.','През 865 г. ме покръстват в Плиска.','През 886 г. приемам в България учениците на Кирил и Методий.'],L:[14]},
+ {id:'sim',n:'Цар Симеон Велики',h:['Народният събор в Преслав ме провъзгласява през 893 г.','Времето ми се нарича „Златният век“, а ромеите признават титлата ми цар.','На 20 август 917 г. побеждавам ромеите при Ахелой с военна хитрост.'],L:[14,15]},
+ {id:'petar',n:'Цар Петър I',h:['Син съм на цар Симеон и управлявам 927 – 969 г.','Сключвам 30-годишен мир с Византия и се женя за Мария-Ирина.','При мен Българската църква става патриаршия.'],L:[16]},
+ {id:'kiril',n:'Св. Кирил (Константин Философ)',h:['Роден съм в Солун и уча в Магнаурската школа в Константинопол.','През 855 г. заедно с брат ми Методий съставяме глаголицата.','Умирам в Рим, а брат ми продължава делото във Великоморавия.'],L:[13,20]},
+ {id:'samuil',n:'Цар Самуил',h:['Воювам близо 40 години срещу Византия.','На 17 август 986 г. побеждавам Василий II при Траянови врата.','Коронясан съм за цар през 997 г., а столица ми е Охрид.'],L:[17]},
+ {id:'vas',n:'Василий II',h:['Византийски император съм от Македонската династия.','През 1014 г. при с. Ключ разгромявам армията на Самуил.','През 1018 г. завладявам България и по-късно ме наричат „Българоубиец“.'],L:[17]},
+ {id:'wil',n:'Уилям Завоевателя',h:['Херцог съм на Нормандия.','На 14 октомври 1066 г. печеля битката при Хейстингс.','Ставам крал на Англия и управлявам до 1087 г.'],L:[18]}
+];
+(function(){
+  X.who=X.who||{done:{}};var st=X.who,area=$('#whoArea'),cur=null;
+  function nextId(){var un=WHO.filter(function(w){return !st.done[w.id]});return un.length?shuffle(un)[0]:null}
+  function render(){
+    var left=WHO.filter(function(w){return !st.done[w.id]}).length;
+    if(!cur||st.done[cur.id])cur=nextId();
+    if(!cur){area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.2rem">🎭</div><p class="qtext">Познахте всичките '+WHO.length+' личности!</p></div>';
+      if(flag('who')){addXP(8,'Всички са разпознати!');award('who')}return}
+    var w=cur,shown=1,tries=0;
+    var opts=shuffle([w].concat(shuffle(WHO.filter(function(x){return x.id!==w.id})).slice(0,3)));
+    area.innerHTML='<div class="stage"><div class="qhead"><span>Познати: '+(WHO.length-left)+' от '+WHO.length+'</span></div><div id="whoH"></div><div class="row" style="margin-top:8px"><button class="btn ghost small" id="whoMore">💡 Още една подсказка</button></div><div class="opts">'+opts.map(function(o){return '<button class="opt" data-w="'+o.id+'">'+o.n+'</button>'}).join('')+'</div><div class="fb" id="whoFb"></div></div>';
+    function showH(){$('#whoH').innerHTML=w.h.slice(0,shown).map(function(t,i){return '<div class="whohint"><b>Подсказка '+(i+1)+':</b> '+t+'</div>'}).join('');if(shown>=3)$('#whoMore').style.display='none'}
+    showH();
+    $('#whoMore').addEventListener('click',function(){if(shown<3){shown++;showH()}});
+    $$('[data-w]',area).forEach(function(b){b.addEventListener('click',function(){
+      var fb=$('#whoFb');
+      if(b.getAttribute('data-w')===w.id){
+        $$('[data-w]',area).forEach(function(x){x.disabled=true});b.classList.add('right');
+        var xp=Math.max(1,(shown===1?6:shown===2?4:2)-tries);st.done[w.id]=1;saveNow();addXP(xp);
+        fb.className='fb ok';fb.innerHTML='<b>Точно!</b> Това е '+w.n+'. <div style="margin-top:8px"><button class="btn small done" id="whoNext">Следваща →</button></div>';
+        $('#whoNext').addEventListener('click',function(){cur=null;render()});
+      }else{
+        tries++;b.disabled=true;b.classList.add('wrong');miss(w.L);if(shown<3){shown++;showH()}
+        fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> Добавих ти още една подсказка. '+LL(w.L);
+      }
+    })});
+  }
+  render();
+})();
+
+/* ================= ВИЗАНТИЯ, ЗАПАД ИЛИ ИСЛЯМ ================= */
+assign2($('#asg3'),[
+ ['василевс',0,'Византийският император е „василевс на ромеите“.',[5,6]],
+ ['халиф',2,'Владетелят на мюсюлманската държава след Мохамед.',[8]],
+ ['феод',1,'Земя, която сеньорът дава на васала на Запад.',[10]],
+ ['джамия',2,'Мохамед построява първата джамия.',[7]],
+ ['иконоборство',0,'Борба срещу почитането на икони във Византия, до 843 г.',[21]],
+ ['рицар',1,'Тежковъоръжен конник — символ на западната аристокрация.',[9,10]],
+ ['кадия',2,'Съдията, който отсъжда по шериата.',[8]],
+ ['теми',0,'Области във Византия със стратег — военна и гражданска власт.',[5]],
+ ['„Св. София“',0,'Храмът на Юстиниан в Константинопол.',[5]],
+ ['Кааба',2,'Най-святото място за мюсюлманите.',[7]],
+ ['Аахен',1,'Столицата на Карл Велики.',[9]],
+ ['васал',1,'Служи на сеньора като воин и получава феод.',[10]],
+ ['Магнаурската школа',0,'Най-прочутата висша школа — в Константинопол.',[20]],
+ ['Багдад',2,'Столицата на Абасидите.',[8]],
+ ['Салическият законник',1,'Законите на франките, записани при Хлодвиг.',[3]],
+ ['Юстиниановият кодекс',0,'Сборник от близо 5000 римски закона.',[5]],
+ ['Свещената Римска империя',1,'Създадена при Отон I през 962 г.',[18]],
+ ['Хиджра',2,'Преселението на Мохамед в Медина — начало на летоброенето.',[7]]
+],[{h:'Византия',b:'Византия',cls:'navy'},{h:'Запад',b:'Запад',cls:''},{h:'Ислям',b:'Ислям',cls:'gold'}],'a3',function(m){if(flag('three')){addXP(m>3?5:10,'Три свята!');award('three')}});
+
+/* ================= БЪЛГАРИЯ И СЪСЕДИТЕ ================= */
+matchGame($('#mt7'),$('#mt7fb'),[
+ ['Аспарух · 680 г.','Император Константин IV — битката при Онгъл',[11],'След победата започва Дунавска България.'],
+ ['Тервел · 717 – 718 г.','Арабите пред Константинопол (съюзник: ромеите)',[7,11],'Тервел помага градът да устои.'],
+ ['Крум · 811 г.','Император Никифор I — Върбишкия проход',[12],'Императорът загива в засадата.'],
+ ['Омуртаг · 815 г.','Византия — 30-годишен мир',[12],'Мирът признава част от завоеванията на Крум.'],
+ ['Борис I · 866 г.','Папа Николай I — иска самостоятелна Църква',[14],'Накрая Византия отстъпва и през 870 г. има Българска църква.'],
+ ['Симеон · 917 г.','Ромеите при река Ахелой',[14],'България побеждава с военна хитрост.'],
+ ['Петър I · 927 г.','Византия — мир, брак с Мария-Ирина и царска титла',[16],'Българската църква става патриаршия.'],
+ ['Самуил · 986 г.','Император Василий II — Траянови врата',[17],'Самуил възстановява целостта на царството.']
+],'m7','bgn','Съседите са свързани!',function(){award('bgn')});
+
+/* ================= КОЛЕКЦИЯ ================= */
+var GROUPS=[['Станция 1 · Преселение и франки',[3,9,10,18]],['Станция 2 · Византия',[5,6,17]],['Станция 3 · Арабите и ислямът',[7,8]],['Станция 4 · Българи и Дунавска България',[4,11,12]],['Станция 5 · Християнска България',[13,14,15,16]],['Станция 6 · Култура и Църква',[19,20,21]]];
+var LOCAL={};
+(function(){
+  Object.keys(LES).forEach(function(n){
+    try{var raw=localStorage.getItem('ist6-urok-'+(n<10?'0':'')+n+'-v1');if(raw){var o=JSON.parse(raw);var cs=o&&o.S&&o.S.cards;if(cs)Object.keys(cs).forEach(function(id){if(cs[id])LOCAL[n+':'+id]=1})}}catch(e){}
+  });
+})();
+X.cu=X.cu||{};
+function cKey(c){return c.l+':'+c.id}
+function cOn(c){return !!(LOCAL[cKey(c)]||X.cu[cKey(c)])}
+function cCount(){return CARDS.filter(cOn).length}
+function renderColl(){
+  var open={};$$('#cgroups details').forEach(function(d,i){if(d.open)open[i]=1});
+  $('#cgroups').innerHTML=GROUPS.map(function(g,gi){
+    var cs=CARDS.filter(function(c){return g[1].indexOf(c.l)>=0}),n=cs.filter(cOn).length;
+    return '<details class="cgroup"'+(open[gi]?' open':'')+'><summary>'+g[0]+' · '+n+'/'+cs.length+'</summary><div class="cgrid">'+cs.map(function(c){var on=cOn(c);
+      return '<button class="mc'+(on?'':' locked')+'" data-k="'+cKey(c)+'"><span class="av">'+(on?c.av:'🔒')+'</span><b>'+(on?c.n:'Заключена карта')+'</b><small>'+(on?c.y:'урок '+c.l)+'</small></button>'}).join('')+'</div></details>'}).join('');
+  var n=cCount(),loc=CARDS.filter(function(c){return LOCAL[cKey(c)]}).length;
+  $('#cbar').textContent='Отключени: '+n+' от '+CARDS.length+(loc?' (от уроците: '+loc+')':'');
+  $$('.mc').forEach(function(b){b.addEventListener('click',function(){openCard(b.getAttribute('data-k'))})});
+  if(n>=45){award('collector');if(flag('coll'))addXP(8,'Колекционер!')}
+}
+function openCard(k){
+  var c=CARDS.filter(function(x){return cKey(x)===k})[0],box=document.createElement('div');
+  if(cOn(c)){
+    box.innerHTML='<p style="margin:0 0 4px"><b>'+c.av+' '+c.y+'</b></p><p style="margin:0 0 6px;color:var(--gold-ink);font-weight:700">⚡ '+c.sp+'</p><p style="margin:0">'+c.b+'</p><p class="lesrow">📖 От урок '+c.l+': <a href="'+LES[c.l][0]+'" target="_blank" rel="noopener">'+LES[c.l][1]+'</a></p>';
+    openSheetNode(c.n,box);return;
+  }
+  var others=shuffle(CARDS.filter(function(x){return x.l===c.l&&x.id!==c.id}));
+  if(others.length<3)others=others.concat(shuffle(CARDS.filter(function(x){return x.l!==c.l})));
+  var opts=shuffle([c].concat(others.slice(0,3)));
+  box.innerHTML='<p style="margin:0 0 6px">Заключена карта от <b>урок '+c.l+'</b>. Коя е тази личност?</p><div class="whohint"><b>Подсказка:</b> '+c.sp+' · '+c.y+'</div><div class="opts">'+opts.map(function(o){return '<button class="opt" data-n="'+cKey(o)+'">'+o.n+'</button>'}).join('')+'</div><div class="fb"></div>';
+  $$('.opt',box).forEach(function(b){b.addEventListener('click',function(){
+    var fb=$('.fb',box);
+    if(b.getAttribute('data-n')===k){
+      $$('.opt',box).forEach(function(x){x.disabled=true});b.classList.add('right');
+      X.cu[k]=1;saveNow();addXP(3);fb.className='fb ok';fb.innerHTML='<b>Отключи картата!</b> '+c.n+'. '+c.b;
+      setTimeout(function(){renderColl();var el=$('.mc[data-k="'+k+'"]');if(el){el.classList.add('new');var d=el.closest('details');if(d)d.open=true}},50);
+    }else{b.disabled=true;b.classList.add('wrong');miss([c.l]);fb.className='fb bad';fb.innerHTML='<b>Не е тя.</b> Опитай друго. '+LL([c.l])}
+  })});
+  openSheetNode('🔒 Отключи картата',box);
+}
+renderColl();
+
+/* ================= ТЕСТ (4 нива × 8) ================= */
+var QN=8,NAMES=['Следотърсач','Ловец на улики','Хронист','Майстор'];
+var FB_OK=['Браво!','Точно!','Отлично, детективе!','Вярно!'],FB_BAD=['Почти…','Не съвсем.','Опа!'];
+var qState=null;
+function startLevel(l){qState={l:l,queue:[0,1,2,3,4,5,6,7],firstOk:0,missed:{}};$('#qArea').scrollIntoView({behavior:'smooth',block:'start'});renderQ()}
+function renderQ(){
+  var st=qState,area=$('#qArea');
+  if(!st.queue.length){finishLevel();return}
+  var qi=st.queue[0],Q=LV[st.l][qi],order=shuffle([0,1,2]);
+  area.innerHTML='<div class="stage"><div class="qhead"><span>Ниво '+(st.l+1)+' · '+NAMES[st.l]+'</span><button class="btn ghost small" id="qQuit" aria-label="Затвори">✕</button></div>'+
+   '<div class="qprog"><i style="width:'+Math.round((QN-st.queue.length)/QN*100)+'%"></i></div>'+
+   '<p class="qtext">'+Q.q+'</p><div class="opts">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+Q.o[i]+'</button>'}).join('')+'</div><div class="fb" id="qfb"></div></div>';
+  $('#qQuit').addEventListener('click',function(){qState=null;area.innerHTML=''});
+  $$('.opt',area).forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.getAttribute('data-i'),fb=$('#qfb');$$('.opt',area).forEach(function(x){x.disabled=true;if(+x.getAttribute('data-i')===Q.a)x.classList.add('right')});
+    if(i===Q.a){fb.className='fb ok';fb.innerHTML='<b>'+FB_OK[Math.floor(Math.random()*FB_OK.length)]+'</b> '+Q.e;
+      if(!st.missed[qi]){st.firstOk++;addXP(10)}else addXP(3);st.queue.shift();}
+    else{b.classList.add('wrong');fb.className='fb bad';fb.innerHTML='<b>'+FB_BAD[Math.floor(Math.random()*FB_BAD.length)]+'</b> '+Q.e+' '+LL(Q.l)+' <i>Въпросът ще се върне по-късно.</i>';
+      miss(Q.l);st.missed[qi]=true;st.queue.push(st.queue.shift());}
+    fb.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="btn small '+(i===Q.a?'done':'')+'" id="qNext">Продължи →</button></div>');
+    $('#qNext').addEventListener('click',renderQ);
+  })});
+}
+function finishLevel(){
+  var st=qState,l=st.l,area=$('#qArea');
+  if(!S.quizDone[l]){S.quizDone[l]=true;S.quizFirst+=st.firstOk;}
+  var nodes=$$('.node');nodes[l].classList.add('done');if(nodes[l+1])nodes[l+1].disabled=false;
+  area.innerHTML='<div class="stage" style="text-align:center"><div style="font-size:2.4rem">⭐</div><p class="qtext">Ниво „'+NAMES[l]+'“ е преминато!</p><p>От първи опит: <b>'+st.firstOk+' от '+QN+'</b></p>'+
+   (l<3?'<button class="btn gold" id="qNextLvl">Към ниво '+(l+2)+' →</button>':'<p>Всички нива са готови! Отиди към <b>Разкриването</b> ↓</p>')+'</div>';
+  if(l<3)$('#qNextLvl').addEventListener('click',function(){startLevel(l+1)});
+  progress();
+  if(S.quizDone.every(Boolean)){if(S.quizFirst>=26)award('chief');checkReveal();checkRank()}
+  qState=null;
+}
+$$('.node').forEach(function(n){n.addEventListener('click',function(){if(!n.disabled)startLevel(+n.getAttribute('data-lvl'))})});
+
+/* ================= РАЗКРИВАНЕ ================= */
+function checkReveal(){
+  var n=Object.keys(S.clues).length;
+  if(n===6){$('#revealLock').textContent=S.quizDone.every(Boolean)?'Уликите са събрани, тестът е минат. Време е да разкриеш случая!':'Всички 6 улики са събрани! Можеш да разкриеш случая (а после да минеш и теста).';$('#revealBody').style.display='block';}
+  else $('#revealLock').textContent='Събрани улики: '+n+' от 6. Мини станциите.';
+}
+function checkRank(){
+  if(S.solved&&S.quizDone.every(Boolean)){$('#rank').classList.add('show');award('master')}
+  else if(S.solved)$('#finalXp').setAttribute('data-hint','1');
+  finalText();
+}
+function finalText(){
+  if(!S.solved)return;
+  var t='Общо събра '+S.xp+' XP, '+Object.keys(S.badges).length+' от '+BADGES.length+' значки и '+cCount()+' от '+CARDS.length+' карти.';
+  if(!S.quizDone.every(Boolean))t+=' За званието „Майстор-детектив на Раздел II“ мини и четирите нива на теста.';
+  $('#finalXp').textContent=t;
+}
+var SUS=[
+ {t:'Всички земи остават под властта на един император, а България е част от Франкската империя.',ok:0,e:'Не. Единството на Римската империя се разпада през 476 г., а България е самостоятелна държава от 681 г.'},
+ {t:'След 476 г. се оформят три различни свята — Византия, Западът и ислямът, а България (681 г.) е нова държава между тях, която създава собствена книжовност и култура.',ok:1,e:'Точно! Улики 1 – 6: на Запад франките и феодите, във Византия василевсът и Константинопол, на юг халифатът. България се налага между тях, покръства се, създава кирилицата и Златния век, а през 1054 г. Църквата се разделя на две.'},
+ {t:'Византия изчезва през 476 г., а халифатът е само в Африка.',ok:0,e:'Не. През 476 г. пада Западната Римска империя. Византия просъществува още векове, а халифатът обхваща Азия, Африка и Испания.'},
+ {t:'Целият свят приема исляма и християнството изчезва.',ok:0,e:'Не. Християнството се разпространява сред славяните и се разделя на православие и католицизъм.'}
+];
+$('#suspects').innerHTML=shuffle([0,1,2,3]).map(function(i){return '<button class="opt" data-sus="'+i+'">'+SUS[i].t+'</button>'}).join('');
+$$('[data-sus]').forEach(function(b){b.addEventListener('click',function(){
+  var s=SUS[+b.getAttribute('data-sus')],fb=$('#revealFb');
+  if(s.ok){b.classList.add('right');$$('[data-sus]').forEach(function(x){x.disabled=true});fb.className='fb ok';fb.innerHTML='<b>Случаят е разкрит!</b> '+s.e;
+    $('#stamp').classList.add('show');if(!S.solved){S.solved=true;addXP(20,'Случаят е разкрит!');progress()}
+    checkRank();}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>Не е това.</b> '+s.e;}
+})});
+checkReveal();
+
+/* ================= ТЕКСТ ЗА КОПИРАНЕ ================= */
+var plain='Преговор на Раздел II: Средновековна Европа (V – XI в.)\n\nКЛЮЧОВИ ДАТИ:\n'+
+ $$('.keydates span').map(function(s){return '• '+s.innerText.replace('🔑 ','')}).join('\n')+
+ '\n\nЗАПОМНИ:\n'+$$('#sumList li').map(function(li,i){return (i+1)+'. '+li.innerText}).join('\n');
+$('#plain').value=plain;
+$('#copyBtn').addEventListener('click',function(){
+  var ta=$('#plain');
+  function ok(){toast('Текстът е копиран ✓')}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(plain).then(ok,function(){ta.select();document.execCommand('copy');ok()})}
+  else{ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Маркирай текста и го копирай ръчно')}ta.setAttribute('readonly','')}
+});
+
+$('#resetLesson').addEventListener('click',resetLesson);
+
+/* ================= ВЪЗСТАНОВЯВАНЕ НА НАПРЕДЪКА (визуално) ================= */
+(function restoreUI(){
+  $('#xp').textContent=S.xp;
+  if(jumped){
+    $('#dY').textContent='476 г.';$('#dC').textContent='V в.';$('#dP').textContent='развалините на Западната Римска империя';
+    setTM('476 г.','V в.','развалините на Западна Рим');
+    var jb=$('#jumpBtn');jb.textContent='✓ Пристигнахме през 476 г.';jb.classList.add('done');jb.disabled=true;
+  }
+  Object.keys(S.done).forEach(function(k){if(!S.done[k])return;var b=$('[data-done="'+k+'"]');if(b){b.classList.add('done');b.disabled=true;b.textContent='✓ Готово'}});
+  Object.keys(S.clues).forEach(function(n){if(!S.clues[n])return;var el=$('.clue[data-clue="'+n+'"]');if(el){el.classList.add('on');el.innerHTML='<b>УЛИКА '+n+' ✓</b>'+CLUES[n]}});
+  checkReveal();
+  if(S.solved){var okIdx=null;SUS.forEach(function(s,i){if(s.ok)okIdx=i});if(okIdx!==null){var sb=$('[data-sus="'+okIdx+'"]');if(sb)sb.click()}}
+  var _nodes=$$('.node');
+  S.quizDone.forEach(function(d,i){if(d){_nodes[i].classList.add('done');if(_nodes[i+1])_nodes[i+1].disabled=false}});
+  markLv();renderMiss();checkRank();
+})();
+$$('#lvbar button').forEach(function(){});
+
+renderBadges();progress();booted=true;
+})();
+</script>
+
+</body>
+</html>
